@@ -140,8 +140,13 @@ function plugin_evidence_host_edit_bottom() {
 		$host = is_array($host) ? $host : [];
 
 		if (cacti_sizeof($host)) {
-			$data = plugin_evidence_actual_data($host);
-			evidence_show_host_edit_tables($data, get_filter_request_var('id'));
+			// Live SNMP against a disabled or down device blocks the page for timeout * retries per query.
+			if (($host['disabled'] ?? '') == 'on' || !in_array((int) ($host['status'] ?? 0), [2, 3], true)) {
+				print html_escape(__('Disabled/down device. No actual data', 'evidence'));
+			} else {
+				$data = plugin_evidence_actual_data($host);
+				evidence_show_host_edit_tables($data, get_filter_request_var('id'));
+			}
 		}
 		print '<br/><br/>';
 	}

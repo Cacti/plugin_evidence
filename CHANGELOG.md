@@ -4,6 +4,7 @@ Documentation update (unreleased): Refresh README release/source compatibility,
 installation guidance and source-checked behavior.
 
 --- develop ---
+* issue#71: Skip live SNMP collection on the device edit page for disabled or down devices, which previously stalled the page for the full SNMP timeout of every query
 * dev: Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.
 * dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
 * dev: Move the plugin's library directory from `include/` to `includes/` and re-register the affected hooks on upgrade (via a `plugin_hooks` file repoint in `plugin_evidence_upgrade_database()`) so existing installations load them from the new path
