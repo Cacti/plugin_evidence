@@ -169,6 +169,8 @@ it('previews a live scan at the bottom of the device edit page', function () {
 		'description'   => 'Core Switch',
 		'hostname'      => '10.0.0.1',
 		'template_name' => 'Generic',
+		'disabled'      => '',
+		'status'        => '3',
 	]));
 
 	ob_start();
@@ -178,6 +180,32 @@ it('previews a live scan at the bottom of the device edit page', function () {
 	expect($html)->toContain('evidence.js')
 		->and($html)->toContain('<div class="box">');
 });
+
+it('skips the live scan on the edit page for down or disabled devices', function ($disabled, $status) {
+	evidence_test_set_config_option('evidence_show_host_data', 'on');
+	evidence_test_set_request_var('id', 7);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', array_merge(evidence_test_host(), [
+		'id'       => 7,
+		'disabled' => $disabled,
+		'status'   => $status,
+	]));
+
+	// A live scan would turn this into a populated snmp_info table.
+	$GLOBALS['__test_snmp_get'] = 'should-not-be-queried';
+
+	ob_start();
+	plugin_evidence_host_edit_bottom();
+	$html = ob_get_clean();
+
+	expect($html)->toContain('Disabled/down device. No actual data')
+		->and($html)->not->toContain('should-not-be-queried')
+		->and($html)->not->toContain('<div class="box">');
+})->with([
+	'down'     => ['', '1'],
+	'unknown'  => ['', '0'],
+	'disabled' => ['on', '3'],
+]);
 
 it('skips the edit-page preview when the host data setting is disabled', function () {
 	// evidence_show_host_data defaults to '' (off); only the JS include runs.
