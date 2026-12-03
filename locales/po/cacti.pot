@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-02 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr ""
 
@@ -95,14 +95,6 @@ msgstr ""
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr ""
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
 msgstr ""
 
 #: evidence_tab.php
@@ -297,6 +289,14 @@ msgstr ""
 
 #: includes/functions.php
 msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr ""
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
 msgstr ""
 
 #: includes/functions.php
