@@ -161,9 +161,7 @@ function evidence_show_host_edit_tables($data, $host_id) {
 	include_once($config['base_path'] . '/plugins/evidence/includes/arrays.php');
 
 	// Escape device-provided text, preserving line breaks and UTF-8 characters.
-	$cell = function ($value) {
-		return nl2br(html_escape((string) $value));
-	};
+	$cell = fn ($value) => nl2br(html_escape((string) $value));
 
 	$table = function ($title, $headers, $rows, $footer = '') use ($cell) {
 		html_start_box(html_escape($title), '100%', false, 3, 'left', '');
@@ -379,7 +377,7 @@ function plugin_evidence_allowed_lookup($reset = false) {
 
 	if ($lookup === null) {
 		$allowed = plugin_evidence_get_allowed_devices($_SESSION['sess_user_id'], true);
-		$lookup  = is_array($allowed) ? array_fill_keys(array_map('intval', $allowed), true) : [];
+		$lookup  = is_array($allowed) ? array_fill_keys(array_map(intval(...), $allowed), true) : [];
 	}
 
 	return $lookup;
@@ -2249,9 +2247,7 @@ function plugin_evidence_display_paragraph($data) {
 
 	$allowed_lookup = plugin_evidence_allowed_lookup();
 
-	$data = array_filter($data, static function ($row) use ($allowed_lookup) {
-		return isset($row['host_id']) && isset($allowed_lookup[(int) $row['host_id']]);
-	});
+	$data = array_filter($data, static fn ($row) => isset($row['host_id']) && isset($allowed_lookup[(int) $row['host_id']]));
 
 	if (cacti_sizeof($data)) {
 		foreach ($data as $row) {
