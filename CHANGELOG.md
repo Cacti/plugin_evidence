@@ -4,6 +4,7 @@ Documentation update (unreleased): Refresh README release/source compatibility,
 installation guidance and source-checked behavior.
 
 --- develop ---
+* issue: Remove the evidence of deleted devices again: Cacti calls the `device_remove` hook with an array of device ids, which the hook bound as a single value, so nothing was deleted and every device deletion logged "A DB Exec Failed!, Error: Array to string conversion"; ids that are not positive integers, including booleans, are ignored rather than turned into another device id
 * issue#71: Skip live SNMP collection on the device edit page for disabled or down devices, which previously stalled the page for the full SNMP timeout of every query
 * dev: Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.
 * dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
