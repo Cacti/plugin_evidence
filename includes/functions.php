@@ -56,21 +56,36 @@ function plugin_evidence_poller_bottom() {
 /**
  * Deletes all of this plugin's collected evidence data (SNMP info,
  * Entity MIB data, MAC addresses, IP addresses, vendor-specific data)
- * for a device. Invoked by the Cacti plugin framework via the
- * 'device_remove' hook when a device is deleted.
+ * for the devices being removed. Invoked by the Cacti plugin framework via
+ * the 'device_remove' hook, which Cacti calls with an array of host ids
+ * (api_device_remove() and api_device_remove_multi() both pass one). A
+ * single id is accepted as well.
  *
- * @param int $device_id The host.id of the device being removed.
+ * @param array<int|string>|int|string $device_ids The host.id values of the devices being removed.
  *
- * @return int The same $device_id that was passed in.
+ * @return array<int|string>|int|string The same value that was passed in, for the next hook.
  */
-function plugin_evidence_device_remove($device_id) {
-	db_execute_prepared('DELETE FROM plugin_evidence_snmp_info WHERE host_id = ?', [$device_id]);
-	db_execute_prepared('DELETE FROM plugin_evidence_entity WHERE host_id = ?', [$device_id]);
-	db_execute_prepared('DELETE FROM plugin_evidence_mac WHERE host_id = ?', [$device_id]);
-	db_execute_prepared('DELETE FROM plugin_evidence_ip WHERE host_id = ?', [$device_id]);
-	db_execute_prepared('DELETE FROM plugin_evidence_vendor_specific WHERE host_id = ?', [$device_id]);
+function plugin_evidence_device_remove($device_ids) {
+	$ids = array();
 
-	return $device_id;
+	foreach ((array) $device_ids as $device_id) {
+		if (is_numeric($device_id) && (int) $device_id > 0) {
+			$ids[(int) $device_id] = (int) $device_id;
+		}
+	}
+
+	if (!cacti_sizeof($ids)) {
+		return $device_ids;
+	}
+
+	$ids          = array_values($ids);
+	$placeholders = implode(', ', array_fill(0, count($ids), '?'));
+
+	foreach (array('plugin_evidence_snmp_info', 'plugin_evidence_entity', 'plugin_evidence_mac', 'plugin_evidence_ip', 'plugin_evidence_vendor_specific') as $table) {
+		db_execute_prepared("DELETE FROM $table WHERE host_id IN ($placeholders)", $ids);
+	}
+
+	return $device_ids;
 }
 
 /**
