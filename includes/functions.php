@@ -69,8 +69,11 @@ function plugin_evidence_device_remove($device_ids) {
 	$ids = array();
 
 	foreach ((array) $device_ids as $device_id) {
-		if (is_numeric($device_id) && (int) $device_id > 0) {
-			$ids[(int) $device_id] = (int) $device_id;
+		// Reject fractional and exponent forms rather than truncate them onto another device.
+		$id = filter_var($device_id, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
+
+		if ($id !== false) {
+			$ids[$id] = $id;
 		}
 	}
 

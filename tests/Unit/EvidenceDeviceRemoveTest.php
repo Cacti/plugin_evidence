@@ -53,7 +53,11 @@ it('deletes the evidence of every device in the array Cacti passes', function ()
 it('still accepts a single device id', function () {
 	expect(plugin_evidence_device_remove(7))->toBe(7);
 
-	foreach (evidence_test_device_deletes() as $call) {
+	$deletes = evidence_test_device_deletes();
+
+	expect($deletes)->toHaveCount(5);
+
+	foreach ($deletes as $call) {
 		expect($call['sql'])->toContain('WHERE host_id IN (?)');
 		expect($call['params'])->toBe(array(7));
 	}
@@ -66,4 +70,17 @@ it('ignores ids that are not positive integers and does nothing without any', fu
 	'empty array'       => array(array()),
 	'zero'              => array(0),
 	'negative and text' => array(array(-3, 'abc', array(1))),
+	'fractional'        => array(array('12.9', 12.9, '1e3')),
 ));
+
+it('keeps the valid ids when fractional ones are mixed in', function () {
+	plugin_evidence_device_remove(array('12.9', 5));
+
+	$deletes = evidence_test_device_deletes();
+
+	expect($deletes)->toHaveCount(5);
+
+	foreach ($deletes as $call) {
+		expect($call['params'])->toBe(array(5));
+	}
+});
