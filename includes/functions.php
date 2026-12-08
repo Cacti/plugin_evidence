@@ -69,6 +69,11 @@ function plugin_evidence_device_remove($device_ids) {
 	$ids = array();
 
 	foreach ((array) $device_ids as $device_id) {
+		// Only integers and numeric text: FILTER_VALIDATE_INT would turn true into 1, another device.
+		if (!is_int($device_id) && !is_string($device_id)) {
+			continue;
+		}
+
 		// Reject fractional and exponent forms rather than truncate them onto another device.
 		$id = filter_var($device_id, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
 

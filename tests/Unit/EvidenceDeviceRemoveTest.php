@@ -71,7 +71,20 @@ it('ignores ids that are not positive integers and does nothing without any', fu
 	'zero'              => array(0),
 	'negative and text' => array(array(-3, 'abc', array(1))),
 	'fractional'        => array(array('12.9', 12.9, '1e3')),
+	'booleans, floats'  => array(array(true, false, 6.0, null)),
 ));
+
+it('ignores a boolean next to a valid id instead of treating true as device 1', function () {
+	plugin_evidence_device_remove(array(12, true));
+
+	$deletes = evidence_test_device_deletes();
+
+	expect($deletes)->toHaveCount(5);
+
+	foreach ($deletes as $call) {
+		expect($call['params'])->toBe(array(12));
+	}
+});
 
 it('keeps the valid ids when fractional ones are mixed in', function () {
 	plugin_evidence_device_remove(array('12.9', 5));
