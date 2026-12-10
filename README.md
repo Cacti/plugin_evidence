@@ -17,6 +17,12 @@ Use the published release’s assets and tagged documentation when installing th
 package. Branch code can include later changes, even when its version number
 matches the release. Cacti’s own PHP and database requirements also apply.
 
+Evidence 1.0 and later require PHP 8.2 or later.
+
+The WebSeer plugin is deprecated and replaced by
+[plugin_servcheck](https://github.com/Cacti/plugin_servcheck). Evidence does not
+depend on either, but if you still run WebSeer, plan your move to Servcheck.
+
 The release tag and embedded plugin version differ; the table quotes the
 metadata shipped in that tag.
 
