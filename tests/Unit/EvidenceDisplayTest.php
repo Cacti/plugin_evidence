@@ -161,6 +161,7 @@ it('renders every evidence section, the entity overflow footer and the empty-tab
 });
 
 it('previews a live scan at the bottom of the device edit page', function () {
+	$GLOBALS['__test_allowed_devices'] = [['id' => 7]];
 	evidence_test_set_config_option('evidence_show_host_data', 'on');
 	evidence_test_set_request_var('id', 7);
 
@@ -182,6 +183,7 @@ it('previews a live scan at the bottom of the device edit page', function () {
 });
 
 it('skips the live scan on the edit page for down or disabled devices', function ($disabled, $status) {
+	$GLOBALS['__test_allowed_devices'] = [['id' => 7]];
 	evidence_test_set_config_option('evidence_show_host_data', 'on');
 	evidence_test_set_request_var('id', 7);
 
@@ -206,6 +208,27 @@ it('skips the live scan on the edit page for down or disabled devices', function
 	'unknown'  => ['', '0'],
 	'disabled' => ['on', '3'],
 ]);
+
+it('skips the edit-page preview for a device outside the user permissions', function () {
+	$GLOBALS['__test_allowed_devices'] = [['id' => 3]];
+	evidence_test_set_config_option('evidence_show_host_data', 'on');
+	evidence_test_set_request_var('id', 7);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', array_merge(evidence_test_host(), [
+		'id'       => 7,
+		'disabled' => '',
+		'status'   => '3',
+	]));
+
+	$GLOBALS['__test_snmp_get'] = 'should-not-be-queried';
+
+	ob_start();
+	plugin_evidence_host_edit_bottom();
+	$html = ob_get_clean();
+
+	expect($html)->not->toContain('should-not-be-queried')
+		->and($html)->not->toContain('<div class="box">');
+});
 
 it('skips the edit-page preview when the host data setting is disabled', function () {
 	// evidence_show_host_data defaults to '' (off); only the JS include runs.
@@ -236,6 +259,31 @@ it('groups search matches per evidence category', function () {
 		->and(substr_count($html, 'Not found'))->toBeGreaterThan(0);
 });
 
+it('binds the search text instead of building it into the SQL', function () {
+	evidence_test_set_config_option('evidence_records', 5);
+	evidence_test_set_request_var('find_text', 'needle');
+
+	$queries = [];
+
+	evidence_test_mock_db('db_fetch_assoc_prepared', 'RLIKE', function ($sql, $params) use (&$queries) {
+		$queries[] = [$sql, $params];
+
+		return [];
+	});
+
+	ob_start();
+	plugin_evidence_find();
+	ob_end_clean();
+
+	expect($queries)->toHaveCount(6);
+
+	foreach ($queries as [$sql, $params]) {
+		expect($sql)->not->toContain('needle')
+			->and(substr_count($sql, '?'))->toBe(count($params))
+			->and($params)->toContain('needle');
+	}
+});
+
 it('stops the search immediately when history storage is disabled', function () {
 	evidence_test_set_config_option('evidence_records', 0);
 
@@ -259,6 +307,20 @@ it('links each device in a search-result paragraph', function () {
 	expect($html)->toContain('host_id=3')
 		->and($html)->not->toContain('host_id=9')
 		->and($html)->toContain('scan_date=2024-05-01');
+});
+
+it('escapes the device description in a search-result link', function () {
+	$GLOBALS['__test_allowed_devices'] = [['id' => 3]];
+	evidence_test_mock_db('db_fetch_cell_prepared', 'FROM host', '<img src=x onerror=alert(1)>');
+
+	ob_start();
+	plugin_evidence_display_paragraph([
+		['host_id' => 3, 'scan_date' => '2024-05-01 08:30:00', 'record_count' => 4],
+	]);
+	$html = ob_get_clean();
+
+	expect($html)->not->toContain('<img src=x')
+		->and($html)->toContain('&lt;img src=x onerror=alert(1)&gt;');
 });
 
 it('renders no search links when the user has no allowed devices', function () {
@@ -476,6 +538,103 @@ it('escapes the device fields in the evidence heading', function () {
 		->and($html)->toContain('&lt;img src=x onerror=alert(1)&gt;');
 });
 
+it('escapes every evidence section in the history listing', function () {
+	evidence_test_set_config_option('evidence_records', 5);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', ['id' => 1, 'description' => 'Edge Router']);
+
+	$date = '2024-05-02 09:00:00';
+	$rows = [
+		'plugin_evidence_snmp_info' => [['host_id' => 1, 'scan_date' => $date, 'sysname' => '<x-sys>']],
+		'plugin_evidence_entity'    => [['host_id' => 1, 'scan_date' => $date, 'serial_num' => '<x-ent>']],
+		'plugin_evidence_mac'       => array_fill(0, 7, ['host_id' => 1, 'scan_date' => $date, 'mac' => '<x-mac>']),
+		'plugin_evidence_ip'        => array_fill(0, 7, ['host_id' => 1, 'scan_date' => $date, 'ip_mask' => '<x-ip>']),
+	];
+
+	evidence_test_mock_db('db_fetch_assoc_prepared', fn () => true, function ($sql) use ($rows, $date) {
+		foreach ($rows as $table => $result) {
+			if (strpos($sql, $table) !== false) {
+				return $result;
+			}
+		}
+
+		if (strpos($sql, 'plugin_evidence_vendor_specific') !== false) {
+			$type = strpos($sql, '"yes"') !== false ? 'spec' : 'opt';
+
+			return [['host_id' => 1, 'scan_date' => $date, 'description' => "<x-$type-d>", 'oid' => "<x-$type-o>", 'value' => ["<x-$type-v>"]]];
+		}
+
+		return [];
+	});
+
+	ob_start();
+	evidence_show_host_data(1, -1);
+	$html = ob_get_clean();
+
+	foreach (['sys', 'ent', 'mac', 'ip', 'spec-d', 'spec-o', 'spec-v', 'opt-d', 'opt-o', 'opt-v'] as $marker) {
+		expect($html)->not->toContain("<x-$marker>")
+			->and($html)->toContain("&lt;x-$marker&gt;");
+	}
+});
+
+it('escapes the vendor name of a live scan in the history listing', function () {
+	evidence_test_set_config_option('evidence_records', 5);
+	evidence_test_set_request_var('actual', 1);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', array_merge(evidence_test_host(), ['id' => 2]));
+	evidence_test_mock_db('db_fetch_cell_prepared', 'FROM plugin_evidence_organization', '<i>Vendor</i>');
+
+	$GLOBALS['__test_snmp_get'] = 'iso.1.3.6.1.4.1.9.1.1';
+
+	ob_start();
+	evidence_show_host_data(2, -1);
+	$html = ob_get_clean();
+
+	expect($html)->not->toContain('<i>Vendor</i>')
+		->and($html)->toContain('&lt;i&gt;Vendor&lt;/i&gt;');
+});
+
+it('shows the live scan for a device without stored history', function () {
+	evidence_test_set_config_option('evidence_records', 5);
+	evidence_test_set_request_var('actual', 1);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', array_merge(evidence_test_host(), ['id' => 2]));
+
+	$GLOBALS['__test_snmp_get'] = 'live-sysname';
+
+	ob_start();
+	evidence_show_host_data(2, -1);
+	$html = ob_get_clean();
+
+	expect($html)->toContain('live-sysname')
+		->and($html)->toContain('Actual data')
+		->and($html)->not->toContain('No older data yet');
+});
+
+it('escapes every section of the device evidence panel', function () {
+	$data = [
+		'org_name'  => '<x-org>',
+		'org_id'    => '<x-orgid>',
+		'snmp_info' => [['sysname' => '<x-sys>']],
+		'entity'    => array_fill(0, 5, ['serial_num' => '<x-ent>']),
+		'mac'       => array_fill(0, 6, '<x-mac>'),
+		'ip'        => array_fill(0, 6, '<x-ip>'),
+		'spec'      => [['description' => '<x-spec-d>', 'oid' => '<x-spec-o>', 'value' => [['<x-spec-v>']]]],
+		'opt'       => [['description' => '<x-opt-d>', 'oid' => '<x-opt-o>', 'value' => '<x-opt-v>']],
+	];
+
+	ob_start();
+	evidence_show_host_info($data, 7);
+	$html = ob_get_clean();
+
+	foreach (['org', 'orgid', 'sys', 'ent', 'mac', 'ip', 'spec-d', 'spec-o', 'spec-v', 'opt-d', 'opt-o', 'opt-v'] as $marker) {
+		expect($html)->not->toContain("<x-$marker>")
+			->and($html)->toContain("&lt;x-$marker&gt;");
+	}
+
+	expect($html)->toContain('host_id=7&action=find');
+});
+
 it('merges actual scan data into the history listing when requested', function () {
 	evidence_test_set_config_option('evidence_records', 5);
 	evidence_test_set_request_var('actual', 1);
@@ -511,6 +670,14 @@ it('renders a table with the array-to-table helper', function () {
 	expect($html)->toContain('<table>')
 		->and($html)->toContain('alpha')
 		->and($html)->toContain('k = v');
+});
+
+it('escapes device data in the notification email table', function () {
+	$html = plugin_evidence_array_to_table(['<b>x</b>', ['<k>' => ['<v1>', '<v2>']]], 1);
+
+	expect($html)->not->toContain('<b>x</b>')
+		->and($html)->toContain('&lt;b&gt;x&lt;/b&gt;')
+		->and($html)->toContain('&lt;k&gt; = &lt;v1&gt;, &lt;v2&gt;');
 });
 
 /**

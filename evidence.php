@@ -43,22 +43,27 @@ if (is_array($allowed) && in_array($id, $allowed)) {
 
 	$host = is_array($host) ? $host : [];
 
-	$count_entity = db_fetch_assoc_prepared('SELECT count(*)
+	$count_info = (int) db_fetch_cell_prepared('SELECT COUNT(*)
+		FROM plugin_evidence_snmp_info
+		WHERE host_id = ?',
+		[$id]);
+
+	$count_entity = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_entity
 		WHERE host_id = ?',
 		[$id]);
 
-	$count_mac = db_fetch_assoc_prepared('SELECT count(*)
+	$count_mac = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_mac
 		WHERE host_id = ?',
 		[$id]);
 
-	$count_ip = db_fetch_assoc_prepared('SELECT count(*)
+	$count_ip = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_ip
 		WHERE host_id = ?',
 		[$id]);
 
-	$count_vendor = db_fetch_assoc_prepared('SELECT count(*)
+	$count_vendor = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_vendor_specific
 		WHERE host_id = ?',
 		[$id]);
@@ -69,11 +74,13 @@ if (is_array($allowed) && in_array($id, $allowed)) {
 		evidence_show_host_info(plugin_evidence_actual_data($host), $id);
 	}
 
-	if ($evidence_records > 0 && ($count_entity > 0 || $count_mac > 0 || $count_ip > 0 || $count_vendor > 0)) {
+	if ($evidence_records <= 0) {
+		print '<br/><br/>' . __('History data store disabled', 'evidence') . '<br/><br/>';
+	} elseif ($count_info > 0 || $count_entity > 0 || $count_mac > 0 || $count_ip > 0 || $count_vendor > 0) {
 		print '<br/><br/><a href="' . $config['url_path'] . 'plugins/evidence/evidence_tab.php?scan_date=-1&host_id=' .
 			$id . '&action=find">' . __('Show older records', 'evidence') . '</a><br/>';
 	} else {
-		print '<br/><br/>' . __('History data store disabled', 'evidence') . '<br/><br/>';
+		print '<br/><br/>' . __('No older data yet', 'evidence') . '<br/><br/>';
 	}
 } else {
 	print __('Permission issue', 'evidence');

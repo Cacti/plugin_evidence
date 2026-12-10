@@ -42,7 +42,10 @@ switch (html_escape_request_var('action')) {
 
 		break;
 	case 'setting':
-		evidence_save_settings();
+		// Only POST requests carry Cacti's CSRF token.
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			evidence_save_settings();
+		}
 
 		break;
 	case 'find':
@@ -139,18 +142,21 @@ function evidence_display_form() {
 	print '<option value="-2" ' . ($scan_date == -2 ? 'selected="selected"' : '') . '>' . __('Only last changed states', 'evidence') . '</option>';
 	print '<option value="-1" ' . ($scan_date == -1 ? 'selected="selected"' : '') . '>' . __('All history', 'evidence') . '</option>';
 
+	$allowed_in = plugin_evidence_allowed_in();
+
 	$scan_dates = db_fetch_assoc('SELECT DATE(scan_date) AS scan_date, COUNT(*) AS records
 		FROM (
-			SELECT scan_date FROM plugin_evidence_snmp_info
+			SELECT host_id, scan_date FROM plugin_evidence_snmp_info
 			UNION ALL
-			SELECT scan_date FROM plugin_evidence_entity
+			SELECT host_id, scan_date FROM plugin_evidence_entity
 			UNION ALL
-			SELECT scan_date FROM plugin_evidence_mac
+			SELECT host_id, scan_date FROM plugin_evidence_mac
 			UNION ALL
-			SELECT scan_date FROM plugin_evidence_ip
+			SELECT host_id, scan_date FROM plugin_evidence_ip
 			UNION ALL
-			SELECT scan_date FROM plugin_evidence_vendor_specific
+			SELECT host_id, scan_date FROM plugin_evidence_vendor_specific
 		) AS all_records
+		WHERE host_id IN (' . $allowed_in . ')
 		GROUP BY DATE(scan_date)
 		ORDER BY scan_date DESC');
 
@@ -258,16 +264,28 @@ function evidence_stats() {
 
 	print __('You can search any string in all data.', 'evidence') . '<br/>';
 
-	$dev = db_fetch_cell('SELECT SUM(total) from ( SELECT COUNT(DISTINCT(host_id)) AS total FROM plugin_evidence_entity 
-		UNION SELECT COUNT(DISTINCT(host_id)) AS total FROM plugin_evidence_mac
-		UNION SELECT COUNT(DISTINCT(host_id)) AS total FROM plugin_evidence_ip 
-		UNION SELECT COUNT(DISTINCT(host_id)) AS total FROM plugin_evidence_vendor_specific) AS t1');
-	$vnd = db_fetch_cell('SELECT count(distinct(organization_id)) FROM plugin_evidence_entity');
-	$ent = db_fetch_cell('SELECT COUNT(*) FROM plugin_evidence_entity');
-	$mac = db_fetch_cell('SELECT COUNT(distinct(mac)) FROM plugin_evidence_mac');
-	$ip  = db_fetch_cell('SELECT COUNT(distinct(ip_mask)) FROM plugin_evidence_ip');
-	$ven = db_fetch_cell('SELECT COUNT(*) FROM plugin_evidence_vendor_specific');
-	$old = db_fetch_cell('SELECT MIN(scan_date) FROM plugin_evidence_entity');
+	$allowed = 'host_id IN (' . plugin_evidence_allowed_in() . ')';
+
+	$dev = db_fetch_cell('SELECT COUNT(DISTINCT host_id)
+		FROM (
+			SELECT host_id FROM plugin_evidence_snmp_info
+			UNION
+			SELECT host_id FROM plugin_evidence_entity
+			UNION
+			SELECT host_id FROM plugin_evidence_mac
+			UNION
+			SELECT host_id FROM plugin_evidence_ip
+			UNION
+			SELECT host_id FROM plugin_evidence_vendor_specific
+		) AS t1
+		WHERE ' . $allowed);
+
+	$vnd = db_fetch_cell('SELECT COUNT(DISTINCT organization_id) FROM plugin_evidence_entity WHERE ' . $allowed);
+	$ent = db_fetch_cell('SELECT COUNT(*) FROM plugin_evidence_entity WHERE ' . $allowed);
+	$mac = db_fetch_cell('SELECT COUNT(DISTINCT mac) FROM plugin_evidence_mac WHERE ' . $allowed);
+	$ip  = db_fetch_cell('SELECT COUNT(DISTINCT ip_mask) FROM plugin_evidence_ip WHERE ' . $allowed);
+	$ven = db_fetch_cell('SELECT COUNT(*) FROM plugin_evidence_vendor_specific WHERE ' . $allowed);
+	$old = db_fetch_cell('SELECT MIN(scan_date) FROM plugin_evidence_entity WHERE ' . $allowed);
 
 	print '<br/><br/>';
 	print '<strong>' . __('Number of records', 'evidence') . ':</strong><br/>';
@@ -288,6 +306,7 @@ function evidence_stats() {
 		FROM plugin_evidence_entity AS pee
 		JOIN plugin_evidence_organization AS peo
 		ON pee.organization_id = peo.id
+		WHERE pee.' . $allowed . '
 		GROUP BY pee.organization_id');
 
 	if (cacti_sizeof($vendors)) {
@@ -377,7 +396,7 @@ function evidence_treemap($title, $data) {
 	print '  columns: [';
 
 	foreach ($data['data'] as $key => $value) {
-		print "['" . $data['label'][$key] . "', " . $value . '],';
+		print json_encode([(string) $data['label'][$key], (int) $value], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) . ',';
 	}
 
 	print '  ],';

@@ -368,8 +368,8 @@ if (cacti_sizeof($hosts) > 0) {
 							WHERE host.id = ?',
 							[$host['id']]);
 
-						$text = 'I have found any HW/serial number change on host ' . $host['description'] .
-							' (' . $host['hostname'] . ')<br/><br/>' . PHP_EOL;
+						$text = 'I have found any HW/serial number change on host ' . html_escape($host['description']) .
+							' (' . html_escape($host['hostname']) . ')<br/><br/>' . PHP_EOL;
 
 						if ($diff['snmp_info']) {
 							$text .= '<font color="red">';
@@ -422,7 +422,7 @@ if (cacti_sizeof($hosts) > 0) {
 						}
 
 						send_mail($emails, read_config_option('settings_from_email'),
-							'Plugin evidence - device ' . $host['description'] . ' changed',
+							'Plugin evidence - device ' . preg_replace('/[[:cntrl:]]+/', ' ', $host['description']) . ' changed',
 							$text, '', '', true);
 
 						cacti_log('Plugin evidence - host changed (id:' . $host['id'] . '), sending email notification');

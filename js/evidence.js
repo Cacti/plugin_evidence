@@ -54,66 +54,20 @@ $(function() {
 			$('.latest').click();
 	});
 
-	// display/hide paragraphs
+	// display/hide paragraphs; the preference is saved with a POST so it carries the CSRF token
+	$('input[data-evidence-section]').off('click').on('click', function() {
+		var what = this.id.replace(/^ch_/, '');
+		var paragraph = $('.paragraph_' + what);
+		var show = paragraph.css('display') != 'block';
 
-	$('#ch_info').off('click').on('click', function() {
-		if ($('.paragraph_info').css('display') == 'block') {
-			$('.paragraph_info').css('display','none');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=info&state=false', function() {});
-		} else {
-			$('.paragraph_info').css('display','block');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=info&state=true', function() {});
-		}
-	});
+		paragraph.css('display', show ? 'block' : 'none');
 
-	$('#ch_entity').off('click').on('click', function() {
-		if ($('.paragraph_entity').css('display') == 'block') {
-			$('.paragraph_entity').css('display','none');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=entity&state=false', function() {});
-		} else {
-			$('.paragraph_entity').css('display','block');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=entity&state=true', function() {});
-		}
-	});
-
-	$('#ch_mac').off('click').on('click', function() {
-		if ($('.paragraph_mac').css('display') == 'block') {
-			$('.paragraph_mac').css('display','none');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=mac&state=false', function() {});
-		} else {
-			$('.paragraph_mac').css('display','block');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=mac&state=true', function() {});
-		}
-	});
-
-	$('#ch_ip').off('click').on('click', function() {
-		if ($('.paragraph_ip').css('display') == 'block') {
-			$('.paragraph_ip').css('display','none');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=ip&state=false', function() {});
-		} else {
-			$('.paragraph_ip').css('display','block');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=ip&state=true', function() {});
-		}
-	});
-
-	$('#ch_spec').off('click').on('click', function() {
-		if ($('.paragraph_spec').css('display') == 'block') {
-			$('.paragraph_spec').css('display','none');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=spec&state=false', function() {});
-		} else {
-			$('.paragraph_spec').css('display','block');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=spec&state=true', function() {});
-		}
-	});
-
-	$('#ch_opt').off('click').on('click', function() {
-		if ($('.paragraph_opt').css('display') == 'block') {
-			$('.paragraph_opt').css('display','none');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=opt&state=false', function() {});
-		} else {
-			$('.paragraph_opt').css('display','block');
-			$.get(urlPath+'plugins/evidence/evidence_tab.php?action=setting&what=opt&state=true', function() {});
-		}
+		$.post(urlPath + 'plugins/evidence/evidence_tab.php', {
+			__csrf_magic: csrfMagicToken,
+			action: 'setting',
+			what: what,
+			state: show
+		});
 	});
 });
 
