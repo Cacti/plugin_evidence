@@ -74,11 +74,13 @@ if (is_array($allowed) && in_array($id, $allowed)) {
 		evidence_show_host_info(plugin_evidence_actual_data($host), $id);
 	}
 
-	if ($evidence_records > 0 && ($count_info > 0 || $count_entity > 0 || $count_mac > 0 || $count_ip > 0 || $count_vendor > 0)) {
+	if ($evidence_records <= 0) {
+		print '<br/><br/>' . __('History data store disabled', 'evidence') . '<br/><br/>';
+	} elseif ($count_info > 0 || $count_entity > 0 || $count_mac > 0 || $count_ip > 0 || $count_vendor > 0) {
 		print '<br/><br/><a href="' . $config['url_path'] . 'plugins/evidence/evidence_tab.php?scan_date=-1&host_id=' .
 			$id . '&action=find">' . __('Show older records', 'evidence') . '</a><br/>';
 	} else {
-		print '<br/><br/>' . __('History data store disabled', 'evidence') . '<br/><br/>';
+		print '<br/><br/>' . __('No older data yet', 'evidence') . '<br/><br/>';
 	}
 } else {
 	print __('Permission issue', 'evidence');

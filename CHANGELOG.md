@@ -16,7 +16,7 @@
 * issue#70: Merge `cacti.pot` into every translation catalog so the 17 strings missing from 22 languages reach translators, and rebuild every `.mo` file, including the stale Swedish one
 * issue#71: Skip live SNMP collection on the device edit page for disabled or down devices, which previously stalled the page for the full SNMP timeout of every query
 * issue: Remove the evidence of deleted devices again: Cacti calls the `device_remove` hook with an array of device ids, which the hook bound as a single value, so nothing was deleted and every device deletion logged "A DB Exec Failed!, Error: Array to string conversion"; ids that are not positive integers, including booleans, are ignored rather than turned into another device id
-* issue: Show "History data store disabled" on the device evidence panel when a device has no stored records; the record counts were compared as arrays, so the "Show older records" link always appeared
+* issue: Show "No older data yet" on the device evidence panel when history storage is on but the device has no stored records yet; the record counts were compared as arrays, so the "Show older records" link always appeared
 * issue: Stop an "Undefined array key" warning when showing actual data for a device that has no stored history
 * issue: Fix a fatal `PRIMARY KEY (Array)` error when creating the tables on a fresh install
 * issue: Repoint the plugin hooks from `include/` to `includes/` on every upgrade check, so an install whose stored version already matched no longer keeps broken hooks
