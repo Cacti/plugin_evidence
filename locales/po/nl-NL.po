@@ -317,7 +317,7 @@ msgstr "Ook werkelijke gegevens tonen"
 msgid "ID ORG"
 msgstr "ID ORG"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Nog geen oudere gegevens"
 

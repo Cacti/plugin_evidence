@@ -317,7 +317,7 @@ msgstr "वास्तविक डेटा भी दिखाएं"
 msgid "ID ORG"
 msgstr "संगठन ID"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "अभी तक कोई पुराना डेटा नहीं है"
 

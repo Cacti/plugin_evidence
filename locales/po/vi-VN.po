@@ -317,7 +317,7 @@ msgstr "Hiển thị cả dữ liệu thực tế"
 msgid "ID ORG"
 msgstr "ID tổ chức"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Chưa có dữ liệu cũ hơn"
 

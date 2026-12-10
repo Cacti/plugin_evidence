@@ -316,7 +316,7 @@ msgstr "Sidoo kale muuji xogta dhabta ah"
 msgid "ID ORG"
 msgstr "Aqoonsiga Ururka"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Weli ma jirto xog ka sii horreysay"
 

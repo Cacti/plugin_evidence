@@ -316,7 +316,7 @@ msgstr "Erekana kandi amakuru nyayo"
 msgid "ID ORG"
 msgstr "ID y'Ikigo"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Nta makuru ya kera arahari"
 

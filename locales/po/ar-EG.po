@@ -316,7 +316,7 @@ msgstr "عرض البيانات الفعلية أيضًا"
 msgid "ID ORG"
 msgstr "معرف المؤسسة"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "لا توجد بيانات أقدم بعد"
 

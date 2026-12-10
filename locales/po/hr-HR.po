@@ -315,7 +315,7 @@ msgstr "Prikaži i trenutne podatke"
 msgid "ID ORG"
 msgstr "ID ORG"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Još nema starijih podataka"
 

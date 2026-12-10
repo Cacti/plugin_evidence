@@ -316,7 +316,7 @@ msgstr "Kwakhona bonisa idatha yokwenyani"
 msgid "ID ORG"
 msgstr "I-ID ye-ORG"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Akukho datha indala okwangoku"
 

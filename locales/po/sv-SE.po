@@ -317,7 +317,7 @@ msgstr "Visa även aktuella data"
 msgid "ID ORG"
 msgstr "Organisations-ID"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Det finns ännu inga äldre data"
 

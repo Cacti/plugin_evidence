@@ -317,7 +317,7 @@ msgstr "Mostrar também os dados reais"
 msgid "ID ORG"
 msgstr "ID da organização"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Ainda não existem dados mais antigos"
 

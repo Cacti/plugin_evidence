@@ -317,7 +317,7 @@ msgstr "Εμφάνιση και πραγματικών δεδομένων"
 msgid "ID ORG"
 msgstr "ID οργανισμού"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Δεν υπάρχουν ακόμη παλαιότερα δεδομένα"
 

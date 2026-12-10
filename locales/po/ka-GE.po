@@ -317,7 +317,7 @@ msgstr ""
 msgid "ID ORG"
 msgstr ""
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr ""
 

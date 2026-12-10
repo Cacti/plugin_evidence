@@ -317,7 +317,7 @@ msgstr "Gerçek verileri de göster"
 msgid "ID ORG"
 msgstr "ORG Kimliği"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Henüz daha eski veri yok"
 

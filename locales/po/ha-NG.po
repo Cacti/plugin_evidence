@@ -316,7 +316,7 @@ msgstr "Haka kuma nuna ainihin bayanai"
 msgid "ID ORG"
 msgstr "ID na Ƙungiya"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Babu tsofaffin bayanai tukuna"
 

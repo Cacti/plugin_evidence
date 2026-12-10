@@ -316,7 +316,7 @@ msgstr "Tún fi dátà gidi hàn"
 msgid "ID ORG"
 msgstr "ID ÀJỌ"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "Kò sí dátà àtijọ́ síbẹ̀"
 

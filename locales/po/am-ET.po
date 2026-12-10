@@ -316,7 +316,7 @@ msgstr "እንዲሁም ትክክለኛውን ውሂብ አሳይ"
 msgid "ID ORG"
 msgstr "የድርጅት መታወቂያ"
 
-#: includes/functions.php
+#: evidence.php includes/functions.php
 msgid "No older data yet"
 msgstr "እስካሁን ምንም የቆየ ውሂብ የለም"
 
