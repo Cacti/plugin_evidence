@@ -268,6 +268,8 @@ function evidence_stats() {
 
 	$dev = db_fetch_cell('SELECT COUNT(DISTINCT host_id)
 		FROM (
+			SELECT host_id FROM plugin_evidence_snmp_info
+			UNION
 			SELECT host_id FROM plugin_evidence_entity
 			UNION
 			SELECT host_id FROM plugin_evidence_mac

@@ -1628,29 +1628,12 @@ function evidence_show_host_data($host_id, $scan_date) {
 
 		// prepare actual data
 		$act_date = date('Y-m-d H:i:s');
+		$act_data = [];
 
-		if (isset($data['snmp_info'])) {
-			$act_data['snmp_info'][$act_date] = $data['snmp_info'];
-		}
-
-		if (isset($data['entity'])) {
-			$act_data['entity'][$act_date] = $data['entity'];
-		}
-
-		if (isset($data['mac'])) {
-			$act_data['mac'][$act_date] = $data['mac'];
-		}
-
-		if (isset($data['ip'])) {
-			$act_data['ip'][$act_date] = $data['ip'];
-		}
-
-		if (isset($data['spec'])) {
-			$act_data['spec'][$act_date] = $data['spec'];
-		}
-
-		if (isset($data['opt'])) {
-			$act_data['opt'][$act_date] = $data['opt'];
+		foreach (['snmp_info', 'entity', 'mac', 'ip', 'spec', 'opt'] as $type) {
+			if (isset($data[$type])) {
+				$act_data[$type][$act_date] = $data[$type];
+			}
 		}
 	}
 
@@ -1660,33 +1643,13 @@ function evidence_show_host_data($host_id, $scan_date) {
 		$data = $history_data;
 
 		if (get_filter_request_var('actual')) {
-			if (isset($data['snmp_info']) && isset($act_data['snmp_info'])) {
-				$data['snmp_info'] += $act_data['snmp_info'];
+			// A device without stored history still shows its live scan.
+			foreach ($act_data as $type => $records) {
+				$data[$type] = ($data[$type] ?? []) + $records;
 			}
 
-			if (isset($data['entity']) && isset($act_data['entity'])) {
-				$data['entity'] += $act_data['entity'];
-			}
-
-			if (isset($data['mac']) && isset($act_data['mac'])) {
-				$data['mac'] += $act_data['mac'];
-			}
-
-			if (isset($data['ip']) && isset($act_data['ip'])) {
-				$data['ip'] += $act_data['ip'];
-			}
-
-			if (isset($data['spec']) && isset($act_data['spec'])) {
-				$data['spec'] += $act_data['spec'];
-			}
-
-			if (isset($data['opt']) && isset($act_data['opt'])) {
-				$data['opt'] += $act_data['opt'];
-			}
-
-			if (isset($data['dates']) && is_array($data['dates'])) {
-				array_unshift($data['dates'], $act_date);
-			}
+			$data['dates'] = $data['dates'] ?? [];
+			array_unshift($data['dates'], $act_date);
 		}
 
 		if (!isset($data['dates'])) {

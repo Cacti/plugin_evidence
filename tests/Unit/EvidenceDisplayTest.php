@@ -594,6 +594,23 @@ it('escapes the vendor name of a live scan in the history listing', function () 
 		->and($html)->toContain('&lt;i&gt;Vendor&lt;/i&gt;');
 });
 
+it('shows the live scan for a device without stored history', function () {
+	evidence_test_set_config_option('evidence_records', 5);
+	evidence_test_set_request_var('actual', 1);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', array_merge(evidence_test_host(), ['id' => 2]));
+
+	$GLOBALS['__test_snmp_get'] = 'live-sysname';
+
+	ob_start();
+	evidence_show_host_data(2, -1);
+	$html = ob_get_clean();
+
+	expect($html)->toContain('live-sysname')
+		->and($html)->toContain('Actual data')
+		->and($html)->not->toContain('No older data yet');
+});
+
 it('escapes every section of the device evidence panel', function () {
 	$data = [
 		'org_name'  => '<x-org>',
