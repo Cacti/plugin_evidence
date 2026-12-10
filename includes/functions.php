@@ -162,7 +162,9 @@ function plugin_evidence_host_edit_bottom() {
 
 		$host = is_array($host) ? $host : [];
 
-		if (cacti_sizeof($host)) {
+		$allowed_lookup = plugin_evidence_allowed_lookup();
+
+		if (cacti_sizeof($host) && isset($allowed_lookup[(int) $host['id']])) {
 			// Live SNMP against a disabled or down device blocks the page for timeout * retries per query.
 			if (($host['disabled'] ?? '') == 'on' || !in_array((int) ($host['status'] ?? 0), [2, 3], true)) {
 				print html_escape(__('Disabled/down device. No actual data', 'evidence'));
@@ -412,6 +414,19 @@ function plugin_evidence_allowed_lookup($reset = false) {
 }
 
 /**
+ * Returns the current user's allowed device ids as an SQL IN list.
+ *
+ * The ids come from plugin_evidence_allowed_lookup()'s intval-mapped keys,
+ * so the list is safe to interpolate; '0' matches nothing when the user has
+ * no allowed devices.
+ *
+ * @return string Comma-separated device ids.
+ */
+function plugin_evidence_allowed_in() {
+	return implode(',', array_keys(plugin_evidence_allowed_lookup()) ?: [0]);
+}
+
+/**
  * Returns the validated scan_date request value.
  *
  * Only the exact strings '-1' (all history) and '-2' (only last changed
@@ -469,10 +484,9 @@ function evidence_find() {
 	if (isset($host_id)) {
 		evidence_show_host_data($host_id, $scan_date);
 	} elseif (isset($template_id)) {
-		// The allowed ids are intval-mapped keys, so the IN list is safe to interpolate.
 		$hosts = db_fetch_assoc_prepared('SELECT id FROM host
 			WHERE host_template_id = ?
-			AND id IN (' . implode(',', array_keys($allowed_lookup) ?: [0]) . ')',
+			AND id IN (' . plugin_evidence_allowed_in() . ')',
 			[$template_id]);
 
 		if (cacti_sizeof($hosts) > 0) {
@@ -1300,15 +1314,22 @@ function plugin_evidence_find() {
 		return false;
 	}
 
-	$f = trim(html_escape_request_var('find_text'));
+	$f = trim((string) get_filter_request_var('find_text', FILTER_VALIDATE_REGEXP, ['options' => ['regexp' => '/^([a-zA-Z0-9_\-\.:\+ ]+)$/']]));
 
-	$sql_where = "sysdescr RLIKE '" . $f . "'
-		OR syscontact RLIKE '" . $f . "'
-		OR sysname RLIKE '" . $f . "'
-		OR syslocation RLIKE '" . $f . "' ";
+	$rlike = function ($columns) use ($f) {
+		return [
+			'(' . implode(' OR ', array_map(fn ($column) => $column . ' RLIKE ?', $columns)) . ')',
+			array_fill(0, count($columns), $f)
+		];
+	};
 
-	$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count FROM plugin_evidence_snmp_info
-		WHERE ' . $sql_where . 'GROUP BY host_id');
+	[$sql_where, $params] = $rlike(['sysdescr', 'syscontact', 'sysname', 'syslocation']);
+
+	$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count
+		FROM plugin_evidence_snmp_info
+		WHERE ' . $sql_where . '
+		GROUP BY host_id',
+		$params);
 
 	print '<div class="paragraph_info">';
 	print '<br/><span class="bold">' . $datatypes['info'] . '</span><br/>';
@@ -1317,21 +1338,14 @@ function plugin_evidence_find() {
 
 	print '</div>';
 
-	$sql_where = "descr RLIKE '" . $f . "'
-		OR name RLIKE '" . $f . "'
-		OR hardware_rev RLIKE '" . $f . "'
-		OR firmware_rev RLIKE '" . $f . "'
-		OR software_rev RLIKE '" . $f . "'
-		OR serial_num RLIKE '" . $f . "'
-		OR mfg_date RLIKE '" . $f . "'
-		OR model_name RLIKE '" . $f . "'
-		OR alias RLIKE '" . $f . "'
-		OR asset_id RLIKE '" . $f . "'
-		OR mfg_date RLIKE '" . $f . "'
-		OR uuid RLIKE '" . $f . "' ";
+	[$sql_where, $params] = $rlike(['descr', 'name', 'hardware_rev', 'firmware_rev', 'software_rev', 'serial_num',
+		'mfg_date', 'model_name', 'alias', 'asset_id', 'uuid']);
 
-	$data = db_fetch_assoc('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count FROM plugin_evidence_entity
-		WHERE ' . $sql_where . ' GROUP BY host_id');
+	$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count
+		FROM plugin_evidence_entity
+		WHERE ' . $sql_where . '
+		GROUP BY host_id',
+		$params);
 
 	print '<div class="paragraph_entity">';
 	print '<br/><span class="bold">' . $datatypes['entity'] . '</span><br/>';
@@ -1340,8 +1354,11 @@ function plugin_evidence_find() {
 
 	print '</div>';
 
-	$data = db_fetch_assoc_prepared("SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count FROM plugin_evidence_mac
-		WHERE mac RLIKE '" . $f . "' GROUP BY host_id");
+	$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count
+		FROM plugin_evidence_mac
+		WHERE mac RLIKE ?
+		GROUP BY host_id',
+		[$f]);
 
 	print '<div class="paragraph_mac">';
 	print '<br/><span class="bold">' . $datatypes['mac'] . '</span><br/>';
@@ -1350,8 +1367,11 @@ function plugin_evidence_find() {
 
 	print '</div>';
 
-	$data = db_fetch_assoc_prepared("SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count FROM plugin_evidence_ip
-		WHERE ip_mask RLIKE '" . $f . "' GROUP BY host_id");
+	$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count
+		FROM plugin_evidence_ip
+		WHERE ip_mask RLIKE ?
+		GROUP BY host_id',
+		[$f]);
 
 	print '<div class="paragraph_ip">';
 	print '<br/><span class="bold">' . $datatypes['ip'] . '</span><br/>';
@@ -1360,14 +1380,16 @@ function plugin_evidence_find() {
 
 	print '</div>';
 
-	$sql_where = "oid RLIKE '" . $f . "'
-		OR description RLIKE '" . $f . "'
-		OR value RLIKE '" . $f . "' ";
+	[$sql_where, $params] = $rlike(['oid', 'description', 'value']);
 
 	// Keep vendor search matches separate so each checkbox controls its export.
 	foreach (['spec' => 'yes', 'opt' => 'no'] as $type => $mandatory) {
-		$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count FROM plugin_evidence_vendor_specific
-			WHERE (' . $sql_where . ') AND mandatory = ? GROUP BY host_id', [$mandatory]);
+		$data = db_fetch_assoc_prepared('SELECT host_id, MIN(scan_date) AS scan_date, COUNT(*) AS record_count
+			FROM plugin_evidence_vendor_specific
+			WHERE ' . $sql_where . '
+			AND mandatory = ?
+			GROUP BY host_id',
+			array_merge($params, [$mandatory]));
 
 		print '<div class="paragraph_' . $type . '">';
 		print '<br/><span class="bold">' . $datatypes[$type] . '</span><br/>';
@@ -1597,11 +1619,11 @@ function evidence_show_host_data($host_id, $scan_date) {
 		$data = plugin_evidence_actual_data($host);
 
 		if (isset($data['org_name'])) {
-			print $data['org_name'];
+			print html_escape($data['org_name']);
 		}
 
 		if (isset($data['org_id'])) {
-			print ' (' . __('ID ORG', 'evidence') . ': ' . $data['org_id'] . ')' . '<br/>';
+			print ' (' . __('ID ORG', 'evidence') . ': ' . html_escape($data['org_id']) . ')' . '<br/>';
 		}
 
 		// prepare actual data
@@ -1748,9 +1770,9 @@ function evidence_show_host_data($host_id, $scan_date) {
 				$act = $date == $act_date ? __('Actual data', 'evidence') : '';
 
 				if ($change) {
-					print '<dt><span class="bold drillDown ' . $lclass . '">' . $date . $date_count_label . ' ' . __('Changed', 'evidence') . ' - ' . $where . ' ' . $act . '</span></dt>';
+					print '<dt><span class="bold drillDown ' . $lclass . '">' . html_escape($date) . $date_count_label . ' ' . __('Changed', 'evidence') . ' - ' . $where . ' ' . $act . '</span></dt>';
 				} else {
-					print '<dt><span class="bold drillDown ' . $lclass . '">' . $date . $date_count_label . ' ' . $act . '</span></dt>';
+					print '<dt><span class="bold drillDown ' . $lclass . '">' . html_escape($date) . $date_count_label . ' ' . $act . '</span></dt>';
 				}
 				print '<dd>';
 
@@ -1764,11 +1786,11 @@ function evidence_show_host_data($host_id, $scan_date) {
 
 					foreach ($data['snmp_info'][$date] as $key => $value) {
 						if (!is_array($value)) {
-							print $key . ': ' . $value . '<br/>';
+							print html_escape($key) . ': ' . html_escape($value) . '<br/>';
 						} else {
 							// nested array
 							foreach ($value as $xkey => $xvalue) {
-								print $xkey . ': ' . $xvalue . '<br/>';
+								print html_escape($xkey) . ': ' . plugin_evidence_html($xvalue) . '<br/>';
 							}
 						}
 					}
@@ -1788,7 +1810,7 @@ function evidence_show_host_data($host_id, $scan_date) {
 					foreach ($data['entity'][$date] as $entity) {
 						foreach ($entity as $key => $value) {
 							if ($value != '') {
-								print $key . ': ' . $value . ' | ';
+								print html_escape($key) . ': ' . html_escape($value) . ' | ';
 							}
 						}
 
@@ -1810,7 +1832,7 @@ function evidence_show_host_data($host_id, $scan_date) {
 					print '<table class="cactiTable"><tr>';
 
 					foreach ($data['mac'][$date] as $mac) {
-						print '<td>' . $mac . '</td>';
+						print '<td>' . html_escape($mac) . '</td>';
 						$count++;
 
 						if ($count > 5) {
@@ -1835,7 +1857,7 @@ function evidence_show_host_data($host_id, $scan_date) {
 					print '<table class="cactiTable"><tr>';
 
 					foreach ($data['ip'][$date] as $ip) {
-						print '<td>' . $ip . '</td>';
+						print '<td>' . html_escape($ip) . '</td>';
 						$count++;
 
 						if ($count > 5) {
@@ -1857,17 +1879,9 @@ function evidence_show_host_data($host_id, $scan_date) {
 					print '<span class="bold">' . __('Vendor specific information', 'evidence') . ':</span><br/>';
 
 					foreach ($data['spec'][$date] as $spec) {
-						print $spec['description'] . ': ';
-						print display_tooltip('OID: ' . $spec['oid']);
-
-						if (!is_array($spec['value'])) {
-							print $spec['value'];
-						} else {
-							// nested array
-							foreach ($spec['value'] as $key => $value) {
-								print implode(', ', $value);
-							}
-						}
+						print html_escape($spec['description']) . ': ';
+						print display_tooltip(html_escape('OID: ' . $spec['oid']));
+						print plugin_evidence_html($spec['value']);
 
 						print '<br/>';
 					}
@@ -1882,17 +1896,9 @@ function evidence_show_host_data($host_id, $scan_date) {
 					print '<span class="bold">' . __('Vendor optional information', 'evidence') . ':</span><br/>';
 
 					foreach ($data['opt'][$date] as $opt) {
-						print $opt['description'] . ': ';
-						print display_tooltip('OID: ' . $opt['oid']);
-
-						if (!is_array($opt['value'])) {
-							print $opt['value'];
-						} else {
-							// nested array
-							foreach ($opt['value'] as $key => $value) {
-								print implode(', ', $value);
-							}
-						}
+						print html_escape($opt['description']) . ': ';
+						print display_tooltip(html_escape('OID: ' . $opt['oid']));
+						print plugin_evidence_html($opt['value']);
 
 						print '<br/>';
 					}
@@ -1941,11 +1947,11 @@ function evidence_show_host_info($data, $host_id) {
 	$short = false;
 
 	if (isset($data['org_name'])) {
-		print $data['org_name'];
+		print html_escape($data['org_name']);
 	}
 
 	if (isset($data['org_id'])) {
-		print ' (' . $data['org_id'] . ')';
+		print ' (' . html_escape($data['org_id']) . ')';
 	}
 
 	if (isset($data['snmp_info'])) {
@@ -1954,7 +1960,7 @@ function evidence_show_host_info($data, $host_id) {
 		print '<table class="cactiTable"><tr class="top">';
 
 		foreach ($data['snmp_info'][0] as $key => $value) {
-			print '<tr><td>' . preg_replace('/[^[:print:]\r\n]/', '', $key) . ':</td><td> ' . preg_replace('/[^[:print:]\r\n]/', '', $value) . '</td></tr>';
+			print '<tr><td>' . html_escape(preg_replace('/[^[:print:]\r\n]/', '', $key)) . ':</td><td> ' . html_escape(preg_replace('/[^[:print:]\r\n]/', '', (string) $value)) . '</td></tr>';
 		}
 		print '</table>';
 	}
@@ -1974,7 +1980,7 @@ function evidence_show_host_info($data, $host_id) {
 
 			foreach ($row as $key => $value) {
 				if ($value != '') {
-					print $key . ': ' . $value . '<br/>';
+					print html_escape($key) . ': ' . html_escape($value) . '<br/>';
 				}
 			}
 			print '</td>';
@@ -1982,7 +1988,7 @@ function evidence_show_host_info($data, $host_id) {
 		print '</tr></table>';
 
 		if ($short) {
-			print '<a href="' . $config['url_path'] . 'plugins/evidence/evidence_tab.php?host_id=' . $host_id .
+			print '<a href="' . $config['url_path'] . 'plugins/evidence/evidence_tab.php?host_id=' . (int) $host_id .
 			'&action=find&template_id=-1&scan_date=-2">' .
 			__('Show only first 3 items, for the full listing click here', 'evidence') . '</a><br/>';
 		}
@@ -1994,7 +2000,7 @@ function evidence_show_host_info($data, $host_id) {
 		print '<table class="cactiTable"><tr>';
 
 		foreach ($data['mac'] as $mac) {
-			print '<td>' . $mac . '</td>';
+			print '<td>' . html_escape($mac) . '</td>';
 			$count++;
 
 			if ($count > 4) {
@@ -2011,7 +2017,7 @@ function evidence_show_host_info($data, $host_id) {
 		print '<table class="cactiTable"><tr>';
 
 		foreach ($data['ip'] as $ip) {
-			print '<td>' . $ip . '</td>';
+			print '<td>' . html_escape($ip) . '</td>';
 			$count++;
 
 			if ($count > 4) {
@@ -2026,18 +2032,9 @@ function evidence_show_host_info($data, $host_id) {
 		print '<br/><span class="bold">' . $datatypes['spec'] . ':</span><br/>';
 
 		foreach ($data['spec'] as $row) {
-			print $row['description'] . ': ';
-			print display_tooltip('OID: ' . $row['oid']);
-
-			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
-			} else {
-				// nested array
-				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
-				}
-				print '<br/>';
-			}
+			print html_escape($row['description']) . ': ';
+			print display_tooltip(html_escape('OID: ' . $row['oid']));
+			print plugin_evidence_html($row['value']) . '<br/>';
 		}
 	}
 
@@ -2045,160 +2042,34 @@ function evidence_show_host_info($data, $host_id) {
 		print '<br/><span class="bold">' . $datatypes['opt'] . ':</span><br/>';
 
 		foreach ($data['opt'] as $row) {
-			print $row['description'] . ': ';
-			print display_tooltip('OID: ' . $row['oid']);
-
-			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
-			} else {
-				// nested array
-				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
-				}
-				print '<br/>';
-			}
+			print html_escape($row['description']) . ': ';
+			print display_tooltip(html_escape('OID: ' . $row['oid']));
+			print plugin_evidence_html($row['value']) . '<br/>';
 		}
 	}
 }
 
 /**
- * Renders a live-scanned device's full evidence data (system info,
- * Entity MIB entries, MAC/IP addresses, mandatory and optional
- * vendor-specific data) on the Evidence tab, without the truncation
- * applied by evidence_show_host_info(). Currently has no production
- * call sites in this plugin; evidence_show_host_data() renders its
- * 'actual' (live-scanned) data inline instead of calling this helper.
+ * Escapes an evidence value for HTML output. Nested vendor-specific values
+ * are flattened and joined, because SNMP walks return arrays of rows.
  *
- * @param array $data The evidence data as returned by
- *                    plugin_evidence_actual_data().
+ * @param mixed  $value The value to escape.
+ * @param string $glue  Separator placed between flattened values.
  *
- * @return void Outputs the evidence data HTML directly.
- *
- * @global array $config    Cacti global configuration array; used to
- *                          locate include/arrays.php.
- * @global array $datatypes Map of evidence datatype keys to their
- *                          display labels, used as section headings.
+ * @return string The escaped value.
  */
-function evidence_show_actual_data($data) {
-	global $config, $datatypes;
+function plugin_evidence_html($value, $glue = ', ') {
+	if (is_array($value)) {
+		$values = [];
 
-	include_once($config['base_path'] . '/plugins/evidence/includes/arrays.php');
+		array_walk_recursive($value, function ($entry) use (&$values) {
+			$values[] = (string) $entry;
+		});
 
-	if (isset($data['org_name'])) {
-		print $data['org_name'];
+		$value = implode($glue, $values);
 	}
 
-	if (isset($data['org_id'])) {
-		print ' (' . $data['org_id'] . ')';
-	}
-
-	if (isset($data['snmp_info'])) {
-		print '<br/><span class="bold">' . $datatypes['info'] . ':</span><br/>';
-
-		print '<table class="cactiTable"><tr class="top">';
-
-		foreach ($data['snmp_info'] as $row) {
-			print '<td>';
-
-			foreach ($row as $key => $value) {
-				if ($value != '') {
-					print preg_replace('/[^[:print:]\r\n]/', '', $key) . ': ' . preg_replace('/[^[:print:]\r\n]/', '', $value) . '<br/>';
-				}
-			}
-			print '</td>';
-		}
-		print '</tr></table>';
-	}
-
-	if (isset($data['entity'])) {
-		print '<br/><span class="bold">' . $datatypes['entity'] . ':</span><br/>';
-
-		print '<table class="cactiTable"><tr class="top">';
-
-		foreach ($data['entity'] as $row) {
-			print '<td>';
-
-			foreach ($row as $key => $value) {
-				if ($value != '') {
-					print $key . ': ' . $value . '<br/>';
-				}
-			}
-			print '</td>';
-		}
-		print '</tr></table>';
-	}
-
-	if (isset($data['mac'])) {
-		$count = 0;
-		print '<br/><class="bold">' . $datatypes['mac'] . ':</span><br/>';
-		print '<table class="cactiTable"><tr>';
-
-		foreach ($data['mac'] as $mac) {
-			print '<td>' . $mac . '</td>';
-			$count++;
-
-			if ($count > 4) {
-				$count = 0;
-				print '</tr><tr>';
-			}
-		}
-		print '</tr></table>';
-	}
-
-	if (isset($data['ip'])) {
-		$count = 0;
-		print '<br/><span class="bold">' . $datatypes['ip'] . ':</span><br/>';
-		print '<table class="cactiTable"><tr>';
-
-		foreach ($data['ip'] as $ip) {
-			print '<td>' . $ip . '</td>';
-			$count++;
-
-			if ($count > 4) {
-				$count = 0;
-				print '</tr><tr>';
-			}
-		}
-		print '</tr></table>';
-	}
-
-	if (isset($data['spec'])) {
-		print '<br/><span class="bold">' . $datatypes['spec'] . ':</span><br/>';
-
-		foreach ($data['spec'] as $row) {
-			print $row['description'] . ': ';
-			print display_tooltip('OID: ' . $row['oid']);
-
-			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
-			} else {
-				// nested array
-				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
-				}
-				print '<br/>';
-			}
-		}
-	}
-
-	if (isset($data['opt'])) {
-		print '<br/><span class="bold">' . $datatypes['opt'] . ':</span><br/>';
-
-		foreach ($data['opt'] as $row) {
-			print $row['description'] . ': ';
-			print display_tooltip('OID: ' . $row['oid']);
-
-			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
-			} else {
-				// nested array
-				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
-				}
-				print '<br/>';
-			}
-		}
-	}
+	return html_escape((string) $value);
 }
 
 /**
@@ -2227,7 +2098,7 @@ function plugin_evidence_array_to_table($array, $columns = 1) {
 		foreach ($array as $item) {
 			if (is_array($item)) {
 				foreach ($item as $key => $value) {
-					$output .= '<td>' . $key . ' = ' . $value . '</td>';
+					$output .= '<td>' . plugin_evidence_html($key) . ' = ' . plugin_evidence_html($value) . '</td>';
 					$col++;
 
 					if ($col >= $columns) {
@@ -2236,7 +2107,7 @@ function plugin_evidence_array_to_table($array, $columns = 1) {
 					}
 				}
 			} else {
-				$output .= '<td>' . $item . '</td>';
+				$output .= '<td>' . plugin_evidence_html($item) . '</td>';
 			}
 
 			$col++;
@@ -2281,9 +2152,9 @@ function plugin_evidence_display_paragraph($data) {
 		foreach ($data as $row) {
 			$desc = db_fetch_cell_prepared('SELECT description FROM host WHERE id = ?', [$row['host_id']]);
 
-			print '<a href="' . $config['url_path'] . 'plugins/evidence/evidence_tab.php?action=find&scan_date=' .
-			substr($row['scan_date'],0,10) . '&host_id=' . $row['host_id'] . '">' . $desc .
-			'</a> (' . $row['scan_date'] . '), ' .
+			print '<a href="' . html_escape($config['url_path'] . 'plugins/evidence/evidence_tab.php?action=find&scan_date=' .
+			urlencode(substr((string) $row['scan_date'], 0, 10)) . '&host_id=' . (int) $row['host_id']) . '">' . html_escape((string) $desc) .
+			'</a> (' . html_escape((string) $row['scan_date']) . '), ' .
 				__('ID: %d, found in %d records', (int) $row['host_id'], (int) $row['record_count'], 'evidence') . '<br/>';
 		}
 	} else {
