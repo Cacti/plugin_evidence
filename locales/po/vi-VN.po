@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "Chỉ hiển thị 3 mục đầu tiên, nhấp vào đây để xem danh sách đầy đủ"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "Các địa chỉ IP"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "Các địa chỉ MAC"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "Không được phép lưu lịch sử. Không có gì để thực hiện."
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "Bản ghi cũ nhất: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "Đặc thù theo nhà cung cấp"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "Bản ghi cũ nhất: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

@@ -1684,7 +1684,7 @@ function evidence_show_host_data($host_id, $scan_date) {
 				$data['opt'] += $act_data['opt'];
 			}
 
-			if (is_array($data['dates'])) {
+			if (isset($data['dates']) && is_array($data['dates'])) {
 				array_unshift($data['dates'], $act_date);
 			}
 		}
@@ -1785,13 +1785,8 @@ function evidence_show_host_data($host_id, $scan_date) {
 					print '<table class="cactiTable"><tr><td>';
 
 					foreach ($data['snmp_info'][$date] as $key => $value) {
-						if (!is_array($value)) {
-							print html_escape($key) . ': ' . html_escape($value) . '<br/>';
-						} else {
-							// nested array
-							foreach ($value as $xkey => $xvalue) {
-								print html_escape($xkey) . ': ' . plugin_evidence_html($xvalue) . '<br/>';
-							}
+						foreach ((is_array($value) ? $value : [$key => $value]) as $xkey => $xvalue) {
+							print html_escape($xkey) . ': ' . plugin_evidence_html($xvalue) . '<br/>';
 						}
 					}
 					print '</td></tr></table>';

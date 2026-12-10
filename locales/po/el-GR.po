@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "Εμφάνιση μόνο των 3 πρώτων στοιχείων, για την πλήρη λίστα κάντε κλικ εδώ"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "Διευθύνσεις IP"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "Διευθύνσεις MAC"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "Η αποθήκευση ιστορικού δεν επιτρέπεται. Καμία ενέργεια."
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "Παλαιότερη εγγραφή: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "Ειδικό κατασκευαστή"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "Παλαιότερη εγγραφή: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

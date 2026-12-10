@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "처음 3개 항목만 표시합니다. 전체 목록을 보려면 여기를 클릭하십시오"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "IP 주소"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "MAC 주소"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "이력 저장이 허용되지 않습니다. 수행할 작업이 없습니다."
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "가장 오래된 레코드: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "공급업체별"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "가장 오래된 레코드: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

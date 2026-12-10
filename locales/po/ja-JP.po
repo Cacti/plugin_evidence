@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "最初の 3 件のみ表示しています。全一覧を表示するにはここをクリックしてください"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "IP アドレス"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "MAC アドレス"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "履歴の保存は許可されていません。実行する処理はありません。"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "最古のレコード: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "ベンダー固有"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "最古のレコード: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

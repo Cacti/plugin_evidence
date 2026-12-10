@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "Mostra solo i primi 3 elementi; per l'elenco completo fai clic qui"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "Indirizzi IP"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "Indirizzi MAC"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "L'archiviazione della cronologia non è consentita. Nessuna operazione da eseguire."
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "Record più vecchio: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "Specifico del produttore"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "Record più vecchio: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

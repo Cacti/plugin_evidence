@@ -538,21 +538,84 @@ it('escapes the device fields in the evidence heading', function () {
 		->and($html)->toContain('&lt;img src=x onerror=alert(1)&gt;');
 });
 
-it('escapes stored evidence values in the history listing', function () {
+it('escapes every evidence section in the history listing', function () {
 	evidence_test_set_config_option('evidence_records', 5);
 
 	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', ['id' => 1, 'description' => 'Edge Router']);
 
-	evidence_test_mock_db('db_fetch_assoc_prepared', 'plugin_evidence_snmp_info', [
-		['host_id' => 1, 'scan_date' => '2024-05-02 09:00:00', 'sysname' => '<script>alert(1)</script>'],
-	]);
+	$date = '2024-05-02 09:00:00';
+	$rows = [
+		'plugin_evidence_snmp_info' => [['host_id' => 1, 'scan_date' => $date, 'sysname' => '<x-sys>']],
+		'plugin_evidence_entity'    => [['host_id' => 1, 'scan_date' => $date, 'serial_num' => '<x-ent>']],
+		'plugin_evidence_mac'       => array_fill(0, 7, ['host_id' => 1, 'scan_date' => $date, 'mac' => '<x-mac>']),
+		'plugin_evidence_ip'        => array_fill(0, 7, ['host_id' => 1, 'scan_date' => $date, 'ip_mask' => '<x-ip>']),
+	];
+
+	evidence_test_mock_db('db_fetch_assoc_prepared', fn () => true, function ($sql) use ($rows, $date) {
+		foreach ($rows as $table => $result) {
+			if (strpos($sql, $table) !== false) {
+				return $result;
+			}
+		}
+
+		if (strpos($sql, 'plugin_evidence_vendor_specific') !== false) {
+			$type = strpos($sql, '"yes"') !== false ? 'spec' : 'opt';
+
+			return [['host_id' => 1, 'scan_date' => $date, 'description' => "<x-$type-d>", 'oid' => "<x-$type-o>", 'value' => ["<x-$type-v>"]]];
+		}
+
+		return [];
+	});
 
 	ob_start();
 	evidence_show_host_data(1, -1);
 	$html = ob_get_clean();
 
-	expect($html)->not->toContain('<script>alert(1)</script>')
-		->and($html)->toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
+	foreach (['sys', 'ent', 'mac', 'ip', 'spec-d', 'spec-o', 'spec-v', 'opt-d', 'opt-o', 'opt-v'] as $marker) {
+		expect($html)->not->toContain("<x-$marker>")
+			->and($html)->toContain("&lt;x-$marker&gt;");
+	}
+});
+
+it('escapes the vendor name of a live scan in the history listing', function () {
+	evidence_test_set_config_option('evidence_records', 5);
+	evidence_test_set_request_var('actual', 1);
+
+	evidence_test_mock_db('db_fetch_row_prepared', 'FROM host', array_merge(evidence_test_host(), ['id' => 2]));
+	evidence_test_mock_db('db_fetch_cell_prepared', 'FROM plugin_evidence_organization', '<i>Vendor</i>');
+
+	$GLOBALS['__test_snmp_get'] = 'iso.1.3.6.1.4.1.9.1.1';
+
+	ob_start();
+	evidence_show_host_data(2, -1);
+	$html = ob_get_clean();
+
+	expect($html)->not->toContain('<i>Vendor</i>')
+		->and($html)->toContain('&lt;i&gt;Vendor&lt;/i&gt;');
+});
+
+it('escapes every section of the device evidence panel', function () {
+	$data = [
+		'org_name'  => '<x-org>',
+		'org_id'    => '<x-orgid>',
+		'snmp_info' => [['sysname' => '<x-sys>']],
+		'entity'    => array_fill(0, 5, ['serial_num' => '<x-ent>']),
+		'mac'       => array_fill(0, 6, '<x-mac>'),
+		'ip'        => array_fill(0, 6, '<x-ip>'),
+		'spec'      => [['description' => '<x-spec-d>', 'oid' => '<x-spec-o>', 'value' => [['<x-spec-v>']]]],
+		'opt'       => [['description' => '<x-opt-d>', 'oid' => '<x-opt-o>', 'value' => '<x-opt-v>']],
+	];
+
+	ob_start();
+	evidence_show_host_info($data, 7);
+	$html = ob_get_clean();
+
+	foreach (['org', 'orgid', 'sys', 'ent', 'mac', 'ip', 'spec-d', 'spec-o', 'spec-v', 'opt-d', 'opt-o', 'opt-v'] as $marker) {
+		expect($html)->not->toContain("<x-$marker>")
+			->and($html)->toContain("&lt;x-$marker&gt;");
+	}
+
+	expect($html)->toContain('host_id=7&action=find');
 });
 
 it('merges actual scan data into the history listing when requested', function () {

@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "केवल पहले 3 आइटम दिखाएं, पूरी सूची के लिए यहाँ क्लिक करें"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "IP पते"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "MAC पते"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "इतिहास संग्रहीत करने की अनुमति नहीं है। करने के लिए कुछ नहीं है।"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "सबसे पुराना रिकॉर्ड: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "विक्रेता विशिष्ट"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "सबसे पुराना रिकॉर्ड: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

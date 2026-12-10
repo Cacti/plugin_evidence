@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "僅顯示前 3 個項目，按一下此處查看完整清單"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "IP 位址"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "MAC 位址"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "不允許儲存歷史記錄。無須執行任何動作。"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "最舊記錄：%d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "廠商特定"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "最舊記錄：%d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

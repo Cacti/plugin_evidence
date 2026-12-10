@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr "Показване само на първите 3 елемента, за пълния списък щракнете тук"
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "IP адреси"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "MAC адреси"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
@@ -307,9 +305,9 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr "Съхраняването на история не е разрешено. Няма какво да се направи."
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "ID: %d, stored records: %d"
-msgstr "Най-стар запис: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -332,9 +330,9 @@ msgid "Vendor specific"
 msgstr "Специфично за производителя"
 
 #: includes/functions.php
-#, fuzzy, php-format
+#, php-format
 msgid "Records: %d"
-msgstr "Най-стар запис: %d"
+msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"

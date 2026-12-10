@@ -164,6 +164,10 @@ $unmeasured_allowlist = [
 	'evidence_tab.php',    // web UI tab entry point (chdir + require auth.php); not loadable in the isolated unit process
 	'poller_evidence.php', // CLI poller entry point (require cli_check.php); not loadable in the isolated unit process
 
+	'index.php',                     // directory access guard (header redirect only); no measurable logic
+	'data/index.php',                // directory access guard (header redirect only); no measurable logic
+	'images/index.php',              // directory access guard (header redirect only); no measurable logic
+	'locales/index.php',             // directory access guard (header redirect only); no measurable logic
 	'locales/LC_MESSAGES/index.php', // directory access guard (header redirect only); no measurable logic
 ];
 $unmeasured            = array_values(array_diff(array_keys($changed), array_keys($measured)));

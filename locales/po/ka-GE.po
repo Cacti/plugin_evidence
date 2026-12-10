@@ -281,14 +281,12 @@ msgid "Show only first 3 items, for the full listing click here"
 msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "IP address"
-msgstr "IP მისამართები"
+msgstr ""
 
 #: includes/functions.php
-#, fuzzy
 msgid "MAC address"
-msgstr "IP მისამართები"
+msgstr ""
 
 #: includes/functions.php
 msgid "OID"
