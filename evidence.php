@@ -43,22 +43,22 @@ if (is_array($allowed) && in_array($id, $allowed)) {
 
 	$host = is_array($host) ? $host : [];
 
-	$count_entity = db_fetch_assoc_prepared('SELECT count(*)
+	$count_entity = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_entity
 		WHERE host_id = ?',
 		[$id]);
 
-	$count_mac = db_fetch_assoc_prepared('SELECT count(*)
+	$count_mac = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_mac
 		WHERE host_id = ?',
 		[$id]);
 
-	$count_ip = db_fetch_assoc_prepared('SELECT count(*)
+	$count_ip = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_ip
 		WHERE host_id = ?',
 		[$id]);
 
-	$count_vendor = db_fetch_assoc_prepared('SELECT count(*)
+	$count_vendor = (int) db_fetch_cell_prepared('SELECT COUNT(*)
 		FROM plugin_evidence_vendor_specific
 		WHERE host_id = ?',
 		[$id]);
