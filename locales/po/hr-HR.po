@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-11-02 16:25+0100\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Croatian <developers@cacti.net>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Onemogućen/nedostupan uređaj. Nema stvarnih podataka"
 
@@ -95,6 +95,14 @@ msgstr "Pretraži"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Možete pretraživati serijski broj, inačicu firmvera, IP, MAC adresu,..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Niz za pretraživanje mora imati 3-20 znakova"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Odaberite bilo koji uređaj, predložak, odaberite bilo koji datum skeniranja ili pokušajte pretraživati"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -291,14 +299,6 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Niz za pretraživanje mora imati 3-20 znakova"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Odaberite bilo koji uređaj, predložak, odaberite bilo koji datum skeniranja ili pokušajte pretraživati"
-
-#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Pohrana povijesti nije dopuštena. Nema radnji za izvršiti."
 
@@ -315,7 +315,7 @@ msgstr "Prikaži i trenutne podatke"
 msgid "ID ORG"
 msgstr "ID ORG"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Još nema starijih podataka"
 

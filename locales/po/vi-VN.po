@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-27 00:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/evidence/vi/>\n"
+"Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/"
+"evidence/vi/>\n"
 "Language: vi-VN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Thiết bị đã bị vô hiệu hóa/ngừng hoạt động. Không có dữ liệu thực tế"
 
@@ -79,40 +80,44 @@ msgid "Clear Filters"
 msgstr "Xóa bộ lọc"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "Tìm kiếm"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr "Bạn có thể tìm kiếm số sê-ri, phiên bản firmware, địa chỉ IP, địa chỉ MAC,..."
+msgstr ""
+"Bạn có thể tìm kiếm số sê-ri, phiên bản firmware, địa chỉ IP, địa chỉ MAC,..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Chuỗi tìm kiếm phải dài từ 3-20 ký tự"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Chọn bất kỳ thiết bị, mẫu nào, chọn ngày quét bất kỳ hoặc thử tìm kiếm"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr "Không có dữ liệu. Cho phép quét định kỳ và lưu lịch sử trong phần cài đặt"
+msgstr ""
+"Không có dữ liệu. Cho phép quét định kỳ và lưu lịch sử trong phần cài đặt"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "Thiết bị hoặc mẫu - Bạn có thể hiển thị thông tin về máy chủ cụ thể, hoặc tất cả thiết bị có cùng mẫu."
+msgstr ""
+"Thiết bị hoặc mẫu - Bạn có thể hiển thị thông tin về máy chủ cụ thể, hoặc "
+"tất cả thiết bị có cùng mẫu."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "Ngày quét (Chỉ các thay đổi gần nhất hoặc Toàn bộ lịch sử) - Bạn có thể chọn chỉ lấy thay đổi gần đây nhất hay toàn bộ lịch sử."
+msgstr ""
+"Ngày quét (Chỉ các thay đổi gần nhất hoặc Toàn bộ lịch sử) - Bạn có thể chọn "
+"chỉ lấy thay đổi gần đây nhất hay toàn bộ lịch sử."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "Nếu bạn chỉ sử dụng `Ngày quét`, các thay đổi cho tất cả thiết bị được tìm thấy trong lần quét này sẽ được hiển thị"
+msgstr ""
+"Nếu bạn chỉ sử dụng `Ngày quét`, các thay đổi cho tất cả thiết bị được tìm "
+"thấy trong lần quét này sẽ được hiển thị"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +173,11 @@ msgstr "Mở rộng tất cả các ngày"
 msgid "Expand latest date"
 msgstr "Mở rộng ngày mới nhất"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "Mô tả"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "Tên"
 
@@ -241,73 +246,16 @@ msgid "Vendor optional data"
 msgstr "Dữ liệu tùy chọn của nhà cung cấp"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "Thực thể"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Chỉ hiển thị 3 mục đầu tiên, nhấp vào đây để xem danh sách đầy đủ"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Chuỗi tìm kiếm phải dài từ 3-20 ký tự"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Chọn bất kỳ thiết bị, mẫu nào, chọn ngày quét bất kỳ hoặc thử tìm kiếm"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Không được phép lưu lịch sử. Không có gì để thực hiện."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "Không tìm thấy"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +265,13 @@ msgstr "Hiển thị cả dữ liệu thực tế"
 msgid "ID ORG"
 msgstr "ID tổ chức"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Chưa có dữ liệu cũ hơn"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Thực thể"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +280,6 @@ msgstr "Các địa chỉ MAC"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Đặc thù theo nhà cung cấp"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +302,8 @@ msgid "Vendor optional information"
 msgstr "Thông tin tùy chọn của nhà cung cấp"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "Không tìm thấy"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Chỉ hiển thị 3 mục đầu tiên, nhấp vào đây để xem danh sách đầy đủ"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +311,9 @@ msgstr "Tần suất thu thập dữ liệu"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "Nếu được bật, Evidence sẽ thu thập dữ liệu định kỳ. Nếu tắt, bạn chỉ có thể xem dữ liệu cho một máy chủ cụ thể"
+msgstr ""
+"Nếu được bật, Evidence sẽ thu thập dữ liệu định kỳ. Nếu tắt, bạn chỉ có thể "
+"xem dữ liệu cho một máy chủ cụ thể"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +338,10 @@ msgstr "Thời điểm Evidence sẽ bắt đầu"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "Thời gian cơ sở để thực hiện thu thập dữ liệu.  Ví dụ: nếu bạn dùng '12:00am' và chọn mỗi ngày một lần, tác vụ sẽ bắt đầu vào khoảng nửa đêm hằng ngày."
+msgstr ""
+"Thời gian cơ sở để thực hiện thu thập dữ liệu.  Ví dụ: nếu bạn dùng '12:"
+"00am' và chọn mỗi ngày một lần, tác vụ sẽ bắt đầu vào khoảng nửa đêm hằng "
+"ngày."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +349,9 @@ msgstr "Số lượng thay đổi lưu trong cơ sở dữ liệu"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "Nếu tính năng thu thập dữ liệu được bật, bạn có thể chỉ định số lượng bản ghi lịch sử (đã thay đổi) lưu giữ cho mỗi thiết bị"
+msgstr ""
+"Nếu tính năng thu thập dữ liệu được bật, bạn có thể chỉ định số lượng bản "
+"ghi lịch sử (đã thay đổi) lưu giữ cho mỗi thiết bị"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +373,9 @@ msgstr "Hiển thị thông tin trên trang chỉnh sửa thiết bị"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "Nếu được bật, FlowView sẽ hiển thị dữ liệu bằng chứng trên trang chỉnh sửa thiết bị"
+msgstr ""
+"Nếu được bật, FlowView sẽ hiển thị dữ liệu bằng chứng trên trang chỉnh sửa "
+"thiết bị"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +391,10 @@ msgstr "ID máy chủ bị loại trừ khỏi thông báo"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "Một số thiết bị báo cáo thay đổi phần cứng quá thường xuyên. Bạn có thể loại trừ các máy chủ này khỏi thông báo qua email. Nhập các ID máy chủ, phân tách bằng dấu phẩy"
+msgstr ""
+"Một số thiết bị báo cáo thay đổi phần cứng quá thường xuyên. Bạn có thể loại "
+"trừ các máy chủ này khỏi thông báo qua email. Nhập các ID máy chủ, phân tách "
+"bằng dấu phẩy"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +402,7 @@ msgstr "Mẫu thiết bị được loại trừ khỏi thông báo"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "Một số loại thiết bị báo cáo thay đổi phần cứng quá thường xuyên. Bạn có thể loại trừ các mẫu này khỏi thông báo qua email. Nhập các ID mẫu thiết bị, phân tách bằng dấu phẩy"
+msgstr ""
+"Một số loại thiết bị báo cáo thay đổi phần cứng quá thường xuyên. Bạn có thể "
+"loại trừ các mẫu này khỏi thông báo qua email. Nhập các ID mẫu thiết bị, "
+"phân tách bằng dấu phẩy"

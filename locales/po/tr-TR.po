@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Turkish <https://translate.cacti.net/projects/cacti/evidence/tr/>\n"
+"Language-Team: Turkish <https://translate.cacti.net/projects/cacti/evidence/"
+"tr/>\n"
 "Language: tr-TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Devre dışı/kapalı cihaz. Gerçek veri yok"
 
@@ -79,24 +80,23 @@ msgid "Clear Filters"
 msgstr "Filtreleri Temizle"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "Ara"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr "Seri numarası, üretici yazılımı sürümü, IP, MAC adresi vb. arayabilirsiniz..."
+msgstr ""
+"Seri numarası, üretici yazılımı sürümü, IP, MAC adresi vb. arayabilirsiniz..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Arama dizesi 3-20 karakter olmalıdır"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr ""
+"Herhangi bir cihaz, şablon veya tarama tarihi seçin ya da arama yapmayı "
+"deneyin"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -104,15 +104,21 @@ msgstr "Veri yok. Ayarlarda periyodik taramaya ve geçmişi saklamaya izin verin
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "Cihaz veya şablon - Belirli bir ana bilgisayar veya aynı şablona sahip tüm cihazlar hakkındaki bilgileri görüntüleyebilirsiniz."
+msgstr ""
+"Cihaz veya şablon - Belirli bir ana bilgisayar veya aynı şablona sahip tüm "
+"cihazlar hakkındaki bilgileri görüntüleyebilirsiniz."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "Tarama tarihi (Yalnızca son değişiklikler veya Tüm geçmiş) - Yalnızca en son değişikliğin mi yoksa tüm geçmişin mi getirileceğini seçebilirsiniz."
+msgstr ""
+"Tarama tarihi (Yalnızca son değişiklikler veya Tüm geçmiş) - Yalnızca en son "
+"değişikliğin mi yoksa tüm geçmişin mi getirileceğini seçebilirsiniz."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "Yalnızca `Tarama Tarihi` seçeneğini kullanırsanız, bu tarama sırasında bulunan tüm cihazlara ait değişiklikler görüntülenir"
+msgstr ""
+"Yalnızca `Tarama Tarihi` seçeneğini kullanırsanız, bu tarama sırasında "
+"bulunan tüm cihazlara ait değişiklikler görüntülenir"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +174,11 @@ msgstr "Tüm tarihleri genişlet"
 msgid "Expand latest date"
 msgstr "En son tarihi genişlet"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "Açıklama"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "İsim"
 
@@ -241,73 +247,16 @@ msgid "Vendor optional data"
 msgstr "Üretici isteğe bağlı verileri"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "Varlık"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Yalnızca ilk 3 öğeyi göster, tam liste için buraya tıklayın"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Arama dizesi 3-20 karakter olmalıdır"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Herhangi bir cihaz, şablon veya tarama tarihi seçin ya da arama yapmayı deneyin"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Geçmişin saklanmasına izin verilmiyor. Yapılacak bir şey yok."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "Bulunamadı"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +266,13 @@ msgstr "Gerçek verileri de göster"
 msgid "ID ORG"
 msgstr "ORG Kimliği"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Henüz daha eski veri yok"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Varlık"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +281,6 @@ msgstr "MAC adresleri"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Üreticiye özel"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +303,8 @@ msgid "Vendor optional information"
 msgstr "Üretici isteğe bağlı bilgileri"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "Bulunamadı"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Yalnızca ilk 3 öğeyi göster, tam liste için buraya tıklayın"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +312,10 @@ msgstr "Verilerin ne sıklıkla toplanacağı"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "Etkinleştirilirse Evidence periyodik olarak veri toplar. Devre dışı bırakılırsa yalnızca belirli bir ana bilgisayar için verileri görüntüleyebilirsiniz"
+msgstr ""
+"Etkinleştirilirse Evidence periyodik olarak veri toplar. Devre dışı "
+"bırakılırsa yalnızca belirli bir ana bilgisayar için verileri "
+"görüntüleyebilirsiniz"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +340,10 @@ msgstr "Evidence ne zaman başlatılacak"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "Veri toplama işleminin gerçekleşeceği Temel Zaman. Örneğin, '12:00am' kullanıp günde bir kez seçeneğini seçerseniz, işlem her gün yaklaşık gece yarısı başlar."
+msgstr ""
+"Veri toplama işleminin gerçekleşeceği Temel Zaman. Örneğin, '12:00am' "
+"kullanıp günde bir kez seçeneğini seçerseniz, işlem her gün yaklaşık gece "
+"yarısı başlar."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +351,9 @@ msgstr "Veritabanında kaç değişiklik saklanacağı"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "Veri toplama etkinse, her cihaz için kaç adet geçmiş (değişen) kaydın saklanacağını belirtebilirsiniz"
+msgstr ""
+"Veri toplama etkinse, her cihaz için kaç adet geçmiş (değişen) kaydın "
+"saklanacağını belirtebilirsiniz"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +375,9 @@ msgstr "Cihaz düzenleme sayfasında bilgileri görüntüle"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "Etkinleştirilirse FlowView, cihaz düzenleme sayfasında Evidence verilerini görüntüler"
+msgstr ""
+"Etkinleştirilirse FlowView, cihaz düzenleme sayfasında Evidence verilerini "
+"görüntüler"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +393,10 @@ msgstr "Bildirimden hariç tutulan Ana Bilgisayar Kimlikleri"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "Bazı cihazlar donanım değişikliklerini çok sık bildirir. Bu ana bilgisayarları e-posta bildiriminden hariç tutabilirsiniz. Ana Bilgisayar Kimliklerini virgülle ayırarak girin"
+msgstr ""
+"Bazı cihazlar donanım değişikliklerini çok sık bildirir. Bu ana "
+"bilgisayarları e-posta bildiriminden hariç tutabilirsiniz. Ana Bilgisayar "
+"Kimliklerini virgülle ayırarak girin"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +404,7 @@ msgstr "Bildirimden hariç tutulan cihaz şablonları"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "Bazı cihaz türleri donanım değişikliklerini çok sık bildirir. Bu şablonları e-posta bildiriminden hariç tutabilirsiniz. Cihaz şablonu kimliklerini virgülle ayırarak girin"
+msgstr ""
+"Bazı cihaz türleri donanım değişikliklerini çok sık bildirir. Bu şablonları "
+"e-posta bildiriminden hariç tutabilirsiniz. Cihaz şablonu kimliklerini "
+"virgülle ayırarak girin"

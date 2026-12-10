@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-11-02 16:25+0100\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Serbian <developers@cacti.net>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Онемогућен/недоступан уређај. Нема стварних података"
 
@@ -95,6 +95,14 @@ msgstr "Претражи"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Можете претраживати серијски број, верзију фирмвера, IP, MAC адресу,..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Ниска за претрагу мора имати 3-20 знакова"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Изаберите било који уређај, шаблон, изаберите било који датум скенирања или покушајте претрагу"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -291,14 +299,6 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Ниска за претрагу мора имати 3-20 знакова"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Изаберите било који уређај, шаблон, изаберите било који датум скенирања или покушајте претрагу"
-
-#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Чување историје није дозвољено. Нема шта да се уради."
 
@@ -315,7 +315,7 @@ msgstr "Прикажи и актуелне податке"
 msgid "ID ORG"
 msgstr "ID ОРГ"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Још увек нема старијих података"
 

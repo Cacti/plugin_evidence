@@ -13,7 +13,6 @@
 * security: Stop each directory `index.php` after its redirect
 * security: Add a version-safe CSP nonce (`plugin_evidence_csp_nonce()`) to every inline `<script>` tag so pages stay compatible with Cacti's Content-Security-Policy nonce enforcement, while falling back cleanly on older Cacti releases that lack the `CactiSecureHeaders` class
 * issue#65: Restrict evidence detail, template, scan-date and search results to the user's permitted devices, and show "Not found" when a search pattern is not a valid regular expression
-* issue#70: Merge `cacti.pot` into every translation catalog so the 17 strings missing from 22 languages reach translators, and rebuild every `.mo` file, including the stale Swedish one
 * issue#71: Skip live SNMP collection on the device edit page for disabled or down devices, which previously stalled the page for the full SNMP timeout of every query
 * issue: Remove the evidence of deleted devices again: Cacti calls the `device_remove` hook with an array of device ids, which the hook bound as a single value, so nothing was deleted and every device deletion logged "A DB Exec Failed!, Error: Array to string conversion"; ids that are not positive integers, including booleans, are ignored rather than turned into another device id
 * issue: Show "No older data yet" on the device evidence panel when history storage is on but the device has no stored records yet; the record counts were compared as arrays, so the "Show older records" link always appeared

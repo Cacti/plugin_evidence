@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Hindi <https://translate.cacti.net/projects/cacti/evidence/hi/>\n"
+"Language-Team: Hindi <https://translate.cacti.net/projects/cacti/evidence/hi/"
+">\n"
 "Language: hi-IN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "अक्षम/डाउन डिवाइस। कोई वास्तविक डेटा नहीं"
 
@@ -79,18 +80,6 @@ msgid "Clear Filters"
 msgstr "साफ फिल्टर"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "खोजें"
 
@@ -99,20 +88,35 @@ msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "आप सीरियल नंबर, फ़र्मवेयर संस्करण, IP, MAC पता आदि खोज सकते हैं..."
 
 #: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "खोज स्ट्रिंग 3-20 अक्षरों की होनी चाहिए"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr ""
+"कोई डिवाइस, टेम्पलेट चुनें, कोई स्कैन दिनांक चुनें या खोज का प्रयास करें"
+
+#: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
 msgstr "कोई डेटा नहीं। सेटिंग्स में आवधिक स्कैन और इतिहास संग्रहण की अनुमति दें"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "डिवाइस या टेम्पलेट - आप किसी विशिष्ट होस्ट, या समान टेम्पलेट वाले सभी डिवाइस के बारे में जानकारी प्रदर्शित कर सकते हैं।"
+msgstr ""
+"डिवाइस या टेम्पलेट - आप किसी विशिष्ट होस्ट, या समान टेम्पलेट वाले सभी डिवाइस के बारे में "
+"जानकारी प्रदर्शित कर सकते हैं।"
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "स्कैन दिनांक (केवल अंतिम परिवर्तन या सभी इतिहास) - आप चुन सकते हैं कि केवल सबसे हालिया परिवर्तन प्राप्त करना है या पूरा इतिहास।"
+msgstr ""
+"स्कैन दिनांक (केवल अंतिम परिवर्तन या सभी इतिहास) - आप चुन सकते हैं कि केवल सबसे हालिया "
+"परिवर्तन प्राप्त करना है या पूरा इतिहास।"
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "यदि आप केवल `स्कैन दिनांक` (`Scan Date`) का उपयोग करते हैं, तो इस स्कैन के दौरान मिले सभी डिवाइस के बदलाव प्रदर्शित किए जाएंगे"
+msgstr ""
+"यदि आप केवल `स्कैन दिनांक` (`Scan Date`) का उपयोग करते हैं, तो इस स्कैन के दौरान मिले "
+"सभी डिवाइस के बदलाव प्रदर्शित किए जाएंगे"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +172,11 @@ msgstr "सभी तिथियां विस्तृत करें"
 msgid "Expand latest date"
 msgstr "नवीनतम तिथि विस्तृत करें"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "विवरण"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "नाम"
 
@@ -241,73 +245,16 @@ msgid "Vendor optional data"
 msgstr "विक्रेता वैकल्पिक डेटा"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "एंटिटी"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "केवल पहले 3 आइटम दिखाएं, पूरी सूची के लिए यहाँ क्लिक करें"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "खोज स्ट्रिंग 3-20 अक्षरों की होनी चाहिए"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "कोई डिवाइस, टेम्पलेट चुनें, कोई स्कैन दिनांक चुनें या खोज का प्रयास करें"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "इतिहास संग्रहीत करने की अनुमति नहीं है। करने के लिए कुछ नहीं है।"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "नहीं मिला"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +264,13 @@ msgstr "वास्तविक डेटा भी दिखाएं"
 msgid "ID ORG"
 msgstr "संगठन ID"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "अभी तक कोई पुराना डेटा नहीं है"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "एंटिटी"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +279,6 @@ msgstr "MAC पते"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "विक्रेता विशिष्ट"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +301,8 @@ msgid "Vendor optional information"
 msgstr "विक्रेता वैकल्पिक जानकारी"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "नहीं मिला"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "केवल पहले 3 आइटम दिखाएं, पूरी सूची के लिए यहाँ क्लिक करें"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +310,9 @@ msgstr "डेटा कितनी बार एकत्र करना ह�
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "यदि सक्षम है, तो Evidence समय-समय पर डेटा एकत्र करेगा। यदि अक्षम है, तो आप केवल विशिष्ट होस्ट के लिए डेटा देख सकते हैं"
+msgstr ""
+"यदि सक्षम है, तो Evidence समय-समय पर डेटा एकत्र करेगा। यदि अक्षम है, तो आप केवल विशिष्"
+"ट होस्ट के लिए डेटा देख सकते हैं"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +337,9 @@ msgstr "साक्ष्य कब प्रारंभ किया जा�
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "डेटा एकत्र करने के लिए आधार समय। उदाहरण के लिए, यदि आप '12:00am' का उपयोग करते हैं और प्रति दिन एक बार चुनते हैं, तो कार्रवाई प्रतिदिन लगभग आधी रात को शुरू होगी।"
+msgstr ""
+"डेटा एकत्र करने के लिए आधार समय। उदाहरण के लिए, यदि आप '12:00am' का उपयोग करते हैं "
+"और प्रति दिन एक बार चुनते हैं, तो कार्रवाई प्रतिदिन लगभग आधी रात को शुरू होगी।"
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +347,9 @@ msgstr "डेटाबेस में कितने बदलाव सं�
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "यदि डेटा संग्रहण सक्षम है, तो आप निर्दिष्ट कर सकते हैं कि प्रत्येक डिवाइस के लिए कितने इतिहास (परिवर्तित) रिकॉर्ड रखने हैं"
+msgstr ""
+"यदि डेटा संग्रहण सक्षम है, तो आप निर्दिष्ट कर सकते हैं कि प्रत्येक डिवाइस के लिए कितने इतिहा"
+"स (परिवर्तित) रिकॉर्ड रखने हैं"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +371,8 @@ msgstr "डिवाइस संपादन पृष्ठ पर जान�
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "यदि सक्षम है, तो FlowView डिवाइस संपादन पृष्ठ पर साक्ष्य (Evidence) डेटा प्रदर्शित करेगा"
+msgstr ""
+"यदि सक्षम है, तो FlowView डिवाइस संपादन पृष्ठ पर साक्ष्य (Evidence) डेटा प्रदर्शित करेगा"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +388,9 @@ msgstr "बहिष्कृत सूचना होस्ट ID"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "कुछ डिवाइस हार्डवेयर परिवर्तन बहुत अधिक बार रिपोर्ट करते हैं। आप इन होस्ट को ईमेल अधिसूचना से बाहर रख सकते हैं। अल्पविराम से अलग किए गए होस्ट ID दर्ज करें"
+msgstr ""
+"कुछ डिवाइस हार्डवेयर परिवर्तन बहुत अधिक बार रिपोर्ट करते हैं। आप इन होस्ट को ईमेल "
+"अधिसूचना से बाहर रख सकते हैं। अल्पविराम से अलग किए गए होस्ट ID दर्ज करें"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +398,6 @@ msgstr "बहिष्कृत सूचना डिवाइस टेम्
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "कुछ डिवाइस प्रकार हार्डवेयर परिवर्तन बहुत अधिक बार रिपोर्ट करते हैं। आप इन टेम्पलेट को ईमेल अधिसूचना से बाहर रख सकते हैं। अल्पविराम से अलग किए गए डिवाइस टेम्पलेट ID दर्ज करें"
+msgstr ""
+"कुछ डिवाइस प्रकार हार्डवेयर परिवर्तन बहुत अधिक बार रिपोर्ट करते हैं। आप इन टेम्पलेट को ईमे"
+"ल अधिसूचना से बाहर रख सकते हैं। अल्पविराम से अलग किए गए डिवाइस टेम्पलेट ID दर्ज करें"

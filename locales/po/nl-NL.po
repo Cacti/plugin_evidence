@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Dutch <https://translate.cacti.net/projects/cacti/evidence/nl/>\n"
+"Language-Team: Dutch <https://translate.cacti.net/projects/cacti/evidence/nl/"
+">\n"
 "Language: nl-NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Uitgeschakeld/inactief apparaat. Geen actuele gegevens"
 
@@ -79,18 +80,6 @@ msgid "Clear Filters"
 msgstr "Stel filters opnieuw in"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "Zoeken"
 
@@ -99,20 +88,39 @@ msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "U kunt zoeken op serienummer, firmwareversie, IP-adres, MAC-adres,..."
 
 #: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Zoekreeks moet 3-20 tekens lang zijn"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr ""
+"Selecteer een apparaat of sjabloon, selecteer een scandatum of probeer te "
+"zoeken"
+
+#: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr "Geen gegevens. Sta periodieke scan en opslag van geschiedenis toe in instellingen"
+msgstr ""
+"Geen gegevens. Sta periodieke scan en opslag van geschiedenis toe in "
+"instellingen"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "Apparaat of sjabloon - U kunt informatie weergeven over een specifieke host of alle apparaten met hetzelfde sjabloon."
+msgstr ""
+"Apparaat of sjabloon - U kunt informatie weergeven over een specifieke host "
+"of alle apparaten met hetzelfde sjabloon."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "Scandatum (Alleen laatste wijzigingen of Alle geschiedenis) - U kunt kiezen of u alleen de meest recente wijziging of de volledige geschiedenis wilt ophalen."
+msgstr ""
+"Scandatum (Alleen laatste wijzigingen of Alle geschiedenis) - U kunt kiezen "
+"of u alleen de meest recente wijziging of de volledige geschiedenis wilt "
+"ophalen."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "Als u alleen `Scandatum` gebruikt, worden de wijzigingen voor alle apparaten die tijdens deze scan zijn gevonden weergegeven"
+msgstr ""
+"Als u alleen `Scandatum` gebruikt, worden de wijzigingen voor alle apparaten "
+"die tijdens deze scan zijn gevonden weergegeven"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +176,11 @@ msgstr "Alle datums uitvouwen"
 msgid "Expand latest date"
 msgstr "Nieuwste datum uitvouwen"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "Omschrijving"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "Naam"
 
@@ -241,73 +249,16 @@ msgid "Vendor optional data"
 msgstr "Optionele gegevens van leverancier"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "Entiteit"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Alleen de eerste 3 items weergeven, klik hier voor het volledige overzicht"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Zoekreeks moet 3-20 tekens lang zijn"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Selecteer een apparaat of sjabloon, selecteer een scandatum of probeer te zoeken"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Geschiedenis opslaan is niet toegestaan. Niets om uit te voeren."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "Niet gevonden"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +268,13 @@ msgstr "Ook werkelijke gegevens tonen"
 msgid "ID ORG"
 msgstr "ID ORG"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Nog geen oudere gegevens"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Entiteit"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +283,6 @@ msgstr "MAC-adressen"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Leverancierspecifiek"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +305,9 @@ msgid "Vendor optional information"
 msgstr "Optionele informatie van leverancier"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
+msgid "Show only first 3 items, for the full listing click here"
 msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "Niet gevonden"
+"Alleen de eerste 3 items weergeven, klik hier voor het volledige overzicht"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +315,9 @@ msgstr "Hoe vaak gegevens moeten worden verzameld"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "Indien ingeschakeld verzamelt Evidence periodiek gegevens. Indien uitgeschakeld kunt u alleen gegevens voor een specifieke host bekijken"
+msgstr ""
+"Indien ingeschakeld verzamelt Evidence periodiek gegevens. Indien "
+"uitgeschakeld kunt u alleen gegevens voor een specifieke host bekijken"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +342,10 @@ msgstr "Wanneer Evidence wordt gestart"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "De basistijd waarop gegevens worden verzameld. Als u bijvoorbeeld '12:00am' gebruikt en één keer per dag kiest, begint de actie elke dag rond middernacht."
+msgstr ""
+"De basistijd waarop gegevens worden verzameld. Als u bijvoorbeeld '12:00am' "
+"gebruikt en één keer per dag kiest, begint de actie elke dag rond "
+"middernacht."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +353,9 @@ msgstr "Aantal wijzigingen dat in de database wordt opgeslagen"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "Als gegevensverzameling is ingeschakeld, kunt u opgeven hoeveel historische (gewijzigde) records er voor elk apparaat moeten worden bewaard"
+msgstr ""
+"Als gegevensverzameling is ingeschakeld, kunt u opgeven hoeveel historische "
+"(gewijzigde) records er voor elk apparaat moeten worden bewaard"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +377,9 @@ msgstr "Informatie weergeven op de pagina voor het bewerken van apparaten"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "Indien ingeschakeld toont FlowView evidence-gegevens op de pagina voor het bewerken van apparaten"
+msgstr ""
+"Indien ingeschakeld toont FlowView evidence-gegevens op de pagina voor het "
+"bewerken van apparaten"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +395,9 @@ msgstr "Uitgesloten host-ID's voor meldingen"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "Sommige apparaten melden hardwarewijzigingen te vaak. U kunt deze hosts uitsluiten van e-mailmeldingen. Voer host-ID's in, gescheiden door komma's"
+msgstr ""
+"Sommige apparaten melden hardwarewijzigingen te vaak. U kunt deze hosts "
+"uitsluiten van e-mailmeldingen. Voer host-ID's in, gescheiden door komma's"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +405,7 @@ msgstr "Uitgesloten apparaatsjablonen voor meldingen"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "Sommige apparaattypen melden hardwarewijzigingen te vaak. U kunt deze sjablonen uitsluiten van e-mailmeldingen. Voer apparaatsjabloon-ID's in, gescheiden door komma's"
+msgstr ""
+"Sommige apparaattypen melden hardwarewijzigingen te vaak. U kunt deze "
+"sjablonen uitsluiten van e-mailmeldingen. Voer apparaatsjabloon-ID's in, "
+"gescheiden door komma's"

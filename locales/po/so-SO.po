@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-11-02 16:25+0100\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Somali\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Qalab la joojiyay/dansan. Ma jirto xog dhab ah"
 
@@ -96,6 +96,14 @@ msgstr "Raadi"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Waxaad raadin kartaa lambarka taxanaha, nooca firmware-ka, IP, ciwaanka MAC,..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Erayga raadinta waa inuu ahaadaa 3-20 xaraf"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Dooro qalab kasta, qaab-dhismeed, dooro taariikh kasta oo baaritaan ama isku day raadinta"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -292,14 +300,6 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Erayga raadinta waa inuu ahaadaa 3-20 xaraf"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Dooro qalab kasta, qaab-dhismeed, dooro taariikh kasta oo baaritaan ama isku day raadinta"
-
-#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Kaydinta taariikhda lama oggola. Wax la qabanayo ma jiraan."
 
@@ -316,7 +316,7 @@ msgstr "Sidoo kale muuji xogta dhabta ah"
 msgid "ID ORG"
 msgstr "Aqoonsiga Ururka"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Weli ma jirto xog ka sii horreysay"
 
@@ -448,3 +448,4 @@ msgstr "Qaab-dhismeedyada qalabka ee laga reebay ogeysiiska"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "Noocyada aaladaha qaar waxay aad u soo sheegaan isbeddellada qalabka adag (hw) si joogto ah. Waad ka reebi kartaa qaab-dhismeedyadan ogeysiiska iimaylka. Geli aqoonsiyada qaab-dhismeedyada qalabka, oo hakad u dhexeeyo"
+

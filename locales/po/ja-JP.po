@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Japanese <https://translate.cacti.net/projects/cacti/evidence/ja/>\n"
+"Language-Team: Japanese <https://translate.cacti.net/projects/cacti/evidence/"
+"ja/>\n"
 "Language: ja-JP\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "無効または停止中のデバイスです。実データがありません"
 
@@ -79,18 +80,6 @@ msgid "Clear Filters"
 msgstr "絞り込み条件を解除する"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "検索"
 
@@ -99,20 +88,33 @@ msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "シリアル番号、ファームウェアバージョン、IP、MAC アドレスなどを検索できます..."
 
 #: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "検索文字列は 3〜20 文字で指定してください"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "任意のデバイス、テンプレート、スキャン日を選択するか、検索をお試しください"
+
+#: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
 msgstr "データがありません。設定で定期スキャンと履歴の保存を許可してください"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "デバイスまたはテンプレート - 特定のホスト、または同じテンプレートを持つすべてのデバイスに関する情報を表示できます。"
+msgstr "デバイスまたはテンプレート - "
+"特定のホスト、または同じテンプレートを持つすべてのデバイスに関する情報を表示"
+"できます。"
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "スキャン日時 (最新の変更のみ、または全履歴) - 最新の変更のみを取得するか、全履歴を取得するかを選択できます。"
+msgstr "スキャン日時 (最新の変更のみ、または全履歴) - "
+"最新の変更のみを取得するか、全履歴を取得するかを選択できます。"
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "`スキャン日時` のみを使用した場合、このスキャン中に検出されたすべてのデバイスの変更が表示されます"
+msgstr "`スキャン日時` "
+"のみを使用した場合、このスキャン中に検出されたすべてのデバイスの変更が表示さ"
+"れます"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +170,11 @@ msgstr "すべての日付を展開"
 msgid "Expand latest date"
 msgstr "最新の日付を展開"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "説明"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "名前"
 
@@ -241,73 +243,16 @@ msgid "Vendor optional data"
 msgstr "ベンダー任意データ"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "エンティティ"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "最初の 3 件のみ表示しています。全一覧を表示するにはここをクリックしてください"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "検索文字列は 3〜20 文字で指定してください"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "任意のデバイス、テンプレート、スキャン日を選択するか、検索をお試しください"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "履歴の保存は許可されていません。実行する処理はありません。"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "見つかりません"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +262,13 @@ msgstr "実データも表示"
 msgid "ID ORG"
 msgstr "組織 ID"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "過去のデータはまだありません"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "エンティティ"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +277,6 @@ msgstr "MAC アドレス"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "ベンダー固有"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +299,8 @@ msgid "Vendor optional information"
 msgstr "ベンダー任意情報"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "見つかりません"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "最初の 3 件のみ表示しています。全一覧を表示するにはここをクリックしてください"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +308,9 @@ msgstr "データ収集の頻度"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "有効にすると、Evidence は定期的にデータを収集します。無効にすると、特定のホストのデータのみを表示できます"
+msgstr "有効にすると、Evidence "
+"は定期的にデータを収集します。無効にすると、特定のホストのデータのみを表示で"
+"きます"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +335,9 @@ msgstr "エビデンス収集の開始時期"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "データ収集を実行する基準時刻です。たとえば、'12:00am' を指定して 1 日 1 回を選択した場合、アクションは毎日ほぼ午前 0 時に開始されます。"
+msgstr ""
+"データ収集を実行する基準時刻です。たとえば、'12:00am' を指定して 1 日 1 "
+"回を選択した場合、アクションは毎日ほぼ午前 0 時に開始されます。"
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +345,8 @@ msgstr "データベースに保存する変更履歴数"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "データ収集が有効な場合、デバイスごとに保持する履歴（変更）レコード数を指定できます"
+msgstr "データ収集が有効な場合、デバイスごとに保持する履歴（変更）レコード数を指定で"
+"きます"
 
 #: includes/settings.php
 msgid "Without history"
@@ -440,7 +384,9 @@ msgstr "通知対象外ホスト ID"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "一部のデバイスはハードウェア変更を過度に頻繁に報告します。これらのホストをメール通知から除外できます。ホスト ID をカンマ区切りで入力してください"
+msgstr ""
+"一部のデバイスはハードウェア変更を過度に頻繁に報告します。これらのホストをメ"
+"ール通知から除外できます。ホスト ID をカンマ区切りで入力してください"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +394,7 @@ msgstr "通知対象外デバイステンプレート"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "一部のデバイスタイプはハードウェア変更を過度に頻繁に報告します。これらのテンプレートをメール通知から除外できます。デバイステンプレート ID をカンマ区切りで入力してください"
+msgstr ""
+"一部のデバイスタイプはハードウェア変更を過度に頻繁に報告します。これらのテン"
+"プレートをメール通知から除外できます。デバイステンプレート ID "
+"をカンマ区切りで入力してください"

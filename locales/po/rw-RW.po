@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-11-02 16:25+0100\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Kinyarwanda\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Igikoresho cyahagaritswe/kitakora. Nta makuru nyakuri ahari"
 
@@ -96,6 +96,14 @@ msgstr "Shakisha"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Ushobora gushakisha nimero iranga, verisiyo ya firmware, aderesi ya IP, aderesi ya MAC,..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Ijambo rishakishwa rigomba kugira inyuguti 3-20"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Hitamo igikoresho icyo ari cyo cyose, inyandikorugero, hitamo itariki iyo ari yo yose y'igenzura cyangwa gerageza gushakisha"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -292,14 +300,6 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Ijambo rishakishwa rigomba kugira inyuguti 3-20"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Hitamo igikoresho icyo ari cyo cyose, inyandikorugero, hitamo itariki iyo ari yo yose y'igenzura cyangwa gerageza gushakisha"
-
-#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Kubika amateka ntibyemewe. Nta cyo gukora."
 
@@ -316,7 +316,7 @@ msgstr "Erekana kandi amakuru nyayo"
 msgid "ID ORG"
 msgstr "ID y'Ikigo"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Nta makuru ya kera arahari"
 
@@ -448,3 +448,4 @@ msgstr "Inyandikorugero z'ibikoresho zitabona amenyesha"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "Ubwoko bumwe bw'ibikoresho butanga raporo y'impinduka za hardware kenshi cyane. Ushobora gukura izi nyandikorugero mu imenyekanisha rya imeyili. Shyiramo ID z'inyandikorugero z'igikoresho, zitandukanyijwe n'akitso"
+

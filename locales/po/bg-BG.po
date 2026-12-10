@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Bulgarian <https://translate.cacti.net/projects/cacti/evidence/bg/>\n"
+"Language-Team: Bulgarian <https://translate.cacti.net/projects/cacti/"
+"evidence/bg/>\n"
 "Language: bg-BG\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Деактивирано/неактивно устройство. Няма актуални данни"
 
@@ -79,18 +80,6 @@ msgid "Clear Filters"
 msgstr "Изчистване на филтрите"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "Търсене"
 
@@ -99,20 +88,36 @@ msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Можете да търсите сериен номер, версия на фърмуера, IP, MAC адрес,..."
 
 #: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Низът за търсене трябва да е с дължина 3-20 знака"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Изберете устройство, шаблон, дата на сканиране или опитайте търсене"
+
+#: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr "Няма данни. Разрешете периодичното сканиране и съхраняването на история в настройките"
+msgstr ""
+"Няма данни. Разрешете периодичното сканиране и съхраняването на история в "
+"настройките"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "Устройство или шаблон - Можете да покажете информация за конкретен хост или за всички устройства със същия шаблон."
+msgstr ""
+"Устройство или шаблон - Можете да покажете информация за конкретен хост или "
+"за всички устройства със същия шаблон."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "Дата на сканиране (само последни промени или цялата история) - можете да изберете дали да се извлича само най-новата промяна, или цялата история."
+msgstr ""
+"Дата на сканиране (само последни промени или цялата история) - можете да "
+"изберете дали да се извлича само най-новата промяна, или цялата история."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "Ако използвате само `Дата на сканиране`, ще бъдат показани промените за всички устройства, открити по време на това сканиране"
+msgstr ""
+"Ако използвате само `Дата на сканиране`, ще бъдат показани промените за "
+"всички устройства, открити по време на това сканиране"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +173,11 @@ msgstr "Разгъване на всички дати"
 msgid "Expand latest date"
 msgstr "Разгъване на последната дата"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "Описание"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "Име"
 
@@ -241,73 +246,16 @@ msgid "Vendor optional data"
 msgstr "Незадължителни данни от производителя"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "Обект"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Показване само на първите 3 елемента, за пълния списък щракнете тук"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Низът за търсене трябва да е с дължина 3-20 знака"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Изберете устройство, шаблон, дата на сканиране или опитайте търсене"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Съхраняването на история не е разрешено. Няма какво да се направи."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "Не е намерено"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +265,13 @@ msgstr "Показване също на действителните данни
 msgid "ID ORG"
 msgstr "ID на организация"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Все още няма по-стари данни"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Обект"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +280,6 @@ msgstr "MAC адреси"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Специфично за производителя"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +302,8 @@ msgid "Vendor optional information"
 msgstr "Незадължителна информация от производителя"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "Не е намерено"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Показване само на първите 3 елемента, за пълния списък щракнете тук"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +311,9 @@ msgstr "Колко често да се събират данни"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "Ако е активирано, Evidence ще събира данни периодично. Ако е деактивирано, можете да преглеждате данни само за конкретен хост"
+msgstr ""
+"Ако е активирано, Evidence ще събира данни периодично. Ако е деактивирано, "
+"можете да преглеждате данни само за конкретен хост"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +338,10 @@ msgstr "Кога ще бъде стартирано Evidence"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "Базовото време за събиране на данните. Например, ако зададете '12:00am' и изберете веднъж дневно, действието ще започва приблизително в полунощ всеки ден."
+msgstr ""
+"Базовото време за събиране на данните. Например, ако зададете '12:00am' и "
+"изберете веднъж дневно, действието ще започва приблизително в полунощ всеки "
+"ден."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +349,9 @@ msgstr "Колко промени да се съхраняват в базата
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "Ако събирането на данни е активирано, можете да посочите колко исторически (променени) записа да се пазят за всяко устройство"
+msgstr ""
+"Ако събирането на данни е активирано, можете да посочите колко исторически "
+"(променени) записа да се пазят за всяко устройство"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +373,9 @@ msgstr "Показване на информация на страницата �
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "Ако е активирано, flowview ще показва данни от Evidence на страницата за редактиране на устройството"
+msgstr ""
+"Ако е активирано, flowview ще показва данни от Evidence на страницата за "
+"редактиране на устройството"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +391,10 @@ msgstr "Изключени идентификатори (ID) на хостове
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "Някои устройства докладват хардуерни промени твърде често. Можете да изключите тези хостове от имейл известяването. Въведете идентификатори (ID) на хостове, разделени със запетая"
+msgstr ""
+"Някои устройства докладват хардуерни промени твърде често. Можете да "
+"изключите тези хостове от имейл известяването. Въведете идентификатори (ID) "
+"на хостове, разделени със запетая"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +402,7 @@ msgstr "Изключени шаблони на устройства за изв�
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "Някои типове устройства докладват хардуерни промени твърде често. Можете да изключите тези шаблони от имейл известяването. Въведете идентификатори (ID) на шаблони за устройства, разделени със запетая"
+msgstr ""
+"Някои типове устройства докладват хардуерни промени твърде често. Можете да "
+"изключите тези шаблони от имейл известяването. Въведете идентификатори (ID) "
+"на шаблони за устройства, разделени със запетая"

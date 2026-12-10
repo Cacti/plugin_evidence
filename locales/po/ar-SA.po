@@ -7,18 +7,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Arabic (Saudi Arabia) <https://translate.cacti.net/projects/cacti/evidence/ar_SA/>\n"
+"Language-Team: Arabic (Saudi Arabia) <https://translate.cacti.net/projects/"
+"cacti/evidence/ar_SA/>\n"
 "Language: ar-SA\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "جهاز معطّل/متوقف. لا توجد بيانات فعلية"
 
@@ -79,24 +81,22 @@ msgid "Clear Filters"
 msgstr "مسح الفلتر"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "بحث"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr "يمكنك البحث عن الرقم التسلسلي، إصدار البرنامج الثابت، عنوان IP، عنوان MAC، ..."
+msgstr ""
+"يمكنك البحث عن الرقم التسلسلي، إصدار البرنامج الثابت، عنوان IP، عنوان MAC، "
+"..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "يجب أن يتكون نص البحث من 3 إلى 20 حرفاً"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "حدد أي جهاز أو قالب، أو حدد أي تاريخ فحص أو جرّب البحث"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -104,15 +104,21 @@ msgstr "لا توجد بيانات. اسمح بالفحص الدوري وتخز�
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "الجهاز أو القالب - يمكنك عرض معلومات حول مضيف محدد أو جميع الأجهزة التي تستخدم نفس القالب."
+msgstr ""
+"الجهاز أو القالب - يمكنك عرض معلومات حول مضيف محدد أو جميع الأجهزة التي "
+"تستخدم نفس القالب."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "تاريخ الفحص (آخر التغييرات فقط أو السجل الكامل) - يمكنك اختيار استرداد أحدث تغيير فقط أو السجل بأكمله."
+msgstr ""
+"تاريخ الفحص (آخر التغييرات فقط أو السجل الكامل) - يمكنك اختيار استرداد أحدث "
+"تغيير فقط أو السجل بأكمله."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "إذا استخدمت `تاريخ الفحص` فقط، فسيتم عرض التغييرات لجميع الأجهزة التي عُثر عليها خلال هذا الفحص"
+msgstr ""
+"إذا استخدمت `تاريخ الفحص` فقط، فسيتم عرض التغييرات لجميع الأجهزة التي عُثر "
+"عليها خلال هذا الفحص"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +174,11 @@ msgstr "توسيع جميع التواريخ"
 msgid "Expand latest date"
 msgstr "توسيع أحدث تاريخ"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "الوصف"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "الاسم"
 
@@ -241,73 +247,16 @@ msgid "Vendor optional data"
 msgstr "بيانات اختيارية للشركة المصنّعة"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "الكيان"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "عرض أول 3 عناصر فقط، وللقائمة الكاملة انقر هنا"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "يجب أن يتكون نص البحث من 3 إلى 20 حرفاً"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "حدد أي جهاز أو قالب، أو حدد أي تاريخ فحص أو جرّب البحث"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "تخزين السجل غير مسموح به. لا يوجد ما يمكن فعله."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "غير موجود"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +266,13 @@ msgstr "إظهار البيانات الفعلية أيضاً"
 msgid "ID ORG"
 msgstr "معرف المؤسسة"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "لا توجد بيانات أقدم بعد"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "الكيان"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +281,6 @@ msgstr "عناوين MAC"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "خاص بالشركة المصنّعة"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +303,8 @@ msgid "Vendor optional information"
 msgstr "معلومات اختيارية للشركة المصنّعة"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "غير موجود"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "عرض أول 3 عناصر فقط، وللقائمة الكاملة انقر هنا"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +312,9 @@ msgstr "تكرار جمع البيانات"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "عند التفعيل، سيجمع Evidence البيانات دورياً. وعند التعطيل، يمكنك فقط عرض البيانات لمضيف محدد"
+msgstr ""
+"عند التفعيل، سيجمع Evidence البيانات دورياً. وعند التعطيل، يمكنك فقط عرض "
+"البيانات لمضيف محدد"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +339,9 @@ msgstr "موعد بدء جمع الأدلة"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "الوقت الأساسي لبدء جمع البيانات. على سبيل المثال، إذا استخدمت '12:00am' واخترت مرة واحدة يومياً، فسيبدأ الإجراء عند منتصف الليل تقريباً كل يوم."
+msgstr ""
+"الوقت الأساسي لبدء جمع البيانات. على سبيل المثال، إذا استخدمت '12:00am' "
+"واخترت مرة واحدة يومياً، فسيبدأ الإجراء عند منتصف الليل تقريباً كل يوم."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +349,9 @@ msgstr "عدد التغييرات المخزنة في قاعدة البيانا�
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "إذا كان جمع البيانات مفعلاً، يمكنك تحديد عدد سجلات السجل (المتغيرة) التي يتم الاحتفاظ بها لكل جهاز"
+msgstr ""
+"إذا كان جمع البيانات مفعلاً، يمكنك تحديد عدد سجلات السجل (المتغيرة) التي يتم "
+"الاحتفاظ بها لكل جهاز"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +373,8 @@ msgstr "عرض المعلومات في صفحة تحرير الجهاز"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "عند التفعيل، سيعرض flowview بيانات الأدلة (evidence) في صفحة تعديل الجهاز"
+msgstr ""
+"عند التفعيل، سيعرض flowview بيانات الأدلة (evidence) في صفحة تعديل الجهاز"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +390,9 @@ msgstr "معرّفات المضيفين المستبعدين من الإشعار
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "تُبلغ بعض الأجهزة عن تغييرات العتاد بشكل متكرر جداً. يمكنك استبعاد هذه المضيفات من إشعارات البريد الإلكتروني. أدخل معرفات المضيفين مفصولة بفاصلة"
+msgstr ""
+"تُبلغ بعض الأجهزة عن تغييرات العتاد بشكل متكرر جداً. يمكنك استبعاد هذه "
+"المضيفات من إشعارات البريد الإلكتروني. أدخل معرفات المضيفين مفصولة بفاصلة"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +400,6 @@ msgstr "قوالب الأجهزة المستبعدة من الإشعارات"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "تُبلغ بعض أنواع الأجهزة عن تغييرات العتاد بشكل متكرر جداً. يمكنك استبعاد هذه القوالب من إشعارات البريد الإلكتروني. أدخل معرفات قوالب الأجهزة مفصولة بفاصلة"
+msgstr ""
+"تُبلغ بعض أنواع الأجهزة عن تغييرات العتاد بشكل متكرر جداً. يمكنك استبعاد هذه "
+"القوالب من إشعارات البريد الإلكتروني. أدخل معرفات قوالب الأجهزة مفصولة بفاصلة"

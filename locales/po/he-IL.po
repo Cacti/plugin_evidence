@@ -7,10 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-25 02:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/evidence/he_IL/>\n"
+"Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/"
+"evidence/he_IL/>\n"
 "Language: he-IL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "התקן מושבת/לא פעיל. אין נתונים בפועל"
 
@@ -79,18 +80,6 @@ msgid "Clear Filters"
 msgstr "מחיקת מסננים"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "חיפוש"
 
@@ -99,20 +88,34 @@ msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "ניתן לחפש מספר סידורי, גרסת קושחה, כתובת IP, כתובת MAC,..."
 
 #: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "מחרוזת החיפוש חייבת להכיל 3-20 תווים"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "בחר התקן כלשהו, תבנית, בחר תאריך סריקה כלשהו או נסה לחפש"
+
+#: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
 msgstr "אין נתונים. אפשר סריקה תקופתית ושמירת היסטוריה בהגדרות"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "התקן או תבנית - ניתן להציג מידע על מארח מסוים, או על כל ההתקנים בעלי אותה תבנית."
+msgstr ""
+"התקן או תבנית - ניתן להציג מידע על מארח מסוים, או על כל ההתקנים בעלי אותה "
+"תבנית."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "תאריך סריקה (רק שינויים אחרונים או כל ההיסטוריה) - באפשרותך לבחור אם לאחזר רק את השינוי האחרון או את כל ההיסטוריה."
+msgstr ""
+"תאריך סריקה (רק שינויים אחרונים או כל ההיסטוריה) - באפשרותך לבחור אם לאחזר "
+"רק את השינוי האחרון או את כל ההיסטוריה."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "אם תשתמש ב-`תאריך סריקה` בלבד, יוצגו השינויים עבור כל ההתקנים שנמצאו במהלך סריקה זו"
+msgstr ""
+"אם תשתמש ב-`תאריך סריקה` בלבד, יוצגו השינויים עבור כל ההתקנים שנמצאו במהלך "
+"סריקה זו"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +171,11 @@ msgstr "הרחב את כל התאריכים"
 msgid "Expand latest date"
 msgstr "הרחב את התאריך האחרון"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "תיאור"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "שם"
 
@@ -241,73 +244,16 @@ msgid "Vendor optional data"
 msgstr "נתונים אופציונליים של היצרן"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "ישות"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "מוצגים 3 הפריטים הראשונים בלבד, לרשימה המלאה לחץ כאן"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "מחרוזת החיפוש חייבת להכיל 3-20 תווים"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "בחר התקן כלשהו, תבנית, בחר תאריך סריקה כלשהו או נסה לחפש"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "שמירת היסטוריה אינה מותרת. אין מה לבצע."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "לא נמצא"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +263,13 @@ msgstr "הצג גם נתונים בפועל"
 msgid "ID ORG"
 msgstr "מזהה ארגון"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "אין נתונים ישנים יותר עדיין"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "ישות"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +278,6 @@ msgstr "כתובות MAC"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "ספציפי ליצרן"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +300,8 @@ msgid "Vendor optional information"
 msgstr "מידע אופציונלי של היצרן"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "לא נמצא"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "מוצגים 3 הפריטים הראשונים בלבד, לרשימה המלאה לחץ כאן"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +309,9 @@ msgstr "באיזו תדירות לאסוף נתונים"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "אם מופעל, Evidence יאסוף נתונים באופן מחזורי. אם מושבת, ניתן לצפות בנתונים רק עבור מארח מסוים"
+msgstr ""
+"אם מופעל, Evidence יאסוף נתונים באופן מחזורי. אם מושבת, ניתן לצפות בנתונים "
+"רק עבור מארח מסוים"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +336,9 @@ msgstr "מתי יתחיל איסוף הראיות"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "זמן הבסיס לביצוע איסוף הנתונים. לדוגמה, אם תבחר '12:00am' ותדירות של פעם ביום, הפעולה תתחיל בסביבות חצות בכל יום."
+msgstr ""
+"זמן הבסיס לביצוע איסוף הנתונים. לדוגמה, אם תבחר '12:00am' ותדירות של פעם "
+"ביום, הפעולה תתחיל בסביבות חצות בכל יום."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +346,9 @@ msgstr "כמה שינויים לשמור במסד הנתונים"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "אם איסוף הנתונים מופעל, ניתן לציין כמה רשומות היסטוריה (ששונו) לשמור עבור כל התקן"
+msgstr ""
+"אם איסוף הנתונים מופעל, ניתן לציין כמה רשומות היסטוריה (ששונו) לשמור עבור כל "
+"התקן"
 
 #: includes/settings.php
 msgid "Without history"
@@ -440,7 +386,9 @@ msgstr "מזהי מארח (Host IDs) המוחרגים מהתראות"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "חלק מההתקנים מדווחים על שינויי חומרה בתדירות גבוהה מדי. ניתן להחריג מארחים אלה מהתראות דוא\"ל. הזן מזהי מארח (Host IDs) מופרדים בפסיק"
+msgstr ""
+"חלק מההתקנים מדווחים על שינויי חומרה בתדירות גבוהה מדי. ניתן להחריג מארחים "
+"אלה מהתראות דוא\"ל. הזן מזהי מארח (Host IDs) מופרדים בפסיק"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +396,6 @@ msgstr "תבניות התקנים המוחרגות מהתראות"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "חלק מסוגי ההתקנים מדווחים על שינויי חומרה בתדירות גבוהה מדי. ניתן להחריג תבניות אלה מהתראות דוא\"ל. הזן מזהי תבניות התקן מופרדים בפסיק"
+msgstr ""
+"חלק מסוגי ההתקנים מדווחים על שינויי חומרה בתדירות גבוהה מדי. ניתן להחריג "
+"תבניות אלה מהתראות דוא\"ל. הזן מזהי תבניות התקן מופרדים בפסיק"

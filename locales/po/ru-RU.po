@@ -7,18 +7,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 14:52-0500\n"
+"POT-Creation-Date: 2026-09-30 11:26-0400\n"
 "PO-Revision-Date: 2026-11-25 02:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Russian <https://translate.cacti.net/projects/cacti/evidence/ru/>\n"
+"Language-Team: Russian <https://translate.cacti.net/projects/cacti/evidence/"
+"ru/>\n"
 "Language: ru-RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php includes/functions.php
+#: evidence.php
 msgid "Disabled/down device. No actual data"
 msgstr "Устройство отключено или недоступно. Актуальные данные отсутствуют"
 
@@ -79,40 +81,47 @@ msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
 #: evidence_tab.php
-msgid "Export"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Print"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Allow pop-ups to open the print view."
-msgstr ""
-
-#: evidence_tab.php
 msgid "Search"
 msgstr "Поиск"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr "Вы можете искать по серийному номеру, версии прошивки, IP-адресу, MAC-адресу,..."
+msgstr ""
+"Вы можете искать по серийному номеру, версии прошивки, IP-адресу, "
+"MAC-адресу,..."
+
+#: evidence_tab.php
+msgid "Search string must be 3-20 characters"
+msgstr "Строка поиска должна содержать от 3 до 20 символов"
+
+#: evidence_tab.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr ""
+"Выберите устройство, шаблон, дату сканирования или воспользуйтесь поиском"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr "Нет данных. Разрешите периодическое сканирование и сохранение истории в настройках"
+msgstr ""
+"Нет данных. Разрешите периодическое сканирование и сохранение истории в "
+"настройках"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr "Устройство или шаблон — можно отобразить информацию о конкретном узле или обо всех устройствах с тем же шаблоном."
+msgstr ""
+"Устройство или шаблон — можно отобразить информацию о конкретном узле или "
+"обо всех устройствах с тем же шаблоном."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "Дата сканирования (только последние изменения или вся история) — вы можете выбрать получение только последнего изменения или всей истории."
+msgstr ""
+"Дата сканирования (только последние изменения или вся история) — вы можете "
+"выбрать получение только последнего изменения или всей истории."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr "Если использовать только `Дата сканирования`, будут показаны изменения для всех устройств, обнаруженных во время этого сканирования"
+msgstr ""
+"Если использовать только `Дата сканирования`, будут показаны изменения для "
+"всех устройств, обнаруженных во время этого сканирования"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -168,11 +177,11 @@ msgstr "Развернуть все даты"
 msgid "Expand latest date"
 msgstr "Развернуть последнюю дату"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Description"
 msgstr "Описание"
 
-#: includes/arrays.php includes/functions.php
+#: includes/arrays.php
 msgid "Name"
 msgstr "Имя"
 
@@ -241,73 +250,16 @@ msgid "Vendor optional data"
 msgstr "Дополнительные данные производителя"
 
 #: includes/functions.php
-msgid "No data"
+msgid "Data"
 msgstr ""
-
-#: includes/functions.php
-msgid "Organization"
-msgstr ""
-
-#: includes/functions.php
-msgid "Organization ID"
-msgstr ""
-
-#: includes/functions.php
-msgid "System name"
-msgstr ""
-
-#: includes/functions.php
-msgid "Contact"
-msgstr ""
-
-#: includes/functions.php
-msgid "Location"
-msgstr ""
-
-#: includes/functions.php
-msgid "Field"
-msgstr ""
-
-#: includes/functions.php
-msgid "Value"
-msgstr ""
-
-#: includes/functions.php
-msgid "Entity"
-msgstr "Сущность"
-
-#: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Показаны только первые 3 элемента, для полного списка нажмите здесь"
-
-#: includes/functions.php
-msgid "IP address"
-msgstr ""
-
-#: includes/functions.php
-msgid "MAC address"
-msgstr ""
-
-#: includes/functions.php
-msgid "OID"
-msgstr ""
-
-#: includes/functions.php
-msgid "Search string must be 3-20 characters"
-msgstr "Строка поиска должна содержать от 3 до 20 символов"
-
-#: includes/functions.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Выберите устройство, шаблон, дату сканирования или воспользуйтесь поиском"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Хранение истории не разрешено. Нечего выполнять."
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, stored records: %d"
-msgstr ""
+msgid "Not found"
+msgstr "Не найдено"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -317,9 +269,13 @@ msgstr "Также показывать фактические данные"
 msgid "ID ORG"
 msgstr "ID организации"
 
-#: evidence.php includes/functions.php
+#: includes/functions.php
 msgid "No older data yet"
 msgstr "Более старых данных пока нет"
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Сущность"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -328,11 +284,6 @@ msgstr "MAC-адреса"
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Специфичное для производителя"
-
-#: includes/functions.php
-#, php-format
-msgid "Records: %d"
-msgstr ""
 
 #: includes/functions.php
 msgid "Actual data"
@@ -355,13 +306,8 @@ msgid "Vendor optional information"
 msgstr "Дополнительные сведения производителя"
 
 #: includes/functions.php
-#, php-format
-msgid "ID: %d, found in %d records"
-msgstr ""
-
-#: includes/functions.php
-msgid "Not found"
-msgstr "Не найдено"
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Показаны только первые 3 элемента, для полного списка нажмите здесь"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -369,7 +315,9 @@ msgstr "Как часто собирать данные"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr "Если включено, Evidence будет периодически собирать данные. Если отключено, вы сможете только просматривать данные для конкретного узла"
+msgstr ""
+"Если включено, Evidence будет периодически собирать данные. Если отключено, "
+"вы сможете только просматривать данные для конкретного узла"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -394,7 +342,10 @@ msgstr "Когда будет запущен сбор данных Evidence"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "Базовое время для сбора данных. Например, если указать '12:00am' и выбрать один раз в день, действие будет начинаться приблизительно в полночь каждый день."
+msgstr ""
+"Базовое время для сбора данных. Например, если указать '12:00am' и выбрать "
+"один раз в день, действие будет начинаться приблизительно в полночь каждый "
+"день."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -402,7 +353,9 @@ msgstr "Сколько изменений хранить в базе данны�
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr "Если сбор данных включён, можно указать, сколько записей истории (изменений) хранить для каждого устройства"
+msgstr ""
+"Если сбор данных включён, можно указать, сколько записей истории (изменений) "
+"хранить для каждого устройства"
 
 #: includes/settings.php
 msgid "Without history"
@@ -424,7 +377,9 @@ msgstr "Отображать информацию на странице реда
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr "Если включено, FlowView будет отображать данные Evidence на странице редактирования устройства"
+msgstr ""
+"Если включено, FlowView будет отображать данные Evidence на странице "
+"редактирования устройства"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -440,7 +395,10 @@ msgstr "Исключённые ID узлов для уведомлений"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "Некоторые устройства слишком часто сообщают об изменениях оборудования. Вы можете исключить эти хосты из уведомлений по электронной почте. Укажите ID хостов через запятую"
+msgstr ""
+"Некоторые устройства слишком часто сообщают об изменениях оборудования. Вы "
+"можете исключить эти хосты из уведомлений по электронной почте. Укажите ID "
+"хостов через запятую"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -448,4 +406,7 @@ msgstr "Исключённые шаблоны устройств для увед
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "Некоторые типы устройств слишком часто сообщают об изменениях оборудования. Вы можете исключить эти шаблоны из уведомлений по электронной почте. Укажите ID шаблонов устройств через запятую"
+msgstr ""
+"Некоторые типы устройств слишком часто сообщают об изменениях оборудования. "
+"Вы можете исключить эти шаблоны из уведомлений по электронной почте. Укажите "
+"ID шаблонов устройств через запятую"
