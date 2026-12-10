@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-30 11:26-0400\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-25 02:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Italian <https://translate.cacti.net/projects/cacti/evidence/"
-"it/>\n"
+"Language-Team: Italian <https://translate.cacti.net/projects/cacti/evidence/it/>\n"
 "Language: it-IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Dispositivo disabilitato/inattivo. Nessun dato attuale"
 
@@ -80,47 +79,40 @@ msgid "Clear Filters"
 msgstr "Pulisci filtri"
 
 #: evidence_tab.php
+msgid "Export"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Print"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Allow pop-ups to open the print view."
+msgstr ""
+
+#: evidence_tab.php
 msgid "Search"
 msgstr "Cerca"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr ""
-"È possibile cercare numero di serie, versione firmware, IP, indirizzo MAC,..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "La stringa di ricerca deve essere lunga 3-20 caratteri"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr ""
-"Seleziona un dispositivo, un modello, una data scansione oppure prova a "
-"cercare"
+msgstr "È possibile cercare numero di serie, versione firmware, IP, indirizzo MAC,..."
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr ""
-"Nessun dato. Abilita la scansione periodica e la memorizzazione della "
-"cronologia nelle impostazioni"
+msgstr "Nessun dato. Abilita la scansione periodica e la memorizzazione della cronologia nelle impostazioni"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr ""
-"Dispositivo o modello - È possibile visualizzare informazioni su un host "
-"specifico o su tutti i dispositivi con lo stesso modello."
+msgstr "Dispositivo o modello - È possibile visualizzare informazioni su un host specifico o su tutti i dispositivi con lo stesso modello."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr ""
-"Data scansione (Solo ultime modifiche o Tutta la cronologia) - Puoi "
-"scegliere se recuperare solo la modifica più recente o l'intera cronologia."
+msgstr "Data scansione (Solo ultime modifiche o Tutta la cronologia) - Puoi scegliere se recuperare solo la modifica più recente o l'intera cronologia."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr ""
-"Se si utilizza solo `Data scansione`, verranno visualizzate le modifiche per "
-"tutti i dispositivi rilevati durante tale scansione"
+msgstr "Se si utilizza solo `Data scansione`, verranno visualizzate le modifiche per tutti i dispositivi rilevati durante tale scansione"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -176,11 +168,11 @@ msgstr "Espandi tutte le date"
 msgid "Expand latest date"
 msgstr "Espandi l'ultima data"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Description"
 msgstr "Descrizione"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Name"
 msgstr "Nome"
 
@@ -249,18 +241,75 @@ msgid "Vendor optional data"
 msgstr "Dati opzionali del produttore"
 
 #: includes/functions.php
-msgid "Data"
+msgid "No data"
 msgstr ""
+
+#: includes/functions.php
+msgid "Organization"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization ID"
+msgstr ""
+
+#: includes/functions.php
+msgid "System name"
+msgstr ""
+
+#: includes/functions.php
+msgid "Contact"
+msgstr ""
+
+#: includes/functions.php
+msgid "Location"
+msgstr ""
+
+#: includes/functions.php
+msgid "Field"
+msgstr ""
+
+#: includes/functions.php
+msgid "Value"
+msgstr ""
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Entità"
+
+#: includes/functions.php
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Mostra solo i primi 3 elementi; per l'elenco completo fai clic qui"
+
+#: includes/functions.php
+#, fuzzy
+msgid "IP address"
+msgstr "Indirizzi IP"
+
+#: includes/functions.php
+#, fuzzy
+msgid "MAC address"
+msgstr "Indirizzi MAC"
+
+#: includes/functions.php
+msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "La stringa di ricerca deve essere lunga 3-20 caratteri"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Seleziona un dispositivo, un modello, una data scansione oppure prova a cercare"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
-msgstr ""
-"L'archiviazione della cronologia non è consentita. Nessuna operazione da "
-"eseguire."
+msgstr "L'archiviazione della cronologia non è consentita. Nessuna operazione da eseguire."
 
 #: includes/functions.php
-msgid "Not found"
-msgstr "Non trovato"
+#, fuzzy, php-format
+msgid "ID: %d, stored records: %d"
+msgstr "Record più vecchio: %d"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -275,16 +324,17 @@ msgid "No older data yet"
 msgstr "Nessun dato precedente ancora disponibile"
 
 #: includes/functions.php
-msgid "Entity"
-msgstr "Entità"
-
-#: includes/functions.php
 msgid "MAC addresses"
 msgstr "Indirizzi MAC"
 
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Specifico del produttore"
+
+#: includes/functions.php
+#, fuzzy, php-format
+msgid "Records: %d"
+msgstr "Record più vecchio: %d"
 
 #: includes/functions.php
 msgid "Actual data"
@@ -307,8 +357,13 @@ msgid "Vendor optional information"
 msgstr "Informazioni opzionali del produttore"
 
 #: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Mostra solo i primi 3 elementi; per l'elenco completo fai clic qui"
+#, php-format
+msgid "ID: %d, found in %d records"
+msgstr ""
+
+#: includes/functions.php
+msgid "Not found"
+msgstr "Non trovato"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -316,9 +371,7 @@ msgstr "Ogni quanto raccogliere i dati"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr ""
-"Se abilitato, Evidence raccoglierà i dati periodicamente. Se disabilitato, "
-"sarà possibile visualizzare i dati solo per uno specifico host"
+msgstr "Se abilitato, Evidence raccoglierà i dati periodicamente. Se disabilitato, sarà possibile visualizzare i dati solo per uno specifico host"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -343,10 +396,7 @@ msgstr "Quando verrà avviato Evidence"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr ""
-"L'ora di base in cui viene eseguita la raccolta dati. Ad esempio, se usi '12:"
-"00am' e scegli una volta al giorno, l'azione inizierà ogni giorno "
-"approssimativamente a mezzanotte."
+msgstr "L'ora di base in cui viene eseguita la raccolta dati. Ad esempio, se usi '12:00am' e scegli una volta al giorno, l'azione inizierà ogni giorno approssimativamente a mezzanotte."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -354,9 +404,7 @@ msgstr "Quante modifiche memorizzare nel database"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr ""
-"Se la raccolta dati è abilitata, è possibile specificare quanti record "
-"storici (modificati) conservare per ciascun dispositivo"
+msgstr "Se la raccolta dati è abilitata, è possibile specificare quanti record storici (modificati) conservare per ciascun dispositivo"
 
 #: includes/settings.php
 msgid "Without history"
@@ -378,9 +426,7 @@ msgstr "Visualizza informazioni nella pagina di modifica del dispositivo"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr ""
-"Se abilitato, flowview visualizzerà i dati di Evidence nella pagina di "
-"modifica del dispositivo"
+msgstr "Se abilitato, flowview visualizzerà i dati di Evidence nella pagina di modifica del dispositivo"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -396,10 +442,7 @@ msgstr "ID host esclusi dalle notifiche"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr ""
-"Alcuni dispositivi segnalano modifiche hardware troppo spesso. Puoi "
-"escludere questi host dalle notifiche e-mail. Inserisci gli ID host separati "
-"da virgola"
+msgstr "Alcuni dispositivi segnalano modifiche hardware troppo spesso. Puoi escludere questi host dalle notifiche e-mail. Inserisci gli ID host separati da virgola"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -407,7 +450,4 @@ msgstr "Template di dispositivo esclusi dalle notifiche"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr ""
-"Alcuni tipi di dispositivi segnalano modifiche hardware troppo spesso. Puoi "
-"escludere questi template dalle notifiche e-mail. Inserisci gli ID dei "
-"template dispositivo separati da virgola"
+msgstr "Alcuni tipi di dispositivi segnalano modifiche hardware troppo spesso. Puoi escludere questi template dalle notifiche e-mail. Inserisci gli ID dei template dispositivo separati da virgola"

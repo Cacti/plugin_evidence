@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-02 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Malagasy\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Fitaovana tsy mavitrika/maty. Tsy misy angona tena izy"
 
@@ -96,14 +96,6 @@ msgstr "Fikarohana"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Afaka mikaroka laharan'ny vokatra, dikan'ny firmware, adiresy IP, adiresy MAC,... ianao"
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "Ny teny fikarohana dia tsy maintsy misy litera na marika 3-20"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Misafidiana Fitaovana na Modely, misafidiana daty fitiliana na andramo ny fikarohana"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -300,6 +292,14 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "Ny teny fikarohana dia tsy maintsy misy litera na marika 3-20"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Misafidiana Fitaovana na Modely, misafidiana daty fitiliana na andramo ny fikarohana"
+
+#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Tsy azo atao ny mitahiry ny tantara. Tsy misy zavatra atao."
 
@@ -448,4 +448,3 @@ msgstr "Modelin'ny fitaovana tsy mahazo fampandrenesana"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "Misy karazana fitaovana mitatitra fiovana ara-pitaovana (hw) matetika loatra. Azonao esorina amin'ny fampandrenesana mailaka ireo modely ireo. Ampidiro ny ID-n'ny modely fitaovana, sarahina faingo"
-

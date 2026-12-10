@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-30 11:26-0400\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-25 02:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Greek <https://translate.cacti.net/projects/cacti/evidence/el/"
-">\n"
+"Language-Team: Greek <https://translate.cacti.net/projects/cacti/evidence/el/>\n"
 "Language: el-GR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Απενεργοποιημένη/ανενεργή συσκευή. Δεν υπάρχουν πραγματικά δεδομένα"
 
@@ -80,48 +79,40 @@ msgid "Clear Filters"
 msgstr "Καθαρισμός Φίλτρων"
 
 #: evidence_tab.php
+msgid "Export"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Print"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Allow pop-ups to open the print view."
+msgstr ""
+
+#: evidence_tab.php
 msgid "Search"
 msgstr "Αναζήτηση"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr ""
-"Μπορείτε να αναζητήσετε σειριακό αριθμό, έκδοση υλικολογισμικού (firmware), "
-"ip, διεύθυνση mac,..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "Η συμβολοσειρά αναζήτησης πρέπει να είναι 3-20 χαρακτήρες"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr ""
-"Επιλέξτε οποιαδήποτε συσκευή, πρότυπο, επιλέξτε οποιαδήποτε ημερομηνία "
-"σάρωσης ή δοκιμάστε αναζήτηση"
+msgstr "Μπορείτε να αναζητήσετε σειριακό αριθμό, έκδοση υλικολογισμικού (firmware), ip, διεύθυνση mac,..."
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr ""
-"Δεν υπάρχουν δεδομένα. Επιτρέψτε την περιοδική σάρωση και την αποθήκευση "
-"ιστορικού στις ρυθμίσεις"
+msgstr "Δεν υπάρχουν δεδομένα. Επιτρέψτε την περιοδική σάρωση και την αποθήκευση ιστορικού στις ρυθμίσεις"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr ""
-"Συσκευή ή πρότυπο - Μπορείτε να εμφανίσετε πληροφορίες για συγκεκριμένο "
-"κεντρικό υπολογιστή ή για όλες τις συσκευές με το ίδιο πρότυπο."
+msgstr "Συσκευή ή πρότυπο - Μπορείτε να εμφανίσετε πληροφορίες για συγκεκριμένο κεντρικό υπολογιστή ή για όλες τις συσκευές με το ίδιο πρότυπο."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr ""
-"Ημερομηνία σάρωσης (Μόνο τελευταίες αλλαγές ή Όλο το ιστορικό) - Μπορείτε να "
-"επιλέξετε αν θα ανακτηθεί μόνο η πιο πρόσφατη αλλαγή ή ολόκληρο το ιστορικό."
+msgstr "Ημερομηνία σάρωσης (Μόνο τελευταίες αλλαγές ή Όλο το ιστορικό) - Μπορείτε να επιλέξετε αν θα ανακτηθεί μόνο η πιο πρόσφατη αλλαγή ή ολόκληρο το ιστορικό."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr ""
-"Εάν χρησιμοποιήσετε μόνο την «Ημερομηνία σάρωσης», θα εμφανιστούν οι αλλαγές "
-"για όλες τις συσκευές που εντοπίστηκαν κατά τη διάρκεια αυτής της σάρωσης"
+msgstr "Εάν χρησιμοποιήσετε μόνο την «Ημερομηνία σάρωσης», θα εμφανιστούν οι αλλαγές για όλες τις συσκευές που εντοπίστηκαν κατά τη διάρκεια αυτής της σάρωσης"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -177,11 +168,11 @@ msgstr "Ανάπτυξη όλων των ημερομηνιών"
 msgid "Expand latest date"
 msgstr "Ανάπτυξη πιο πρόσφατης ημερομηνίας"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Description"
 msgstr "Περιγραφή"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Name"
 msgstr "Όνομα"
 
@@ -250,16 +241,75 @@ msgid "Vendor optional data"
 msgstr "Προαιρετικά δεδομένα κατασκευαστή"
 
 #: includes/functions.php
-msgid "Data"
+msgid "No data"
 msgstr ""
+
+#: includes/functions.php
+msgid "Organization"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization ID"
+msgstr ""
+
+#: includes/functions.php
+msgid "System name"
+msgstr ""
+
+#: includes/functions.php
+msgid "Contact"
+msgstr ""
+
+#: includes/functions.php
+msgid "Location"
+msgstr ""
+
+#: includes/functions.php
+msgid "Field"
+msgstr ""
+
+#: includes/functions.php
+msgid "Value"
+msgstr ""
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Οντότητα"
+
+#: includes/functions.php
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Εμφάνιση μόνο των 3 πρώτων στοιχείων, για την πλήρη λίστα κάντε κλικ εδώ"
+
+#: includes/functions.php
+#, fuzzy
+msgid "IP address"
+msgstr "Διευθύνσεις IP"
+
+#: includes/functions.php
+#, fuzzy
+msgid "MAC address"
+msgstr "Διευθύνσεις MAC"
+
+#: includes/functions.php
+msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "Η συμβολοσειρά αναζήτησης πρέπει να είναι 3-20 χαρακτήρες"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Επιλέξτε οποιαδήποτε συσκευή, πρότυπο, επιλέξτε οποιαδήποτε ημερομηνία σάρωσης ή δοκιμάστε αναζήτηση"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Η αποθήκευση ιστορικού δεν επιτρέπεται. Καμία ενέργεια."
 
 #: includes/functions.php
-msgid "Not found"
-msgstr "Δεν βρέθηκε"
+#, fuzzy, php-format
+msgid "ID: %d, stored records: %d"
+msgstr "Παλαιότερη εγγραφή: %d"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -274,16 +324,17 @@ msgid "No older data yet"
 msgstr "Δεν υπάρχουν ακόμη παλαιότερα δεδομένα"
 
 #: includes/functions.php
-msgid "Entity"
-msgstr "Οντότητα"
-
-#: includes/functions.php
 msgid "MAC addresses"
 msgstr "Διευθύνσεις MAC"
 
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Ειδικό κατασκευαστή"
+
+#: includes/functions.php
+#, fuzzy, php-format
+msgid "Records: %d"
+msgstr "Παλαιότερη εγγραφή: %d"
 
 #: includes/functions.php
 msgid "Actual data"
@@ -306,9 +357,13 @@ msgid "Vendor optional information"
 msgstr "Προαιρετικές πληροφορίες κατασκευαστή"
 
 #: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
+#, php-format
+msgid "ID: %d, found in %d records"
 msgstr ""
-"Εμφάνιση μόνο των 3 πρώτων στοιχείων, για την πλήρη λίστα κάντε κλικ εδώ"
+
+#: includes/functions.php
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -316,10 +371,7 @@ msgstr "Πόσο συχνά να συλλέγονται δεδομένα"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr ""
-"Εάν ενεργοποιηθεί, το Evidence θα συλλέγει δεδομένα περιοδικά. Εάν είναι "
-"απενεργοποιημένο, μπορείτε να προβάλλετε δεδομένα μόνο για συγκεκριμένο "
-"κεντρικό υπολογιστή"
+msgstr "Εάν ενεργοποιηθεί, το Evidence θα συλλέγει δεδομένα περιοδικά. Εάν είναι απενεργοποιημένο, μπορείτε να προβάλλετε δεδομένα μόνο για συγκεκριμένο κεντρικό υπολογιστή"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -344,10 +396,7 @@ msgstr "Πότε θα ξεκινήσει η συλλογή στοιχείων"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr ""
-"Η βασική ώρα κατά την οποία θα γίνεται η συλλογή δεδομένων. Για παράδειγμα, "
-"αν χρησιμοποιήσετε '12:00am' και επιλέξετε μία φορά την ημέρα, η ενέργεια θα "
-"ξεκινά περίπου τα μεσάνυχτα κάθε μέρα."
+msgstr "Η βασική ώρα κατά την οποία θα γίνεται η συλλογή δεδομένων. Για παράδειγμα, αν χρησιμοποιήσετε '12:00am' και επιλέξετε μία φορά την ημέρα, η ενέργεια θα ξεκινά περίπου τα μεσάνυχτα κάθε μέρα."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -355,9 +404,7 @@ msgstr "Πόσες αλλαγές να αποθηκεύονται στη βάσ�
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr ""
-"Εάν είναι ενεργοποιημένη η συλλογή δεδομένων, μπορείτε να καθορίσετε πόσες "
-"εγγραφές ιστορικού (αλλαγών) θα διατηρούνται για κάθε συσκευή"
+msgstr "Εάν είναι ενεργοποιημένη η συλλογή δεδομένων, μπορείτε να καθορίσετε πόσες εγγραφές ιστορικού (αλλαγών) θα διατηρούνται για κάθε συσκευή"
 
 #: includes/settings.php
 msgid "Without history"
@@ -379,9 +426,7 @@ msgstr "Εμφάνιση πληροφοριών στη σελίδα επεξερ
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr ""
-"Εάν ενεργοποιηθεί, το flowview θα εμφανίζει δεδομένα Evidence στη σελίδα "
-"επεξεργασίας συσκευής"
+msgstr "Εάν ενεργοποιηθεί, το flowview θα εμφανίζει δεδομένα Evidence στη σελίδα επεξεργασίας συσκευής"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -397,10 +442,7 @@ msgstr "Εξαιρούμενα ID κεντρικών υπολογιστών ει
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr ""
-"Ορισμένες συσκευές αναφέρουν αλλαγές υλικού (hw) πολύ συχνά. Μπορείτε να "
-"εξαιρέσετε αυτούς τους κεντρικούς υπολογιστές από την ειδοποίηση email. "
-"Εισαγάγετε αναγνωριστικά (ID) κεντρικών υπολογιστών, διαχωρισμένα με κόμμα"
+msgstr "Ορισμένες συσκευές αναφέρουν αλλαγές υλικού (hw) πολύ συχνά. Μπορείτε να εξαιρέσετε αυτούς τους κεντρικούς υπολογιστές από την ειδοποίηση email. Εισαγάγετε αναγνωριστικά (ID) κεντρικών υπολογιστών, διαχωρισμένα με κόμμα"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -408,7 +450,4 @@ msgstr "Εξαιρούμενα πρότυπα συσκευών ειδοποιή�
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr ""
-"Ορισμένοι τύποι συσκευών αναφέρουν αλλαγές υλικού (hw) πολύ συχνά. Μπορείτε "
-"να εξαιρέσετε αυτά τα πρότυπα από την ειδοποίηση email. Εισαγάγετε "
-"αναγνωριστικά (ID) προτύπων συσκευών, διαχωρισμένα με κόμμα"
+msgstr "Ορισμένοι τύποι συσκευών αναφέρουν αλλαγές υλικού (hw) πολύ συχνά. Μπορείτε να εξαιρέσετε αυτά τα πρότυπα από την ειδοποίηση email. Εισαγάγετε αναγνωριστικά (ID) προτύπων συσκευών, διαχωρισμένα με κόμμα"

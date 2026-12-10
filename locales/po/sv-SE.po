@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-30 11:26-0400\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-25 02:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Swedish <https://translate.cacti.net/projects/cacti/evidence/"
-"sv/>\n"
+"Language-Team: Swedish <https://translate.cacti.net/projects/cacti/evidence/sv/>\n"
 "Language: sv-SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Inaktiverad/nedstängd enhet. Inga aktuella data"
 
@@ -80,46 +79,40 @@ msgid "Clear Filters"
 msgstr "Rensa filter"
 
 #: evidence_tab.php
+msgid "Export"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Print"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Allow pop-ups to open the print view."
+msgstr ""
+
+#: evidence_tab.php
 msgid "Search"
 msgstr "Sök"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr ""
-"Du kan söka efter serienummer, firmwareversion, IP-adress, MAC-adress med "
-"mera."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "Söksträngen måste vara 3–20 tecken lång"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Välj en enhet eller mall, ett skanningsdatum eller sök"
+msgstr "Du kan söka efter serienummer, firmwareversion, IP-adress, MAC-adress med mera."
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr ""
-"Inga data. Aktivera periodisk skanning och lagring av historik i "
-"inställningarna"
+msgstr "Inga data. Aktivera periodisk skanning och lagring av historik i inställningarna"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr ""
-"Enhet eller mall: Du kan visa information om en viss värd eller alla enheter "
-"med samma mall."
+msgstr "Enhet eller mall: Du kan visa information om en viss värd eller alla enheter med samma mall."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr ""
-"Skanningsdatum (endast senaste ändringar eller all historik): Du kan välja "
-"att hämta enbart den senaste ändringen eller hela historiken."
+msgstr "Skanningsdatum (endast senaste ändringar eller all historik): Du kan välja att hämta enbart den senaste ändringen eller hela historiken."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr ""
-"Om du bara använder ”Skanningsdatum” visas ändringarna för alla enheter som "
-"hittades under denna skanning"
+msgstr "Om du bara använder ”Skanningsdatum” visas ändringarna för alla enheter som hittades under denna skanning"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -175,11 +168,11 @@ msgstr "Expandera alla datum"
 msgid "Expand latest date"
 msgstr "Expandera senaste datumet"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Description"
 msgstr "Beskrivning"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Name"
 msgstr "Namn"
 
@@ -248,16 +241,75 @@ msgid "Vendor optional data"
 msgstr "Valfria tillverkardata"
 
 #: includes/functions.php
-msgid "Data"
+msgid "No data"
 msgstr ""
+
+#: includes/functions.php
+msgid "Organization"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization ID"
+msgstr ""
+
+#: includes/functions.php
+msgid "System name"
+msgstr ""
+
+#: includes/functions.php
+msgid "Contact"
+msgstr ""
+
+#: includes/functions.php
+msgid "Location"
+msgstr ""
+
+#: includes/functions.php
+msgid "Field"
+msgstr ""
+
+#: includes/functions.php
+msgid "Value"
+msgstr ""
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Entitet"
+
+#: includes/functions.php
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Visa endast de första 3 objekten. Klicka här för hela listan"
+
+#: includes/functions.php
+#, fuzzy
+msgid "IP address"
+msgstr "IP-adresser"
+
+#: includes/functions.php
+#, fuzzy
+msgid "MAC address"
+msgstr "MAC-adresser"
+
+#: includes/functions.php
+msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "Söksträngen måste vara 3–20 tecken lång"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Välj en enhet eller mall, ett skanningsdatum eller sök"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Lagring av historik är inte tillåten. Inget behöver göras."
 
 #: includes/functions.php
-msgid "Not found"
-msgstr "Hittades inte"
+#, fuzzy, php-format
+msgid "ID: %d, stored records: %d"
+msgstr "Äldsta post: %d"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -272,16 +324,17 @@ msgid "No older data yet"
 msgstr "Det finns ännu inga äldre data"
 
 #: includes/functions.php
-msgid "Entity"
-msgstr "Entitet"
-
-#: includes/functions.php
 msgid "MAC addresses"
 msgstr "MAC-adresser"
 
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Tillverkarspecifik"
+
+#: includes/functions.php
+#, fuzzy, php-format
+msgid "Records: %d"
+msgstr "Äldsta post: %d"
 
 #: includes/functions.php
 msgid "Actual data"
@@ -304,8 +357,13 @@ msgid "Vendor optional information"
 msgstr "Valfri tillverkarinformation"
 
 #: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "Visa endast de första 3 objekten. Klicka här för hela listan"
+#, php-format
+msgid "ID: %d, found in %d records"
+msgstr ""
+
+#: includes/functions.php
+msgid "Not found"
+msgstr "Hittades inte"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -313,9 +371,7 @@ msgstr "Hur ofta data ska samlas in"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr ""
-"Om detta är aktiverat samlar Inventeringsdata in data regelbundet. Om det är "
-"inaktiverat kan du endast visa data för en viss värd"
+msgstr "Om detta är aktiverat samlar Inventeringsdata in data regelbundet. Om det är inaktiverat kan du endast visa data för en viss värd"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -340,9 +396,7 @@ msgstr "När insamlingen startar"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr ""
-"Bastiden för datainsamlingen. Om du till exempel använder ”00:00” och väljer "
-"en gång per dag, startar åtgärden ungefär vid midnatt varje dag."
+msgstr "Bastiden för datainsamlingen. Om du till exempel använder ”00:00” och väljer en gång per dag, startar åtgärden ungefär vid midnatt varje dag."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -350,9 +404,7 @@ msgstr "Hur många ändringar som lagras i databasen"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr ""
-"Om datainsamling är aktiverad kan du ange hur många historikposter med "
-"ändringar som ska behållas för varje enhet"
+msgstr "Om datainsamling är aktiverad kan du ange hur många historikposter med ändringar som ska behållas för varje enhet"
 
 #: includes/settings.php
 msgid "Without history"
@@ -374,9 +426,7 @@ msgstr "Visa information på enhetens redigeringssida"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr ""
-"Om detta är aktiverat visar Flowview inventeringsdata på enhetens "
-"redigeringssida"
+msgstr "Om detta är aktiverat visar Flowview inventeringsdata på enhetens redigeringssida"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -392,9 +442,7 @@ msgstr "Värd-ID:n som undantas från aviseringar"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr ""
-"Vissa enheter rapporterar maskinvaruändringar för ofta. Du kan undanta dessa "
-"värdar från e-postaviseringar. Ange värd-ID:n, avgränsade med kommatecken"
+msgstr "Vissa enheter rapporterar maskinvaruändringar för ofta. Du kan undanta dessa värdar från e-postaviseringar. Ange värd-ID:n, avgränsade med kommatecken"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -402,7 +450,4 @@ msgstr "Enhetsmallar som undantas från aviseringar"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr ""
-"Vissa enhetstyper rapporterar maskinvaruändringar för ofta. Du kan undanta "
-"dessa mallar från e-postaviseringar. Ange enhetsmallarnas ID:n, avgränsade "
-"med kommatecken"
+msgstr "Vissa enhetstyper rapporterar maskinvaruändringar för ofta. Du kan undanta dessa mallar från e-postaviseringar. Ange enhetsmallarnas ID:n, avgränsade med kommatecken"

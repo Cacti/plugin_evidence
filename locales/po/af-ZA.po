@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-02 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Afrikaans\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Gedeaktiveerde/aflyn toestel. Geen werklike data nie"
 
@@ -96,14 +96,6 @@ msgstr "Soek"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Jy kan reeksnommer, fermwareweergawe, IP, MAC-adres soek,..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "Soekstring moet 3-20 karakters lank wees"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Kies enige toestel, sjabloon, kies enige skandeerdatum of probeer soek"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -300,6 +292,14 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "Soekstring moet 3-20 karakters lank wees"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Kies enige toestel, sjabloon, kies enige skandeerdatum of probeer soek"
+
+#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Stoor van geskiedenis word nie toegelaat nie. Niks om te doen nie."
 
@@ -448,4 +448,3 @@ msgstr "Uitgesluite kennisgewing-toestelsjablone"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "Sommige toesteltipes rapporteer hardewareveranderings te gereeld. U kan hierdie sjablone van e-poskennisgewing uitsluit. Voeg toestelsjabloon-ID's in, met komma geskei"
-

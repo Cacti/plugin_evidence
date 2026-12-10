@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-30 11:26-0400\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-09-30 11:26-0400\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr ""
 
@@ -78,19 +78,23 @@ msgid "Clear Filters"
 msgstr ""
 
 #: evidence_tab.php
+msgid "Export"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Print"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Allow pop-ups to open the print view."
+msgstr ""
+
+#: evidence_tab.php
 msgid "Search"
 msgstr ""
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr ""
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr ""
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
 msgstr ""
 
 #: evidence_tab.php
@@ -163,11 +167,11 @@ msgstr ""
 msgid "Expand latest date"
 msgstr ""
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Description"
 msgstr ""
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Name"
 msgstr ""
 
@@ -236,7 +240,63 @@ msgid "Vendor optional data"
 msgstr ""
 
 #: includes/functions.php
-msgid "Data"
+msgid "No data"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization ID"
+msgstr ""
+
+#: includes/functions.php
+msgid "System name"
+msgstr ""
+
+#: includes/functions.php
+msgid "Contact"
+msgstr ""
+
+#: includes/functions.php
+msgid "Location"
+msgstr ""
+
+#: includes/functions.php
+msgid "Field"
+msgstr ""
+
+#: includes/functions.php
+msgid "Value"
+msgstr ""
+
+#: includes/functions.php
+msgid "Entity"
+msgstr ""
+
+#: includes/functions.php
+msgid "Show only first 3 items, for the full listing click here"
+msgstr ""
+
+#: includes/functions.php
+msgid "IP address"
+msgstr ""
+
+#: includes/functions.php
+msgid "MAC address"
+msgstr ""
+
+#: includes/functions.php
+msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr ""
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
 msgstr ""
 
 #: includes/functions.php
@@ -244,7 +304,8 @@ msgid "Store history is not allowed. Nothing to do."
 msgstr ""
 
 #: includes/functions.php
-msgid "Not found"
+#, php-format
+msgid "ID: %d, stored records: %d"
 msgstr ""
 
 #: includes/functions.php
@@ -260,15 +321,16 @@ msgid "No older data yet"
 msgstr ""
 
 #: includes/functions.php
-msgid "Entity"
-msgstr ""
-
-#: includes/functions.php
 msgid "MAC addresses"
 msgstr ""
 
 #: includes/functions.php
 msgid "Vendor specific"
+msgstr ""
+
+#: includes/functions.php
+#, php-format
+msgid "Records: %d"
 msgstr ""
 
 #: includes/functions.php
@@ -292,7 +354,12 @@ msgid "Vendor optional information"
 msgstr ""
 
 #: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
+#, php-format
+msgid "ID: %d, found in %d records"
+msgstr ""
+
+#: includes/functions.php
+msgid "Not found"
 msgstr ""
 
 #: includes/settings.php

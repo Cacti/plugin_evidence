@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-02 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Yoruba\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Ẹ̀rọ àìṣiṣẹ́/tí ó dádúró. Kò sí dátà gidi"
 
@@ -96,14 +96,6 @@ msgstr "Ṣàwárí"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "O lè wá nọ́ńbà ìtẹ̀léra, ẹ̀yà firmware, ip, àdírẹ́sì mac,..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "Ọ̀rọ̀ ìwádìí gbọ́dọ̀ jẹ́ lẹ́tà 3-20"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Yan ẹ̀rọ èyíkéyìí, àdàkọ, yan déètì àyẹ̀wò èyíkéyìí tàbí gbìyànjú ìṣàwárí"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -300,6 +292,14 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "Ọ̀rọ̀ ìwádìí gbọ́dọ̀ jẹ́ lẹ́tà 3-20"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Yan ẹ̀rọ èyíkéyìí, àdàkọ, yan déètì àyẹ̀wò èyíkéyìí tàbí gbìyànjú ìṣàwárí"
+
+#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Ìtọ́jú ìtàn kò ní àṣẹ. Kò sí ohun láti ṣe."
 
@@ -448,4 +448,3 @@ msgstr "Àwọn àdàkọ ẹ̀rọ ìfitọ́nilétí tí a yọ kúrò"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "Àwọn irú Ẹ̀rọ kan máa ń jábọ̀ àyípadà ohun èlò lọ́pọ̀lọpọ̀. O lè yọ àwọn Àdàkọ wọ̀nyí kúrò nínú ìfitónilétí ímeèlì. Fi àwọn ID Àdàkọ Ẹ̀rọ sí i, pẹ̀lú àmì kọ́mà láàárín wọn"
-

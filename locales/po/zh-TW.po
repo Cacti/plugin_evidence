@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-30 11:26-0400\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Chinese (Traditional Han script) <https://translate.cacti.net/"
-"projects/cacti/evidence/zh_Hant/>\n"
+"Language-Team: Chinese (Traditional Han script) <https://translate.cacti.net/projects/cacti/evidence/zh_Hant/>\n"
 "Language: zh-TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "已停用/離線裝置。無實際資料"
 
@@ -80,20 +79,24 @@ msgid "Clear Filters"
 msgstr "清除過濾器"
 
 #: evidence_tab.php
+msgid "Export"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Print"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Allow pop-ups to open the print view."
+msgstr ""
+
+#: evidence_tab.php
 msgid "Search"
 msgstr "搜尋"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "您可以搜尋序號、韌體版本、IP、MAC 位址等..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "搜尋字串必須為 3-20 個字元"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "選取任何裝置、範本、任何掃描日期或嘗試搜尋"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -105,8 +108,7 @@ msgstr "裝置或範本 - 您可以顯示特定主機或具有相同範本的所
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr "掃描日期（僅最近變更或所有歷史記錄）- "
-"您可以選擇僅擷取最新的變更或完整歷史記錄。"
+msgstr "掃描日期（僅最近變更或所有歷史記錄）- 您可以選擇僅擷取最新的變更或完整歷史記錄。"
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
@@ -166,11 +168,11 @@ msgstr "展開所有日期"
 msgid "Expand latest date"
 msgstr "展開最新日期"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Description"
 msgstr "描述"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Name"
 msgstr "名稱"
 
@@ -239,16 +241,75 @@ msgid "Vendor optional data"
 msgstr "廠商選用資料"
 
 #: includes/functions.php
-msgid "Data"
+msgid "No data"
 msgstr ""
+
+#: includes/functions.php
+msgid "Organization"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization ID"
+msgstr ""
+
+#: includes/functions.php
+msgid "System name"
+msgstr ""
+
+#: includes/functions.php
+msgid "Contact"
+msgstr ""
+
+#: includes/functions.php
+msgid "Location"
+msgstr ""
+
+#: includes/functions.php
+msgid "Field"
+msgstr ""
+
+#: includes/functions.php
+msgid "Value"
+msgstr ""
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "實體"
+
+#: includes/functions.php
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "僅顯示前 3 個項目，按一下此處查看完整清單"
+
+#: includes/functions.php
+#, fuzzy
+msgid "IP address"
+msgstr "IP 位址"
+
+#: includes/functions.php
+#, fuzzy
+msgid "MAC address"
+msgstr "MAC 位址"
+
+#: includes/functions.php
+msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "搜尋字串必須為 3-20 個字元"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "選取任何裝置、範本、任何掃描日期或嘗試搜尋"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "不允許儲存歷史記錄。無須執行任何動作。"
 
 #: includes/functions.php
-msgid "Not found"
-msgstr "未找到"
+#, fuzzy, php-format
+msgid "ID: %d, stored records: %d"
+msgstr "最舊記錄：%d"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -263,16 +324,17 @@ msgid "No older data yet"
 msgstr "尚無較舊資料"
 
 #: includes/functions.php
-msgid "Entity"
-msgstr "實體"
-
-#: includes/functions.php
 msgid "MAC addresses"
 msgstr "MAC 位址"
 
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "廠商特定"
+
+#: includes/functions.php
+#, fuzzy, php-format
+msgid "Records: %d"
+msgstr "最舊記錄：%d"
 
 #: includes/functions.php
 msgid "Actual data"
@@ -295,8 +357,13 @@ msgid "Vendor optional information"
 msgstr "廠商選用資訊"
 
 #: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
-msgstr "僅顯示前 3 個項目，按一下此處查看完整清單"
+#, php-format
+msgid "ID: %d, found in %d records"
+msgstr ""
+
+#: includes/functions.php
+msgid "Not found"
+msgstr "未找到"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -329,8 +396,7 @@ msgstr "Evidence 的啟動時間"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr "收集資料的基準時間。例如，若您使用「12:00am」並選擇每天一次，則動作會於每天約"
-"午夜時開始。"
+msgstr "收集資料的基準時間。例如，若您使用「12:00am」並選擇每天一次，則動作會於每天約午夜時開始。"
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -376,8 +442,7 @@ msgstr "排除通知的主機 ID"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr "部分裝置過於頻繁回報硬體變更。您可以將這些主機排除於電子郵件通知之外。"
-"請輸入主機 ID，以逗號分隔"
+msgstr "部分裝置過於頻繁回報硬體變更。您可以將這些主機排除於電子郵件通知之外。請輸入主機 ID，以逗號分隔"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -385,5 +450,4 @@ msgstr "排除通知的裝置範本"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr "部分裝置類型過於頻繁回報硬體變更。您可以將這些範本排除於電子郵件通知之外。"
-"請輸入裝置範本 ID，以逗號分隔"
+msgstr "部分裝置類型過於頻繁回報硬體變更。您可以將這些範本排除於電子郵件通知之外。請輸入裝置範本 ID，以逗號分隔"

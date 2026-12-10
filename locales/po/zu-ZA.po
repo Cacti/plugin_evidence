@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-02 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Zulu\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Idivayisi ekhutshaziwe/engasebenzi. Ayikho idatha yangempela"
 
@@ -96,14 +96,6 @@ msgstr "Sesha"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "Ungasesha inombolo ye-serial, inguqulo ye-firmware, ikheli le-IP, ikheli le-MAC,..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "Uchungechunge lwosesho kumele lube izinhlamvu eziyi-3-20"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "Khetha noma iyiphi idivayisi, isifanekiso, khetha noma iluphi usuku lokuskena noma zama ukusesha"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -300,6 +292,14 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "Uchungechunge lwosesho kumele lube izinhlamvu eziyi-3-20"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Khetha noma iyiphi idivayisi, isifanekiso, khetha noma iluphi usuku lokuskena noma zama ukusesha"
+
+#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "Ukugcina umlando akuvunyelwe. Akukho okumele kwenziwe."
 
@@ -448,4 +448,3 @@ msgstr "Izifanekiso zamadivayisi zezaziso ezishiywe ngaphandle"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "Ezinye izinhlobo zamadivayisi zibika izinguquko zehadiwe njalo kakhulu. Ungakhipha lezi zifanekiso esazisweni se-imeyili. Faka ama-ID ezifanekiso zamadivayisi, ahlukaniswe ngokhefana"
-

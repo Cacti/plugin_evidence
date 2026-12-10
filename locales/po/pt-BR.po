@@ -7,11 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-30 11:26-0400\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-26 03:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Portuguese (Brazil) <https://translate.cacti.net/projects/"
-"cacti/evidence/pt_BR/>\n"
+"Language-Team: Portuguese (Brazil) <https://translate.cacti.net/projects/cacti/evidence/pt_BR/>\n"
 "Language: pt-BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.11.4\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "Dispositivo desabilitado/inativo. Sem dados reais"
 
@@ -80,49 +79,40 @@ msgid "Clear Filters"
 msgstr "Limpar Filtros"
 
 #: evidence_tab.php
+msgid "Export"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Print"
+msgstr ""
+
+#: evidence_tab.php
+msgid "Allow pop-ups to open the print view."
+msgstr ""
+
+#: evidence_tab.php
 msgid "Search"
 msgstr "Pesquisar"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
-msgstr ""
-"Você pode pesquisar por número de série, versão de firmware, IP, endereço "
-"MAC..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "A string de pesquisa deve ter entre 3 e 20 caracteres"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr ""
-"Selecione qualquer dispositivo, modelo, selecione qualquer data de varredura "
-"ou tente pesquisar"
+msgstr "Você pode pesquisar por número de série, versão de firmware, IP, endereço MAC..."
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
-msgstr ""
-"Sem dados. Permita a verificação periódica e o armazenamento do histórico "
-"nas configurações"
+msgstr "Sem dados. Permita a verificação periódica e o armazenamento do histórico nas configurações"
 
 #: evidence_tab.php
 msgid "Device or template - You can display information about specific host, all devices with the same template."
-msgstr ""
-"Dispositivo ou modelo - Você pode exibir informações sobre um host "
-"específico ou todos os dispositivos com o mesmo modelo."
+msgstr "Dispositivo ou modelo - Você pode exibir informações sobre um host específico ou todos os dispositivos com o mesmo modelo."
 
 #: evidence_tab.php
 msgid "Scan date (Only last changes or All history) - You can choose whether to retrieve only the most recent change or the entire history."
-msgstr ""
-"Data da varredura (Somente últimas alterações ou Todo o histórico) - Você "
-"pode escolher entre recuperar apenas a alteração mais recente ou todo o "
-"histórico."
+msgstr "Data da varredura (Somente últimas alterações ou Todo o histórico) - Você pode escolher entre recuperar apenas a alteração mais recente ou todo o histórico."
 
 #: evidence_tab.php
 msgid "If you use only `Scan Date`, the changes for all devices found during this scan will be displayed"
-msgstr ""
-"Se você usar apenas `Data da varredura`, as alterações de todos os "
-"dispositivos encontrados durante essa varredura serão exibidas"
+msgstr "Se você usar apenas `Data da varredura`, as alterações de todos os dispositivos encontrados durante essa varredura serão exibidas"
 
 #: evidence_tab.php
 msgid "You can search any string in all data."
@@ -178,11 +168,11 @@ msgstr "Expandir todas as datas"
 msgid "Expand latest date"
 msgstr "Expandir data mais recente"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Description"
 msgstr "Descrição"
 
-#: includes/arrays.php
+#: includes/arrays.php includes/functions.php
 msgid "Name"
 msgstr "Nome"
 
@@ -251,16 +241,75 @@ msgid "Vendor optional data"
 msgstr "Dados opcionais do fabricante"
 
 #: includes/functions.php
-msgid "Data"
+msgid "No data"
 msgstr ""
+
+#: includes/functions.php
+msgid "Organization"
+msgstr ""
+
+#: includes/functions.php
+msgid "Organization ID"
+msgstr ""
+
+#: includes/functions.php
+msgid "System name"
+msgstr ""
+
+#: includes/functions.php
+msgid "Contact"
+msgstr ""
+
+#: includes/functions.php
+msgid "Location"
+msgstr ""
+
+#: includes/functions.php
+msgid "Field"
+msgstr ""
+
+#: includes/functions.php
+msgid "Value"
+msgstr ""
+
+#: includes/functions.php
+msgid "Entity"
+msgstr "Entidade"
+
+#: includes/functions.php
+msgid "Show only first 3 items, for the full listing click here"
+msgstr "Mostrar apenas os primeiros 3 itens; para a listagem completa, clique aqui"
+
+#: includes/functions.php
+#, fuzzy
+msgid "IP address"
+msgstr "Endereços IP"
+
+#: includes/functions.php
+#, fuzzy
+msgid "MAC address"
+msgstr "Endereços MAC"
+
+#: includes/functions.php
+msgid "OID"
+msgstr ""
+
+#: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "A string de pesquisa deve ter entre 3 e 20 caracteres"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "Selecione qualquer dispositivo, modelo, selecione qualquer data de varredura ou tente pesquisar"
 
 #: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "O armazenamento de histórico não é permitido. Nada a fazer."
 
 #: includes/functions.php
-msgid "Not found"
-msgstr "Não encontrado"
+#, fuzzy, php-format
+msgid "ID: %d, stored records: %d"
+msgstr "Registro mais antigo: %d"
 
 #: includes/functions.php
 msgid "Also show actual data"
@@ -275,16 +324,17 @@ msgid "No older data yet"
 msgstr "Ainda não há dados mais antigos"
 
 #: includes/functions.php
-msgid "Entity"
-msgstr "Entidade"
-
-#: includes/functions.php
 msgid "MAC addresses"
 msgstr "Endereços MAC"
 
 #: includes/functions.php
 msgid "Vendor specific"
 msgstr "Específico do fabricante"
+
+#: includes/functions.php
+#, fuzzy, php-format
+msgid "Records: %d"
+msgstr "Registro mais antigo: %d"
 
 #: includes/functions.php
 msgid "Actual data"
@@ -307,9 +357,13 @@ msgid "Vendor optional information"
 msgstr "Informações opcionais do fabricante"
 
 #: includes/functions.php
-msgid "Show only first 3 items, for the full listing click here"
+#, php-format
+msgid "ID: %d, found in %d records"
 msgstr ""
-"Mostrar apenas os primeiros 3 itens; para a listagem completa, clique aqui"
+
+#: includes/functions.php
+msgid "Not found"
+msgstr "Não encontrado"
 
 #: includes/settings.php
 msgid "How often gather data"
@@ -317,9 +371,7 @@ msgstr "Com que frequência coletar dados"
 
 #: includes/settings.php
 msgid "If enabled, Evidence will gather data periodically. If disabled, you can only view data for specific host"
-msgstr ""
-"Se habilitado, o Evidence coletará dados periodicamente. Se desabilitado, "
-"você só poderá visualizar dados para um host específico"
+msgstr "Se habilitado, o Evidence coletará dados periodicamente. Se desabilitado, você só poderá visualizar dados para um host específico"
 
 #: includes/settings.php
 msgid "Disabled"
@@ -344,10 +396,7 @@ msgstr "Quando a evidência será iniciada"
 
 #: includes/settings.php
 msgid "The Base Time for gather data to occur.  For example, if you use '12:00am' and you choose once per day, the action would begin at approximately midnight every day."
-msgstr ""
-"O horário base para a ocorrência da coleta de dados. Por exemplo, se você "
-"usar '12:00am' e escolher uma vez por dia, a ação começará aproximadamente à "
-"meia-noite todos os dias."
+msgstr "O horário base para a ocorrência da coleta de dados. Por exemplo, se você usar '12:00am' e escolher uma vez por dia, a ação começará aproximadamente à meia-noite todos os dias."
 
 #: includes/settings.php
 msgid "How many changes store in database"
@@ -355,9 +404,7 @@ msgstr "Quantas alterações armazenar no banco de dados"
 
 #: includes/settings.php
 msgid "If data gathering is enabled,  you can specify how many history (changed) records keep for each device"
-msgstr ""
-"Se a coleta de dados estiver habilitada, você pode especificar quantos "
-"registros históricos (alterados) manter para cada dispositivo"
+msgstr "Se a coleta de dados estiver habilitada, você pode especificar quantos registros históricos (alterados) manter para cada dispositivo"
 
 #: includes/settings.php
 msgid "Without history"
@@ -379,9 +426,7 @@ msgstr "Exibir informações na página de edição do dispositivo"
 
 #: includes/settings.php
 msgid "If enabled, flowview will display evidence data on device edit page"
-msgstr ""
-"Se habilitado, o FlowView exibirá dados do Evidence na página de edição do "
-"dispositivo"
+msgstr "Se habilitado, o FlowView exibirá dados do Evidence na página de edição do dispositivo"
 
 #: includes/settings.php
 msgid "Send email on evidence information change"
@@ -397,10 +442,7 @@ msgstr "IDs de host excluídos da notificação"
 
 #: includes/settings.php
 msgid "Some devices report hw changes too often. You can exclude these host from email notification. Insert Host IDs, comma separator"
-msgstr ""
-"Alguns dispositivos relatam alterações de hardware com muita frequência. "
-"Você pode excluir esses hosts da notificação por e-mail. Insira os IDs dos "
-"hosts, separados por vírgula"
+msgstr "Alguns dispositivos relatam alterações de hardware com muita frequência. Você pode excluir esses hosts da notificação por e-mail. Insira os IDs dos hosts, separados por vírgula"
 
 #: includes/settings.php
 msgid "Excluded notification device templates"
@@ -408,7 +450,4 @@ msgstr "Modelos de dispositivo excluídos da notificação"
 
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
-msgstr ""
-"Alguns tipos de dispositivos relatam alterações de hardware com muita "
-"frequência. Você pode excluir esses modelos da notificação por e-mail. "
-"Insira os IDs dos modelos de dispositivo, separados por vírgula"
+msgstr "Alguns tipos de dispositivos relatam alterações de hardware com muita frequência. Você pode excluir esses modelos da notificação por e-mail. Insira os IDs dos modelos de dispositivo, separados por vírgula"

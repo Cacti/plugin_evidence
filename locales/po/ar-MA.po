@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-02 16:25+0100\n"
+"POT-Creation-Date: 2026-12-03 14:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Arabic (Morocco)\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-#: evidence.php
+#: evidence.php includes/functions.php
 msgid "Disabled/down device. No actual data"
 msgstr "جهاز معطل/متوقف. لا توجد بيانات فعلية"
 
@@ -96,14 +96,6 @@ msgstr "بحث"
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
 msgstr "يمكنك البحث عن الرقم التسلسلي، إصدار البرنامج الثابت، عنوان IP، عنوان MAC،..."
-
-#: evidence_tab.php
-msgid "Search string must be 3-20 characters"
-msgstr "يجب أن تتراوح سلسلة البحث بين 3 و20 حرفًا"
-
-#: evidence_tab.php
-msgid "Select any device, template, select any scan date or try search"
-msgstr "اختر أي جهاز أو قالب، أو اختر أي تاريخ فحص، أو جرب البحث"
 
 #: evidence_tab.php
 msgid "No data. Allow periodic scan and store history in settings"
@@ -300,6 +292,14 @@ msgid "OID"
 msgstr "OID"
 
 #: includes/functions.php
+msgid "Search string must be 3-20 characters"
+msgstr "يجب أن تتراوح سلسلة البحث بين 3 و20 حرفًا"
+
+#: includes/functions.php
+msgid "Select any device, template, select any scan date or try search"
+msgstr "اختر أي جهاز أو قالب، أو اختر أي تاريخ فحص، أو جرب البحث"
+
+#: includes/functions.php
 msgid "Store history is not allowed. Nothing to do."
 msgstr "تخزين السجل غير مسموح به. لا يوجد شيء للقيام به."
 
@@ -448,4 +448,3 @@ msgstr "قوالب الأجهزة المستبعدة من الإشعارات"
 #: includes/settings.php
 msgid "Some devices types report hw changes too often. You can exclude these templates from email notification. Insert device templates IDs, comma separator"
 msgstr "تُبلغ بعض أنواع الأجهزة عن تغييرات العتاد بشكل متكرر جداً. يمكنك استبعاد هذه القوالب من إشعارات البريد الإلكتروني. أدخل معرفات قوالب الأجهزة، مفصولة بفاصلة"
-
