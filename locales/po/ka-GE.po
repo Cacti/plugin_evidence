@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
 "POT-Creation-Date: 2026-09-30 11:26-0400\n"
-"PO-Revision-Date: 2026-11-26 03:18+0000\n"
-"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"PO-Revision-Date: 2026-12-15 09:18+0000\n"
+"Last-Translator: Ekaterine papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <https://translate.cacti.net/projects/cacti/evidence/"
 "ka/>\n"
 "Language: ka-GE\n"
@@ -37,7 +37,7 @@ msgstr ""
 
 #: evidence_tab.php includes/functions.php
 msgid "Evidence"
-msgstr ""
+msgstr "მტკიცებულება"
 
 #: evidence_tab.php
 msgid "Template"
@@ -65,15 +65,15 @@ msgstr ""
 
 #: evidence_tab.php
 msgid "Find"
-msgstr ""
+msgstr "პოვნა"
 
 #: evidence_tab.php
 msgid "Go"
-msgstr ""
+msgstr "მიდი"
 
 #: evidence_tab.php
 msgid "Clear"
-msgstr ""
+msgstr "გასუფთავება"
 
 #: evidence_tab.php
 msgid "Clear Filters"
@@ -81,7 +81,7 @@ msgstr ""
 
 #: evidence_tab.php
 msgid "Search"
-msgstr ""
+msgstr "ძებნა"
 
 #: evidence_tab.php
 msgid "You can search serial number, firmware version, ip, mac address,..."
@@ -167,11 +167,11 @@ msgstr ""
 
 #: includes/arrays.php
 msgid "Description"
-msgstr ""
+msgstr "აღწერა"
 
 #: includes/arrays.php
 msgid "Name"
-msgstr ""
+msgstr "სახელი"
 
 #: includes/arrays.php
 msgid "Hardware revision"
@@ -187,7 +187,7 @@ msgstr ""
 
 #: includes/arrays.php
 msgid "Serial number"
-msgstr ""
+msgstr "სერიული ნომერი"
 
 #: includes/arrays.php
 msgid "Manufacturer name"
@@ -199,7 +199,7 @@ msgstr ""
 
 #: includes/arrays.php
 msgid "Alias"
-msgstr ""
+msgstr "ფსევდონიმი"
 
 #: includes/arrays.php
 msgid "Asset ID"
@@ -211,7 +211,7 @@ msgstr ""
 
 #: includes/arrays.php
 msgid "UUID"
-msgstr ""
+msgstr "UUID"
 
 #: includes/arrays.php includes/functions.php
 msgid "SNMP info"
@@ -263,7 +263,7 @@ msgstr ""
 
 #: includes/functions.php
 msgid "Entity"
-msgstr ""
+msgstr "ობიექტი"
 
 #: includes/functions.php
 msgid "MAC addresses"
@@ -279,7 +279,7 @@ msgstr ""
 
 #: includes/functions.php
 msgid "Changed"
-msgstr ""
+msgstr "შეიცვალა"
 
 #: includes/functions.php
 msgid "SNMP information"
