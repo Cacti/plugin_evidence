@@ -74,7 +74,7 @@ $(function() {
 
 // used in evidence_tab.php
 function applyFilter() {
-	strURL  = 'evidence_tab.php' +
+	let strURL = 'evidence_tab.php' +
 		'?host_id=' + $('#host_id').val() +
 		'&template_id=' + $('#template_id').val() +
 		'&scan_date=' + $('#scan_date').val() +
@@ -84,6 +84,6 @@ function applyFilter() {
 }
 
 function clearFilter() {
-	strURL = 'evidence_tab.php?clear=1&header=false';
+	let strURL = 'evidence_tab.php?clear=1&header=false';
 	loadPageNoHeader(strURL);
 }
