@@ -1863,50 +1863,97 @@ function plugin_evidence_actual_data($host) {
 }
 
 /**
- * Determines whether it is time for a new periodic evidence scan to run,
- * based on the configured scan frequency and a daily base time window
- * (+/- 5 minutes), recording the current time as the last-run time when
- * a run is triggered. Called from plugin_evidence_poller_bottom() once
- * per poller cycle.
+ * The latest scheduled clock time that is not after a given moment. Slots are
+ * local clock times, the base time plus multiples of the frequency within a
+ * day, so they keep the same time of day across daylight saving changes.
+ *
+ * @param int $moment Unix time.
+ * @param int $hour   Hour of the base time.
+ * @param int $minute Minute of the base time.
+ * @param int $hours  Frequency in hours; a day or more gives one slot a day.
+ *
+ * @return int The slot as Unix time.
+ */
+function plugin_evidence_schedule_slot($moment, $hour, $minute, $hours) {
+	$step = max(1, min(24, (int) $hours));
+	$slot = 0;
+
+	foreach ([-1, 0] as $offset) {
+		for ($h = $hour % $step; $h < 24; $h += $step) {
+			$time = (int) mktime($h, $minute, 0, (int) date('n', $moment),
+				(int) date('j', $moment) + $offset, (int) date('Y', $moment));
+
+			if ($time <= $moment) {
+				$slot = max($slot, $time);
+			}
+		}
+	}
+
+	return $slot;
+}
+
+/**
+ * Determines whether it is time for a new periodic evidence scan to run.
+ * A scan runs once for each scheduled time, on the first poller cycle at or
+ * after it, and the time of the run is then recorded. Called from
+ * plugin_evidence_poller_bottom() once per poller cycle.
+ *
+ * Scheduled times before this function first ran are not caught up, so that
+ * installing or upgrading the plugin does not start a scan by itself.
+ *
+ * @param int|null $now Unix time to evaluate; the current time by default.
  *
  * @return bool True if a scan should run now (and the last-run time has
  *              been updated accordingly), false otherwise.
  */
-function plugin_evidence_time_to_run() {
-	$lastrun   = read_config_option('plugin_evidence_lastrun');
-	$frequency = read_config_option('evidence_frequency') * 3600;
-	$basetime  = strtotime(read_config_option('evidence_base_time'));
-	$baseupper = $basetime + 300;
-	$baselower = $basetime - 300;
-	$now       = time();
+function plugin_evidence_time_to_run($now = null) {
+	$now       = $now ?? time();
+	$lastrun   = (int) read_config_option('plugin_evidence_lastrun');
+	$from      = (int) read_config_option('plugin_evidence_schedule_from');
+	$frequency = (int) read_config_option('evidence_frequency');
 
-	cacti_log(sprintf('Last Run: %s, Frequency: %s sec, BaseTime: %s, BaseUpper: %s, BaseLower: %s',
-		date('Y-m-d H:i:s', $lastrun), $frequency, date('Y-m-d H:i:s', $basetime),
-		date('Y-m-d H:i:s', $baseupper), date('Y-m-d H:i:s', $baselower)) , false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
+	if ($from === 0) {
+		$from = $now;
+		set_config_option('plugin_evidence_schedule_from', $from);
+	}
 
-	if ($frequency > 0 && ($now - $lastrun > $frequency)) {
-		if (empty($lastrun) && ($now < $baseupper) && ($now > $baselower)) {
-			cacti_log('Time to first run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-			set_config_option('plugin_evidence_lastrun', time());
-
-			return true;
-		}
-
-		if (($now - $lastrun > $frequency) && ($now < $baseupper) && ($now > $baselower)) {
-			cacti_log('Time to periodic Run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-			set_config_option('plugin_evidence_lastrun', time());
-
-			return true;
-		} else {
-			cacti_log('Not Time to Run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-
-			return false;
-		}
-	} else {
-		cacti_log('Not time to Run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-
+	if ($frequency <= 0) {
 		return false;
 	}
+
+	// only the clock time is read, so a date that skips this hour cannot shift it
+	$base = date_parse((string) read_config_option('evidence_base_time'));
+
+	if ($base['error_count'] > 0 || $base['hour'] === false) {
+		cacti_log('WARNING: the base time cannot be read, using midnight', false, 'EVIDENCE');
+		$base = ['hour' => 0, 'minute' => 0];
+	}
+
+	$slot = plugin_evidence_schedule_slot($now, $base['hour'], (int) $base['minute'], $frequency);
+	$due  = $slot >= $from;
+
+	if ($due && $lastrun > 0) {
+		// releases before the schedule marker could start up to 300 seconds early
+		$early = $lastrun < $from ? 300 : 0;
+		$done  = plugin_evidence_schedule_slot($lastrun + $early, $base['hour'], (int) $base['minute'], $frequency);
+
+		if ($frequency > 24) {
+			$next = (int) strtotime('+' . intdiv($frequency, 24) . ' days', $done);
+			$due  = date('Y-m-d', $next) <= date('Y-m-d', $slot);
+		} else {
+			$due = $done < $slot;
+		}
+	}
+
+	cacti_log(sprintf('Last Run: %s, Frequency: %s hours, Scheduled: %s, %s',
+		date('Y-m-d H:i:s', $lastrun), $frequency, date('Y-m-d H:i:s', $slot),
+		$due ? 'time to run' : 'not time to run'), false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
+
+	if ($due) {
+		set_config_option('plugin_evidence_lastrun', $now);
+	}
+
+	return $due;
 }
 
 /**

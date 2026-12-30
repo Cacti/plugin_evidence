@@ -351,3 +351,16 @@ test('a value that is different on every read does not hold back a real change',
 	'with a real change' => ['new', true],
 	'alone'              => ['old', false],
 ]);
+
+test('an entity is compared by its index', function () {
+	$entity = fn (int $index, string $serial) => ['index' => $index, 'serial_num' => $serial];
+	$stored = evidence_scan_stored_data(['A']);
+	$stored['entity'] = [$entity(1, 'old'), $entity(2, 'x'), $entity(3, 'gone')];
+
+	$first  = evidence_scan_data(['entity' => [$entity(1, 'new'), $entity(2, 'y1')]] + $stored);
+	$second = evidence_scan_data(['entity' => [$entity(1, 'new'), $entity(2, 'y2')]] + $stored);
+	$data   = plugin_evidence_confirm($first, $second, $stored);
+
+	expect($data['entity'])->toBe([$entity(1, 'new'), $entity(2, 'x')])
+		->and($data['unstable'])->toBe(['entity' => 1]);
+});
