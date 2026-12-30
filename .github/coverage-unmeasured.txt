@@ -1,0 +1,2 @@
+# Command line entry point; the unit process cannot load it.
+poller_evidence.php

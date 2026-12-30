@@ -508,3 +508,41 @@ function evidence_test_load($path) {
 		}
 	}
 }
+
+if (!function_exists('cacti_oid_numeric_format')) {
+	function cacti_oid_numeric_format() {
+	}
+}
+
+/*
+ * SNMP stubs. A test may fix the reply with $GLOBALS['__test_snmp_get'] or
+ * ['__test_snmp_walk'], or list OIDs in $GLOBALS['__test_snmp']. As in Cacti,
+ * a get without an answer returns 'U' and a walk without an answer returns [].
+ */
+if (!function_exists('cacti_snmp_get')) {
+	function cacti_snmp_get($hostname, $community, $oid, ...$args) {
+		if (($GLOBALS['__test_snmp_get'] ?? null) instanceof Closure) {
+			return $GLOBALS['__test_snmp_get']($oid);
+		}
+
+		return $GLOBALS['__test_snmp_get'] ?? $GLOBALS['__test_snmp'][$oid] ?? 'U';
+	}
+}
+
+if (!function_exists('cacti_snmp_walk')) {
+	function cacti_snmp_walk($hostname, $community, $oid, ...$args) {
+		if (isset($GLOBALS['__test_snmp_walk'])) {
+			return $GLOBALS['__test_snmp_walk'];
+		}
+
+		$rows = array();
+
+		foreach ($GLOBALS['__test_snmp'] ?? array() as $key => $value) {
+			if (str_starts_with($key, $oid . '.')) {
+				$rows[] = array('oid' => $key, 'value' => $value);
+			}
+		}
+
+		return $rows;
+	}
+}

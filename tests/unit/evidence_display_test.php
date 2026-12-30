@@ -73,23 +73,6 @@ if (!function_exists('cacti_count')) {
 	}
 }
 
-if (!function_exists('cacti_oid_numeric_format')) {
-	function cacti_oid_numeric_format() {
-	}
-}
-
-if (!function_exists('cacti_snmp_get')) {
-	function cacti_snmp_get(...$args) {
-		return array_key_exists('__test_snmp_get', $GLOBALS) ? $GLOBALS['__test_snmp_get'] : 'U';
-	}
-}
-
-if (!function_exists('cacti_snmp_walk')) {
-	function cacti_snmp_walk(...$args) {
-		return array_key_exists('__test_snmp_walk', $GLOBALS) ? $GLOBALS['__test_snmp_walk'] : array();
-	}
-}
-
 beforeAll(function () {
 	require_once __DIR__ . '/../../includes/functions.php';
 
