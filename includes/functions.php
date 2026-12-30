@@ -1549,12 +1549,10 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$out = [];
 
 	$sql_order = 'scan_date DESC';
-	$sql_limit = '';
 
 	if ($scan_date == -2) { // only last
-		$sql_where = 'host_id = ?';
-		$sql_limit = 'LIMIT 1';
-		$sql_param = [$host_id];
+		$sql_where = 'host_id = ? AND scan_date = ?';
+		$sql_param = [$host_id, plugin_evidence_latest_scan_date($host_id)];
 	} elseif ($scan_date == -1) { // all record
 		$sql_where = 'host_id = ?';
 		$sql_param = [$host_id];
@@ -1566,7 +1564,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_snmp_info
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1581,7 +1579,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_entity
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ", 'index' " . $sql_limit,
+		' ORDER BY ' . $sql_order . ', `index`',
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1596,7 +1594,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_mac
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1611,7 +1609,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_ip
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1627,7 +1625,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 		FROM plugin_evidence_vendor_specific
 		WHERE ' . $sql_where .
 		' AND mandatory = "yes"' .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1643,7 +1641,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 		FROM plugin_evidence_vendor_specific
 		WHERE ' . $sql_where .
 		' AND mandatory = "no"' .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {

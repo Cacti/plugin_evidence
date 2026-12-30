@@ -167,6 +167,25 @@ test('stored categories are all read for the latest scan date', function () {
 		->and($params)->toBe(array_fill(0, 5, [7, '2026-01-02 03:04:05']));
 });
 
+test('the latest-only history lists every row of the latest scan', function () {
+	evidence_test_mock_db('db_fetch_cell_prepared', 'MAX(scan_date)', '2026-01-02 03:04:05');
+	$sqls = [];
+	evidence_test_mock_db('db_fetch_assoc_prepared', 'FROM plugin_evidence_', function ($sql, $bound) use (&$sqls) {
+		$sqls[] = [$sql, $bound];
+
+		return [];
+	});
+
+	plugin_evidence_history(7, -2);
+
+	expect($sqls)->toHaveCount(6);
+
+	foreach ($sqls as [$sql, $bound]) {
+		expect($sql)->toContain('scan_date = ?')->not->toContain('LIMIT')->not->toContain("'index'")
+			->and($bound)->toBe([7, '2026-01-02 03:04:05']);
+	}
+});
+
 /* A stored scan with a system name and two MAC addresses. */
 function evidence_scan_stored(array $macs = ['00:00:00:00:00:0A', '00:00:00:00:00:0B']) {
 	evidence_test_mock_db('db_fetch_cell_prepared', 'MAX(scan_date)', '2026-03-01 10:00:00');

@@ -15,6 +15,7 @@
 * issue#65: Restrict evidence detail, template, scan-date and search results to the user's permitted devices, and show "Not found" when a search pattern is not a valid regular expression
 * issue#71: Skip live SNMP collection on the device edit page for disabled or down devices, which previously stalled the page for the full SNMP timeout of every query
 * issue#98: Stop reporting unchanged devices as changed. Vendor queries that a device does not answer are no longer compared, a row is changed only when two reads agree on it, a device that does not answer SNMP is skipped, and all categories are compared with the same stored scan
+* issue#98: Show every row of the latest scan under "Only last changed states" and "full listing", not one row of each type
 * issue: Remove the evidence of deleted devices again: Cacti calls the `device_remove` hook with an array of device ids, which the hook bound as a single value, so nothing was deleted and every device deletion logged "A DB Exec Failed!, Error: Array to string conversion"; ids that are not positive integers, including booleans, are ignored rather than turned into another device id
 * issue: Show "No older data yet" on the device evidence panel when history storage is on but the device has no stored records yet; the record counts were compared as arrays, so the "Show older records" link always appeared
 * issue: Show the live scan under "Also show actual data" for a device with no stored history; it showed "No older data yet" and logged an "Undefined array key" warning
