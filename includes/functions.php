@@ -1004,9 +1004,9 @@ function plugin_evidence_get_data_specific($h, $optional = false) {
 				$h['snmp_auth_protocol'], $h['snmp_priv_passphrase'], $h['snmp_priv_protocol'],
 				$h['snmp_context'], $h['snmp_port'], $h['snmp_timeout'], 3);
 
-			if (preg_match('#' . $step['result'] . '#', $data, $matches) !== false) {
+			if (preg_match('#' . $step['result'] . '#', $data, $matches) === 1) {
 				$data_spec[$i]['value'] = $matches[0];
-			} else {
+			} elseif ($data !== 'U') {
 				$data_spec[$i]['value'] = $data . ' (cannot find specified regexp, so display all ';
 			}
 
@@ -1024,7 +1024,7 @@ function plugin_evidence_get_data_specific($h, $optional = false) {
 				$values = [];
 
 				foreach ($data as $row) {
-					if (preg_match('#' . $step['result'] . '#', $row['value'], $matches) !== false) {
+					if (preg_match('#' . $step['result'] . '#', $row['value'], $matches) === 1) {
 						if (strlen($matches[0]) > 0) {
 							$values[] = $matches[0];
 						}
@@ -1066,7 +1066,377 @@ function plugin_evidence_get_data_specific($h, $optional = false) {
 		}
 	}
 
-	return $data_spec;
+	return plugin_evidence_answered_queries($data_spec);
+}
+
+/**
+ * Drops vendor queries that the device did not answer. Such a query has no
+ * value, so it is never stored and must not take part in a comparison.
+ *
+ * @param array $rows Vendor query results or stored vendor rows.
+ *
+ * @return array The rows that carry a value, renumbered from 0.
+ */
+function plugin_evidence_answered_queries($rows) {
+	return array_values(array_filter($rows, function ($row) {
+		return isset($row['value']) && $row['value'] !== '' && $row['value'] !== 'U';
+	}));
+}
+
+/**
+ * Reports whether a device answers SNMP right now. A scan is only compared
+ * or stored when it does, so that a failed read is not taken for a change.
+ * Some devices hide parts of the system group, so any of it will do.
+ *
+ * @param array $h The Cacti host row.
+ *
+ * @return bool True if sysUpTime, sysDescr, sysObjectID or sysName could be read.
+ */
+function plugin_evidence_device_answers($h) {
+	foreach ([3, 1, 2, 5] as $object) {
+		$value = cacti_snmp_get($h['hostname'], $h['snmp_community'], '.1.3.6.1.2.1.1.' . $object . '.0',
+			$h['snmp_version'], $h['snmp_username'], $h['snmp_password'],
+			$h['snmp_auth_protocol'], $h['snmp_priv_passphrase'], $h['snmp_priv_protocol'],
+			$h['snmp_context'], $h['snmp_port'], $h['snmp_timeout'], 3);
+
+		if ($value !== 'U' && $value !== '') {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Reads a device for the periodic scan. A first scan, and a scan that differs
+ * from the stored one, is read twice.
+ *
+ * @param array $h The Cacti host row.
+ *
+ * @return array|null The keys 'data', what to compare and store, and 'stored',
+ *                    the latest stored scan or null. Null when the device does
+ *                    not answer before or after the read.
+ */
+function plugin_evidence_read_device($h) {
+	if (!plugin_evidence_device_answers($h)) {
+		cacti_log('Plugin evidence - no SNMP answer, device skipped (id:' . $h['id'] . ')');
+
+		return null;
+	}
+
+	$data   = plugin_evidence_collect($h);
+	$stored = plugin_evidence_last_scan($h['id']);
+
+	if ($stored === null || in_array(true, plugin_evidence_compare($data, $stored), true)) {
+		$data = plugin_evidence_confirm($data, plugin_evidence_collect($h), $stored);
+	}
+
+	foreach ($data['unstable'] ?? [] as $category => $count) {
+		cacti_log(sprintf('Plugin evidence - %d %s row(s) differ between two reads and keep their stored state (id:%s)', $count, $category, $h['id']));
+	}
+
+	if (!plugin_evidence_device_answers($h)) {
+		cacti_log('Plugin evidence - SNMP answers stopped during the scan, device skipped (id:' . $h['id'] . ')');
+
+		return null;
+	}
+
+	return ['data' => $data, 'stored' => $stored];
+}
+
+/**
+ * Reads everything the periodic scan records about one device.
+ *
+ * @param array $h The Cacti host row.
+ *
+ * @return array The keys 'snmp_info', 'entity', 'mac', 'ip', 'spec' and 'opt'
+ *               plus 'org_id' and 'org_name' of the vendor.
+ */
+function plugin_evidence_collect($h) {
+	$data = [
+		'snmp_info' => plugin_evidence_get_snmp_info($h),
+		'entity'    => plugin_evidence_get_entity_data($h),
+		'mac'       => plugin_evidence_get_mac($h),
+		'ip'        => plugin_evidence_get_ip($h),
+		'spec'      => [],
+		'opt'       => [],
+		'org_id'    => 0,
+		'org_name'  => ''
+	];
+
+	$org_id = plugin_evidence_find_organization($h);
+
+	if ($org_id) {
+		$h['org_id']      = $org_id;
+		$data['org_id']   = $org_id;
+		$data['org_name'] = (string) db_fetch_cell_prepared('SELECT organization
+			FROM plugin_evidence_organization
+			WHERE id = ?',
+			[$org_id]);
+
+		foreach (['spec' => 'yes', 'opt' => 'no'] as $key => $mandatory) {
+			$count = db_fetch_cell_prepared('SELECT count(*) FROM plugin_evidence_specific_query
+				WHERE org_id = ? AND
+				mandatory = ?',
+				[$org_id, $mandatory]);
+
+			if ($count > 0) {
+				$data[$key] = plugin_evidence_get_data_specific($h, $mandatory === 'no');
+			}
+		}
+	}
+
+	return $data;
+}
+
+/**
+ * Loads the compared categories of the most recent stored scan of a device.
+ * All categories are read for the same scan date, so a category that was
+ * empty in that scan stays empty.
+ *
+ * @param int $host_id The host.id.
+ *
+ * @return array|null The stored 'snmp_info', 'entity', 'mac', 'ip' and 'spec'
+ *                    rows, or null if the device was never scanned.
+ */
+function plugin_evidence_last_scan($host_id) {
+	$scan_date = plugin_evidence_latest_scan_date($host_id);
+
+	if (!$scan_date) {
+		return null;
+	}
+
+	$params = [$host_id, $scan_date];
+
+	return [
+		'snmp_info' => db_fetch_assoc_prepared('SELECT sysdescr, syscontact, sysname, syslocation
+			FROM plugin_evidence_snmp_info
+			WHERE host_id = ? AND scan_date = ? LIMIT 1',
+			$params),
+		'entity' => db_fetch_assoc_prepared('SELECT `index`, descr, name, hardware_rev, firmware_rev, software_rev,
+			serial_num, mfg_name, model_name, alias, asset_id, mfg_date, uuid
+			FROM plugin_evidence_entity
+			WHERE host_id = ? AND scan_date = ?
+			ORDER BY `index`',
+			$params),
+		'mac' => array_column(db_fetch_assoc_prepared('SELECT mac FROM plugin_evidence_mac
+			WHERE host_id = ? AND scan_date = ?
+			ORDER BY mac',
+			$params), 'mac'),
+		'ip' => array_column(db_fetch_assoc_prepared('SELECT ip_mask FROM plugin_evidence_ip
+			WHERE host_id = ? AND scan_date = ?
+			ORDER BY ip_mask',
+			$params), 'ip_mask'),
+		'spec' => db_fetch_assoc_prepared('SELECT description, oid, value FROM plugin_evidence_vendor_specific
+			WHERE host_id = ? AND mandatory = "yes" AND scan_date = ?',
+			$params),
+	];
+}
+
+/**
+ * The date of the most recent stored scan of a device. Every stored scan has
+ * a system information row.
+ *
+ * @param int $host_id The host.id.
+ *
+ * @return string The scan date, or an empty value if there is none.
+ */
+function plugin_evidence_latest_scan_date($host_id) {
+	return db_fetch_cell_prepared('SELECT MAX(scan_date)
+		FROM plugin_evidence_snmp_info
+		WHERE host_id = ?',
+		[$host_id]);
+}
+
+/**
+ * Brings live and stored rows of one category to the same form: text is cut
+ * to the column size as the database does, numbers become text and the row
+ * order does not matter.
+ *
+ * @param string $category One of 'snmp_info', 'entity', 'mac', 'ip', 'spec'.
+ * @param array  $rows     Live or stored rows.
+ *
+ * @return array The comparable rows.
+ */
+function plugin_evidence_comparable($category, $rows) {
+	if ($category === 'spec') {
+		$rows = plugin_evidence_answered_queries($rows);
+	}
+
+	// column sizes; all other compared columns hold 255 characters
+	$limit = ['mac' => 17, 'ip' => 79, 'spec' => 65535][$category] ?? 255;
+	$out   = [];
+
+	foreach ($rows as $row) {
+		if (is_array($row)) {
+			$clean = [];
+
+			foreach ($row as $key => $value) {
+				$clean[$key] = mb_substr((string) $value, 0, $limit);
+			}
+
+			$out[] = $clean;
+		} else {
+			$out[] = (string) $row;
+		}
+	}
+
+	usort($out, function ($a, $b) {
+		return strcmp(serialize($a), serialize($b));
+	});
+
+	return $out;
+}
+
+/**
+ * Lists the categories of a scan that differ from the stored one.
+ *
+ * @param array $scan   Live data from plugin_evidence_collect().
+ * @param array $stored Stored data from plugin_evidence_last_scan().
+ *
+ * @return array<string, bool> True for each category that differs.
+ */
+function plugin_evidence_compare($scan, $stored) {
+	$diff = [];
+
+	foreach (['snmp_info', 'entity', 'mac', 'ip', 'spec'] as $category) {
+		$diff[$category] = plugin_evidence_comparable($category, $scan[$category])
+			!== plugin_evidence_comparable($category, $stored[$category]);
+	}
+
+	return $diff;
+}
+
+/**
+ * Combines two reads of a device. Against a stored scan each row takes its new
+ * state only when both reads agree on it; a row on which they disagree keeps
+ * its stored state, so that a lost answer or a value that is different on
+ * every read is not recorded, and does not hold back the other rows. Without a
+ * stored scan there is nothing to keep, so the read that answered more is
+ * taken for each category.
+ *
+ * @param array      $first  First read.
+ * @param array      $second Second read.
+ * @param array|null $stored Stored data from plugin_evidence_last_scan().
+ *
+ * @return array The data to compare and store, with the key 'unstable' holding
+ *               the number of rows per category on which the reads disagreed.
+ */
+function plugin_evidence_confirm($first, $second, $stored) {
+	$data             = $second;
+	$data['unstable'] = [];
+
+	foreach (['snmp_info', 'entity', 'mac', 'ip', 'spec', 'opt'] as $category) {
+		// optional values are not compared
+		if ($stored === null || $category === 'opt') {
+			if (plugin_evidence_answered($first[$category]) > plugin_evidence_answered($second[$category])) {
+				$data[$category] = $first[$category];
+			}
+
+			continue;
+		}
+
+		$was   = plugin_evidence_rows($category, $stored[$category]);
+		$read  = plugin_evidence_rows($category, $first[$category]);
+		$again = plugin_evidence_rows($category, $second[$category]);
+
+		// a read that returned fewer rows than the other may have been cut short
+		$complete = count($read) === count($again);
+		$rows     = [];
+		$unstable = 0;
+
+		foreach (array_keys($again + $read + $was) as $key) {
+			$a = isset($read[$key]) ? plugin_evidence_comparable($category, $read[$key]) : null;
+			$b = isset($again[$key]) ? plugin_evidence_comparable($category, $again[$key]) : null;
+
+			if ($a !== $b) {
+				$unstable++;
+			}
+
+			$take = $a === $b && ($b !== null || $complete) ? $again : $was;
+
+			if (isset($take[$key])) {
+				$rows[] = $take[$key];
+			}
+		}
+
+		if ($category === 'snmp_info') {
+			// its only row is compared field by field
+			$data[$category] = [array_merge(...$rows)];
+		} else {
+			$data[$category] = $rows === [] ? [] : array_merge(...$rows);
+		}
+
+		if ($unstable > 0) {
+			$data['unstable'][$category] = $unstable;
+		}
+	}
+
+	if ($data['org_id'] === 0) {
+		$data['org_id']   = $first['org_id'];
+		$data['org_name'] = $first['org_name'];
+	}
+
+	return $data;
+}
+
+/**
+ * The rows of one category under the key that identifies them in two reads:
+ * the field for the system information, the index for an entity, the query
+ * for a vendor value and the address itself for MAC and IP addresses.
+ *
+ * @param string $category One of 'snmp_info', 'entity', 'mac', 'ip', 'spec'.
+ * @param array  $rows     Live or stored rows.
+ *
+ * @return array<string, array> For each key the rows it stands for.
+ */
+function plugin_evidence_rows($category, $rows) {
+	$keyed = [];
+
+	if ($category === 'snmp_info') {
+		foreach ($rows[0] ?? [] as $field => $value) {
+			$keyed[$field] = [$field => $value];
+		}
+
+		return $keyed;
+	}
+
+	if ($category === 'spec') {
+		$rows = plugin_evidence_answered_queries($rows);
+	}
+
+	foreach ($rows as $row) {
+		if ($category === 'entity') {
+			$key = (string) $row['index'];
+		} elseif ($category === 'spec') {
+			$key = $row['description'] . "\x1f" . $row['oid'];
+		} else {
+			$key = plugin_evidence_comparable($category, [$row])[0];
+		}
+
+		$keyed[$key][] = $row;
+	}
+
+	return $keyed;
+}
+
+/**
+ * How many values of one category were answered.
+ *
+ * @param array $rows Rows of the category.
+ *
+ * @return int
+ */
+function plugin_evidence_answered($rows) {
+	$count = 0;
+
+	array_walk_recursive($rows, function ($value) use (&$count) {
+		if ((string) $value !== '' && $value !== 'U') {
+			$count++;
+		}
+	});
+
+	return $count;
 }
 
 /**
@@ -1179,12 +1549,10 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$out = [];
 
 	$sql_order = 'scan_date DESC';
-	$sql_limit = '';
 
 	if ($scan_date == -2) { // only last
-		$sql_where = 'host_id = ?';
-		$sql_limit = 'LIMIT 1';
-		$sql_param = [$host_id];
+		$sql_where = 'host_id = ? AND scan_date = ?';
+		$sql_param = [$host_id, plugin_evidence_latest_scan_date($host_id)];
 	} elseif ($scan_date == -1) { // all record
 		$sql_where = 'host_id = ?';
 		$sql_param = [$host_id];
@@ -1196,7 +1564,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_snmp_info
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1211,7 +1579,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_entity
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ", 'index' " . $sql_limit,
+		' ORDER BY ' . $sql_order . ', `index`',
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1226,7 +1594,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_mac
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1241,7 +1609,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 	$data = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_evidence_ip
 		WHERE ' . $sql_where .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1257,7 +1625,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 		FROM plugin_evidence_vendor_specific
 		WHERE ' . $sql_where .
 		' AND mandatory = "yes"' .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1273,7 +1641,7 @@ function plugin_evidence_history($host_id, $scan_date) {
 		FROM plugin_evidence_vendor_specific
 		WHERE ' . $sql_where .
 		' AND mandatory = "no"' .
-		' ORDER BY ' . $sql_order . ' ' . $sql_limit,
+		' ORDER BY ' . $sql_order,
 		$sql_param);
 
 	if (cacti_sizeof($data)) {
@@ -1495,50 +1863,97 @@ function plugin_evidence_actual_data($host) {
 }
 
 /**
- * Determines whether it is time for a new periodic evidence scan to run,
- * based on the configured scan frequency and a daily base time window
- * (+/- 5 minutes), recording the current time as the last-run time when
- * a run is triggered. Called from plugin_evidence_poller_bottom() once
- * per poller cycle.
+ * The latest scheduled clock time that is not after a given moment. Slots are
+ * local clock times, the base time plus multiples of the frequency within a
+ * day, so they keep the same time of day across daylight saving changes.
+ *
+ * @param int $moment Unix time.
+ * @param int $hour   Hour of the base time.
+ * @param int $minute Minute of the base time.
+ * @param int $hours  Frequency in hours; a day or more gives one slot a day.
+ *
+ * @return int The slot as Unix time.
+ */
+function plugin_evidence_schedule_slot($moment, $hour, $minute, $hours) {
+	$step = max(1, min(24, (int) $hours));
+	$slot = 0;
+
+	foreach ([-1, 0] as $offset) {
+		for ($h = $hour % $step; $h < 24; $h += $step) {
+			$time = (int) mktime($h, $minute, 0, (int) date('n', $moment),
+				(int) date('j', $moment) + $offset, (int) date('Y', $moment));
+
+			if ($time <= $moment) {
+				$slot = max($slot, $time);
+			}
+		}
+	}
+
+	return $slot;
+}
+
+/**
+ * Determines whether it is time for a new periodic evidence scan to run.
+ * A scan runs once for each scheduled time, on the first poller cycle at or
+ * after it, and the time of the run is then recorded. Called from
+ * plugin_evidence_poller_bottom() once per poller cycle.
+ *
+ * Scheduled times before this function first ran are not caught up, so that
+ * installing or upgrading the plugin does not start a scan by itself.
+ *
+ * @param int|null $now Unix time to evaluate; the current time by default.
  *
  * @return bool True if a scan should run now (and the last-run time has
  *              been updated accordingly), false otherwise.
  */
-function plugin_evidence_time_to_run() {
-	$lastrun   = read_config_option('plugin_evidence_lastrun');
-	$frequency = read_config_option('evidence_frequency') * 3600;
-	$basetime  = strtotime(read_config_option('evidence_base_time'));
-	$baseupper = $basetime + 300;
-	$baselower = $basetime - 300;
-	$now       = time();
+function plugin_evidence_time_to_run($now = null) {
+	$now       = $now ?? time();
+	$lastrun   = (int) read_config_option('plugin_evidence_lastrun');
+	$from      = (int) read_config_option('plugin_evidence_schedule_from');
+	$frequency = (int) read_config_option('evidence_frequency');
 
-	cacti_log(sprintf('Last Run: %s, Frequency: %s sec, BaseTime: %s, BaseUpper: %s, BaseLower: %s',
-		date('Y-m-d H:i:s', $lastrun), $frequency, date('Y-m-d H:i:s', $basetime),
-		date('Y-m-d H:i:s', $baseupper), date('Y-m-d H:i:s', $baselower)) , false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
+	if ($from === 0) {
+		$from = $now;
+		set_config_option('plugin_evidence_schedule_from', $from);
+	}
 
-	if ($frequency > 0 && ($now - $lastrun > $frequency)) {
-		if (empty($lastrun) && ($now < $baseupper) && ($now > $baselower)) {
-			cacti_log('Time to first run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-			set_config_option('plugin_evidence_lastrun', time());
-
-			return true;
-		}
-
-		if (($now - $lastrun > $frequency) && ($now < $baseupper) && ($now > $baselower)) {
-			cacti_log('Time to periodic Run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-			set_config_option('plugin_evidence_lastrun', time());
-
-			return true;
-		} else {
-			cacti_log('Not Time to Run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-
-			return false;
-		}
-	} else {
-		cacti_log('Not time to Run', false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
-
+	if ($frequency <= 0) {
 		return false;
 	}
+
+	// only the clock time is read, so a date that skips this hour cannot shift it
+	$base = date_parse((string) read_config_option('evidence_base_time'));
+
+	if ($base['error_count'] > 0 || $base['hour'] === false) {
+		cacti_log('WARNING: the base time cannot be read, using midnight', false, 'EVIDENCE');
+		$base = ['hour' => 0, 'minute' => 0];
+	}
+
+	$slot = plugin_evidence_schedule_slot($now, $base['hour'], (int) $base['minute'], $frequency);
+	$due  = $slot >= $from;
+
+	if ($due && $lastrun > 0) {
+		// releases before the schedule marker could start up to 300 seconds early
+		$early = $lastrun < $from ? 300 : 0;
+		$done  = plugin_evidence_schedule_slot($lastrun + $early, $base['hour'], (int) $base['minute'], $frequency);
+
+		if ($frequency > 24) {
+			$next = (int) strtotime('+' . intdiv($frequency, 24) . ' days', $done);
+			$due  = date('Y-m-d', $next) <= date('Y-m-d', $slot);
+		} else {
+			$due = $done < $slot;
+		}
+	}
+
+	cacti_log(sprintf('Last Run: %s, Frequency: %s hours, Scheduled: %s, %s',
+		date('Y-m-d H:i:s', $lastrun), $frequency, date('Y-m-d H:i:s', $slot),
+		$due ? 'time to run' : 'not time to run'), false, 'EVIDENCE', POLLER_VERBOSITY_HIGH);
+
+	if ($due) {
+		set_config_option('plugin_evidence_lastrun', $now);
+	}
+
+	return $due;
 }
 
 /**

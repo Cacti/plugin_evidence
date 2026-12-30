@@ -170,184 +170,51 @@ evidence_debug('Found ' . cacti_sizeof($hosts) . ' devices');
 
 if (cacti_sizeof($hosts) > 0) {
 	foreach ($hosts as $host) {
-		$data_snmp_info      = [];
-		$data_entity         = [];
-		$data_mac            = [];
-		$data_ip             = [];
-		$data_spec           = [];
-		$data_opt            = [];
-		$old_data            = false;
-		$data_snmp_info_his  = [];
-		$data_entity_his     = [];
-		$data_mac_his        = [];
-		$data_ip_his         = [];
-		$data_spec_his       = [];
+		evidence_debug('Host ' . $host['id'] . ' gathering data');
+		$read = plugin_evidence_read_device($host);
 
-		evidence_debug('Host ' . $host['id'] . ' trying SNMP INFO');
-		$data_snmp_info = plugin_evidence_get_snmp_info($host);
-
-		evidence_debug('Host ' . $host['id'] . ' trying ENTITY MIB');
-
-		$data_entity = plugin_evidence_get_entity_data($host);
-		evidence_debug('Host ' . $host['id'] . ' returned ' . cacti_sizeof($data_entity) . ' records');
-
-		$data_mac = plugin_evidence_get_mac($host);
-		evidence_debug('Host ' . $host['id'] . ' gathering MAC addresses, returned ' . cacti_sizeof($data_mac) . ' records');
-
-		$data_ip = plugin_evidence_get_ip($host);
-		evidence_debug('Host ' . $host['id'] . ' gathering IP addresses, returned ' . cacti_sizeof($data_ip) . ' records');
-
-		$org_id = plugin_evidence_find_organization($host);
-
-		if ($org_id) {
-			$org_name = db_fetch_cell_prepared('SELECT organization
-				FROM plugin_evidence_organization
-				WHERE id = ?',
-				[$org_id]);
-
-			$host['org_id'] = $org_id;
-
-			evidence_debug('Host ' . $host['id'] . ' find organization: ' . $org_id . ', name: ' . $org_name);
-
-			$count = db_fetch_cell_prepared('SELECT count(*) FROM plugin_evidence_specific_query
-				WHERE org_id = ? AND
-				mandatory = "yes"',
-				[$org_id]);
-
-			if ($count > 0) {
-				$data_spec = plugin_evidence_get_data_specific($host, false);
-				evidence_debug('Host ' . $host['id'] . ' supports specific values, returned ' . cacti_sizeof($data_spec) . ' records');
-			}
-
-			$count = db_fetch_cell_prepared('SELECT count(*) FROM plugin_evidence_specific_query
-				WHERE org_id = ? AND
-				mandatory = "no"',
-				[$org_id]);
-
-			if ($count > 0) {
-				$data_opt = plugin_evidence_get_data_specific($host, true);
-				evidence_debug('Host ' . $host['id'] . ' supports specific optional values, returned ' . cacti_sizeof($data_opt) . ' records');
-			}
+		if ($read === null) {
+			continue;
 		}
 
-		evidence_debug('Host ' . $host['id'] . ' data gathering finished');
+		$data   = $read['data'];
+		$stored = $read['stored'];
 
-		$old_scan_date = db_fetch_cell_prepared('SELECT MAX(scan_date)
-			FROM plugin_evidence_snmp_info
-			WHERE host_id = ?',
-			[$host['id']]);
+		$data_snmp_info = $data['snmp_info'];
+		$data_entity    = $data['entity'];
+		$data_mac       = $data['mac'];
+		$data_ip        = $data['ip'];
+		$data_spec      = $data['spec'];
+		$data_opt       = $data['opt'];
+		$org_id         = $data['org_id'];
+		$org_name       = $data['org_name'];
 
-		if ($old_scan_date) {
-			$old_data = true;
-
-			$data_snmp_info_his = db_fetch_assoc_prepared('SELECT sysdescr, syscontact, sysname, syslocation
-				FROM plugin_evidence_snmp_info
-				WHERE host_id = ? AND scan_date = ? LIMIT 1',
-				[$host['id'], $old_scan_date]);
+		foreach (['entity', 'mac', 'ip', 'spec', 'opt'] as $category) {
+			evidence_debug('Host ' . $host['id'] . ' ' . $category . ' records: ' . cacti_sizeof($data[$category]));
 		}
 
-		$old_scan_date = db_fetch_cell_prepared('SELECT MAX(scan_date)
-			FROM plugin_evidence_entity
-			WHERE host_id = ?',
-			[$host['id']]);
+		$diff = [
+			'snmp_info' => false,
+			'entity'    => false,
+			'mac'       => false,
+			'ip'        => false,
+			'spec'      => false
+		];
 
-		if ($old_scan_date) {
-			$old_data = true;
-
-			$data_entity_his = db_fetch_assoc_prepared('SELECT `index`, descr, name, hardware_rev, firmware_rev, software_rev,
-				serial_num, mfg_name, model_name, alias, asset_id, mfg_date, uuid
-				FROM plugin_evidence_entity
-				WHERE host_id = ? AND
-				scan_date = ?
-				ORDER BY `index`',
-				[$host['id'], $old_scan_date]);
-		}
-
-		$old_scan_date = db_fetch_cell_prepared('SELECT MAX(scan_date)
-			FROM plugin_evidence_mac
-			WHERE host_id = ?',
-			[$host['id']]);
-
-		if ($old_scan_date) {
-			$old_data = true;
-
-			$data_mac_his = array_column(db_fetch_assoc_prepared('SELECT mac FROM plugin_evidence_mac
-				WHERE host_id = ? AND
-				scan_date = ?
-				ORDER BY mac',
-				[$host['id'], $old_scan_date]), 'mac');
-		}
-
-		$old_scan_date = db_fetch_cell_prepared('SELECT MAX(scan_date)
-			FROM plugin_evidence_ip
-			WHERE host_id = ?',
-			[$host['id']]);
-
-		if ($old_scan_date) {
-			$old_data = true;
-
-			$data_ip_his = array_column(db_fetch_assoc_prepared('SELECT ip_mask FROM plugin_evidence_ip
-				WHERE host_id = ? AND
-				scan_date = ?
-				ORDER BY ip_mask',
-				[$host['id'], $old_scan_date]), 'ip_mask');
-		}
-
-		$old_scan_date = db_fetch_cell_prepared('SELECT MAX(scan_date)
-			FROM plugin_evidence_vendor_specific
-			WHERE host_id = ? AND
-			mandatory = "yes"',
-			[$host['id']]);
-
-		if ($old_scan_date) {
-			$old_data = true;
-
-			$data_spec_his = db_fetch_assoc_prepared('SELECT description, oid, value FROM plugin_evidence_vendor_specific
-				WHERE host_id = ? AND
-				mandatory = "yes" AND
-				scan_date = ?',
-				[$host['id'], $old_scan_date]);
-		}
-
-		if (!$old_data) {
+		if ($stored === null) {
 			evidence_debug('Host ' . $host['id'] . ' history records not found, only store new data');
-		}
-
-		// comparison with old data
-		if ($old_data && (cacti_sizeof($data_snmp_info_his) > 0 || cacti_sizeof($data_entity_his) > 0 ||
-			cacti_sizeof($data_mac_his) > 0 || cacti_sizeof($data_ip_his) > 0 || cacti_sizeof($data_spec_his) > 0)) {
+		} else {
 			evidence_debug('Host ' . $host['id'] . ' comparing with old data');
 
-			$diff = [
-				'snmp_info' => false,
-				'entity'    => false,
-				'mac'       => false,
-				'ip'        => false,
-				'spec'      => false
-			];
-
-			if ($data_snmp_info !== $data_snmp_info_his) {
-				$diff['snmp_info'] = true;
-			}
-
-			if ($data_entity !== $data_entity_his) {
-				$diff['entity'] = true;
-			}
-
-			if ($data_mac != $data_mac_his) {
-				$diff['mac'] = true;
-			}
-
-			if ($data_ip != $data_ip_his) {
-				$diff['ip'] = true;
-			}
-
-			if ($data_spec !== $data_spec_his) {
-				$diff['spec'] = true;
-			}
+			$diff               = plugin_evidence_compare($data, $stored);
+			$data_snmp_info_his = $stored['snmp_info'];
+			$data_entity_his    = $stored['entity'];
+			$data_mac_his       = $stored['mac'];
+			$data_ip_his        = $stored['ip'];
+			$data_spec_his      = $stored['spec'];
 
 			if (!$diff['snmp_info'] && !$diff['entity'] && !$diff['mac'] && !$diff['ip'] && !$diff['spec']) {
-				evidence_debug('Host ' . $host['id'] . ' data is the same, nothing to do');
+				evidence_debug('Host ' . $host['id'] . ' no confirmed change, nothing to do');
 			} else {
 				evidence_debug('Host ' . $host['id'] . ' different data, maybe notification');
 
@@ -435,7 +302,7 @@ if (cacti_sizeof($hosts) > 0) {
 			}
 		}
 
-		if (!$old_data || $diff['snmp_info'] || $diff['entity'] || $diff['mac'] || $diff['ip'] || $diff['spec']) { // saving new data
+		if ($stored === null || $diff['snmp_info'] || $diff['entity'] || $diff['mac'] || $diff['ip'] || $diff['spec']) { // saving new data
 			// store data from snmp info - exception with [0]
 			if (cacti_sizeof($data_snmp_info) > 0) {
 				db_execute_prepared('INSERT INTO plugin_evidence_snmp_info
